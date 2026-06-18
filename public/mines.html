@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mines | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/mines-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/mines.js"></script>
+</head>
+<body class="nightfall-body app-body mines-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell mines-shell">
+    <header class="topbar mines-topnav">
+      <div class="mines-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Gemfield room</span>
+          </div>
+        </a>
+        <div class="mines-room-brand-chip">
+          <span>Room</span>
+          <strong>Emberfield Mines</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav mines-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/mines.html">Mines</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="mines-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="mines-topbar-button-row">
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mines-screen">
+      <section class="mines-main-stage">
+        <aside class="panel mines-sidebar" data-component="MinesSidebar">
+          <section class="mines-sidebar-section mines-sidebar-control">
+            <div class="section-heading compact-heading mines-sidebar-heading">
+              <span class="eyebrow">Solo Board</span>
+              <h2>Emberfield Mines</h2>
+            </div>
+            <div class="mines-segmented-toggle" role="tablist" aria-label="Mines mode">
+              <button class="mines-segment-button is-active" data-mines-mode="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="mines-segment-button" data-mines-mode="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+            <label class="mines-field mines-auto-field" for="mines-auto-picks" data-mines-auto-panel hidden>
+              <span>Auto safe picks</span>
+              <div class="mines-amount-row">
+                <input id="mines-auto-picks" data-mines-auto-picks type="number" min="1" step="1" value="3">
+                <span class="mines-input-pill">Picks</span>
+              </div>
+            </label>
+
+            <label class="mines-field" for="mines-amount">
+              <span>Amount</span>
+              <div class="mines-amount-row">
+                <input id="mines-amount" data-mines-amount type="number" min="25" step="1" value="100">
+                <span class="mines-input-pill">CR</span>
+              </div>
+            </label>
+
+            <div class="mines-quick-row">
+              <button class="mines-mini-action" data-mines-modifier="half" type="button">1/2</button>
+              <button class="mines-mini-action" data-mines-modifier="double" type="button">2x</button>
+              <button class="mines-mini-action" data-mines-modifier="max" type="button">Max Bet</button>
+            </div>
+
+            <label class="mines-field" for="mines-count">
+              <span>Mines</span>
+              <div class="mines-amount-row">
+                <input id="mines-count" data-mines-count type="number" min="1" max="24" step="1" value="5">
+                <span class="mines-input-pill">Armed</span>
+              </div>
+            </label>
+          </section>
+
+          <section class="mines-sidebar-section mines-sidebar-stats">
+            <div class="mines-summary-grid">
+              <article class="mines-summary-card">
+                <span>Gems</span>
+                <strong data-mines-gems-count>20</strong>
+              </article>
+              <article class="mines-summary-card">
+                <span>Multiplier</span>
+                <strong data-mines-current-multiplier>1.00x</strong>
+              </article>
+              <article class="mines-summary-card">
+                <span>Net Gain</span>
+                <strong data-mines-current-win>0 cr</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="mines-sidebar-section mines-sidebar-play">
+            <article class="mines-payout-card">
+              <span>Current Payout</span>
+              <strong data-mines-next-win>0 cr</strong>
+              <small data-mines-sidebar-note>Open the board, reveal gems, and cash out before a mine appears.</small>
+            </article>
+            <div class="mines-play-stack">
+              <button class="button-primary mines-play-button" data-mines-play type="button">Play Round</button>
+              <button class="button-secondary mines-random-button" data-mines-random type="button">Random Pick</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel mines-board-card" data-component="MinesBoardCard">
+          <div class="mines-board-topline">
+            <div class="mines-board-copy">
+              <span class="eyebrow">Mines</span>
+              <strong data-mines-header-state>Ready</strong>
+              <small data-mines-header-copy>Open the board and reveal safe tiles.</small>
+            </div>
+            <div class="mines-status-strip">
+              <p class="table-status-pill" data-mines-status>Set your fake-credit wager, choose the mine count, and open the board.</p>
+            </div>
+          </div>
+
+          <div class="mines-board-stats">
+            <article class="mines-result-card">
+              <span>Progress</span>
+              <strong data-mines-progress>0 / 20 safe tiles</strong>
+            </article>
+            <article class="mines-result-card">
+              <span>Next Tile</span>
+              <strong data-mines-next-multiplier>1.21x</strong>
+            </article>
+            <article class="mines-result-card">
+              <span>Mines Armed</span>
+              <strong data-mines-header-limits>5 mines</strong>
+            </article>
+          </div>
+
+          <div class="mines-board-shell">
+            <div class="mines-board-frame">
+              <div class="mines-board" data-mines-board></div>
+            </div>
+          </div>
+
+          <div class="mines-result-strip">
+            <article class="mines-result-card">
+              <span>Board Pace</span>
+              <strong>Live</strong>
+            </article>
+            <article class="mines-result-card">
+              <span>Round Feed</span>
+              <strong data-mines-round-feed>Waiting for the first reveal.</strong>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer mines-footer-note">
+      Fake credits only. Nightfall Casino Mines uses fictional balances and does not support real-money gambling of any kind.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Lighting the minefield...</h2>
+      <p data-loading-copy>Preparing the 5x5 board.</p>
+    </div>
+  </div>
+</body>
+</html>

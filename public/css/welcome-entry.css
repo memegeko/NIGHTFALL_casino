@@ -1,0 +1,440 @@
+.welcome-entry-body {
+  background:
+    radial-gradient(circle at top left, rgba(122, 31, 31, 0.24), transparent 24%),
+    radial-gradient(circle at 78% 18%, rgba(211, 155, 95, 0.09), transparent 22%),
+    radial-gradient(circle at 82% 78%, rgba(91, 141, 104, 0.08), transparent 18%),
+    linear-gradient(180deg, #090909 0%, #0f0c0d 52%, #070707 100%);
+}
+
+.welcome-entry-body .visual-noise {
+  opacity: 0.12;
+}
+
+.welcome-entry-body .visual-vignette {
+  background:
+    radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.76) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.26), transparent 22%, transparent 76%, rgba(0, 0, 0, 0.38));
+}
+
+.welcome-entry-shell {
+  width: min(1480px, calc(100% - 1.2rem));
+  min-height: 100vh;
+  height: auto;
+  padding-top: 0.9rem;
+  padding-bottom: 0.8rem;
+  gap: 0.95rem;
+  overflow: visible;
+}
+
+.welcome-entry-topbar {
+  min-height: 82px;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 28px;
+  border: 1px solid rgba(217, 176, 127, 0.22);
+  background:
+    linear-gradient(180deg, rgba(18, 12, 13, 0.9), rgba(8, 8, 9, 0.95)),
+    radial-gradient(circle at 14% 16%, rgba(122, 31, 31, 0.16), transparent 30%),
+    radial-gradient(circle at 86% 40%, rgba(211, 155, 95, 0.08), transparent 28%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 244, 224, 0.05);
+}
+
+.welcome-entry-topbar .brand strong {
+  letter-spacing: 0.12em;
+}
+
+.welcome-entry-topbar .brand span {
+  color: rgba(236, 221, 201, 0.68);
+}
+
+.welcome-entry-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.welcome-entry-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 176, 127, 0.16);
+  background:
+    linear-gradient(180deg, rgba(58, 22, 22, 0.78), rgba(22, 13, 14, 0.88)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.12), transparent 72%);
+  color: rgba(241, 236, 226, 0.86);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.welcome-entry-topbar .compact-button {
+  min-height: 38px;
+  padding: 0.58rem 0.9rem;
+}
+
+.welcome-entry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(380px, 0.82fr);
+  gap: 1rem;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.welcome-entry-hero,
+.welcome-auth-panel {
+  position: relative;
+  padding: 1.2rem;
+  border-radius: 30px;
+  border: 1px solid rgba(217, 176, 127, 0.18);
+  background:
+    linear-gradient(180deg, rgba(20, 13, 14, 0.92), rgba(8, 8, 9, 0.98)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.05), transparent 55%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 245, 229, 0.04);
+}
+
+.welcome-entry-hero::after,
+.welcome-auth-panel::after {
+  background:
+    linear-gradient(130deg, rgba(255, 224, 184, 0.03), transparent 36%),
+    radial-gradient(circle at top right, rgba(211, 155, 95, 0.06), transparent 20%);
+}
+
+.welcome-entry-hero {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(122, 31, 31, 0.18), transparent 24%),
+    radial-gradient(circle at 84% 20%, rgba(211, 155, 95, 0.08), transparent 20%),
+    linear-gradient(180deg, rgba(20, 13, 14, 0.92), rgba(8, 8, 9, 0.98));
+}
+
+.welcome-entry-copy {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.welcome-entry-copy .eyebrow {
+  color: #e1b882;
+}
+
+.welcome-entry-copy h1 {
+  margin-bottom: 0;
+  font-size: clamp(2.7rem, 4.1vw, 4.5rem);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+}
+
+.welcome-entry-copy .hero-text {
+  max-width: 50rem;
+  margin-bottom: 0;
+  color: rgba(229, 216, 198, 0.8);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.welcome-entry-hero .hero-actions {
+  gap: 0.7rem;
+}
+
+.welcome-entry-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.welcome-summary-card {
+  min-height: 160px;
+  padding: 0.95rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(217, 176, 127, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.06), transparent 72%);
+}
+
+.welcome-summary-card span {
+  display: block;
+  color: rgba(216, 197, 176, 0.66);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.welcome-summary-card strong {
+  display: block;
+  margin: 0.32rem 0 0.45rem;
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1.02;
+}
+
+.welcome-summary-card p {
+  margin: 0;
+  color: rgba(216, 197, 176, 0.74);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.welcome-entry-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.welcome-feature-card {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 190px;
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(217, 176, 127, 0.1);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.012)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.05), transparent 72%);
+}
+
+.welcome-feature-kicker {
+  color: rgba(216, 197, 176, 0.62);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.welcome-feature-card h3 {
+  margin-bottom: 0;
+  font-size: 1.08rem;
+}
+
+.welcome-feature-card p {
+  margin: 0;
+  color: rgba(216, 197, 176, 0.74);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.welcome-auth-panel {
+  display: grid;
+  align-content: start;
+  background:
+    radial-gradient(circle at 22% 8%, rgba(122, 31, 31, 0.18), transparent 22%),
+    radial-gradient(circle at 82% 18%, rgba(211, 155, 95, 0.1), transparent 22%),
+    linear-gradient(180deg, rgba(18, 12, 13, 0.95), rgba(8, 8, 9, 0.98));
+}
+
+.welcome-auth-shell {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.welcome-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: 18px;
+  border: 1px solid rgba(217, 176, 127, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.welcome-auth-tab {
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(216, 197, 176, 0.72);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.welcome-auth-tab:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.welcome-auth-tab.is-active {
+  border-color: rgba(217, 176, 127, 0.22);
+  background:
+    linear-gradient(180deg, rgba(94, 26, 26, 0.9), rgba(48, 18, 19, 0.92)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 65%);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.05), 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+
+.welcome-auth-panel-inner {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 24px;
+  border: 1px solid rgba(217, 176, 127, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.012)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.06), transparent 72%);
+}
+
+.welcome-auth-form {
+  gap: 0.95rem;
+}
+
+.welcome-auth-form .section-heading {
+  margin-bottom: 0;
+}
+
+.welcome-auth-form .section-heading p {
+  color: rgba(216, 197, 176, 0.76);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.welcome-auth-form .field input {
+  min-height: 50px;
+  border-color: rgba(217, 176, 127, 0.12);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.26)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.03), transparent 70%);
+}
+
+.welcome-auth-submit {
+  min-height: 50px;
+}
+
+.welcome-auth-support {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.welcome-auth-switch-line {
+  margin: 0;
+  color: rgba(216, 197, 176, 0.78);
+  font-size: 0.9rem;
+}
+
+.welcome-auth-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f2c488;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.welcome-auth-switch:hover {
+  color: #ffd3a1;
+}
+
+.welcome-auth-note {
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(217, 176, 127, 0.12);
+  background:
+    linear-gradient(180deg, rgba(44, 20, 20, 0.42), rgba(18, 13, 13, 0.54)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.05), transparent 70%);
+}
+
+.welcome-auth-note-head {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.welcome-auth-note-head .eyebrow {
+  color: rgba(225, 184, 130, 0.88);
+  font-size: 0.64rem;
+}
+
+.welcome-auth-note-head strong {
+  font-size: 1.02rem;
+}
+
+.welcome-auth-note p {
+  margin: 0;
+  color: rgba(229, 216, 198, 0.8);
+  line-height: 1.6;
+}
+
+.welcome-entry-shell .page-footer {
+  padding-top: 0;
+  color: rgba(216, 197, 176, 0.6);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1180px) {
+  .welcome-entry-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-entry-summary-grid,
+  .welcome-entry-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .welcome-entry-shell {
+    width: min(calc(100% - 1rem), 100%);
+    padding-top: 0.75rem;
+    gap: 0.8rem;
+  }
+
+  .welcome-entry-topbar {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+
+  .welcome-entry-topbar-actions {
+    justify-content: flex-start;
+  }
+
+  .welcome-entry-hero,
+  .welcome-auth-panel {
+    padding: 1rem;
+  }
+
+  .welcome-entry-copy h1 {
+    font-size: clamp(2.2rem, 11vw, 3.4rem);
+  }
+
+  .welcome-entry-summary-grid,
+  .welcome-entry-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .welcome-auth-tab {
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  .welcome-auth-panel-inner {
+    padding: 0.85rem;
+  }
+
+  .welcome-auth-note {
+    padding: 0.85rem 0.9rem;
+  }
+}

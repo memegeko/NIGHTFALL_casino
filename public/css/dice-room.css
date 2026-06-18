@@ -1,0 +1,1391 @@
+.dice-room-body {
+  --dice-border: rgba(214, 171, 119, 0.16);
+  --dice-border-strong: rgba(214, 171, 119, 0.32);
+  --dice-text-soft: rgba(231, 219, 201, 0.74);
+  --dice-shell-gap: clamp(0.56rem, 0.78vh, 0.86rem);
+  --dice-card-pad: clamp(0.68rem, 0.92vh, 0.96rem);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(135, 38, 38, 0.18), transparent 24%),
+    radial-gradient(circle at 84% 12%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0d 0%, #090909 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.dice-room-body *,
+.dice-room-body *::before,
+.dice-room-body *::after {
+  box-sizing: border-box;
+}
+
+.dice-room-body.app-body .dice-shell {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--dice-shell-gap);
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.4rem 0 0.58rem;
+  min-height: 100dvh;
+  align-content: start;
+}
+
+.dice-room-body.app-body .dice-shell > main {
+  min-height: auto;
+  overflow: visible;
+}
+
+.dice-topnav,
+.dice-sidebar,
+.dice-game-card,
+.dice-footer-bar {
+  border-radius: 28px;
+  border: 1px solid var(--dice-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.97), rgba(10, 10, 11, 0.99));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+}
+
+.dice-topbar-brand-group,
+.dice-top-actions,
+.dice-topbar-button-row,
+.dice-footer-actions,
+.dice-footer-brand,
+.dice-footer-utility,
+.dice-live-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.dice-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.68rem 0.86rem;
+}
+
+.dice-topnav-links {
+  justify-content: center;
+}
+
+.dice-top-actions {
+  justify-content: flex-end;
+}
+
+.dice-room-brand-chip {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.44rem 0.72rem;
+  border-radius: 18px;
+  border: 1px solid var(--dice-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.dice-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.dice-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.dice-screen,
+.dice-main-stage {
+  display: grid;
+  gap: var(--dice-shell-gap);
+  min-width: 0;
+  align-content: start;
+}
+
+.dice-main-stage {
+  grid-template-columns: minmax(280px, 312px) minmax(0, 1fr);
+}
+
+.dice-sidebar,
+.dice-game-card {
+  min-width: 0;
+}
+
+.dice-sidebar {
+  display: grid;
+  gap: 0.48rem;
+  padding: 0.58rem;
+  align-content: start;
+}
+
+.dice-sidebar-section {
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.58rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  overflow: hidden;
+}
+
+.dice-sidebar-control,
+.dice-sidebar-play {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(36, 21, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.dice-sidebar-auto {
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 38%),
+    linear-gradient(180deg, rgba(27, 19, 20, 0.96), rgba(10, 10, 11, 0.99));
+}
+
+.dice-sidebar-heading .eyebrow,
+.dice-game-copy .eyebrow,
+.dice-history-head .eyebrow,
+.dice-fairness-button .eyebrow {
+  font-size: 0.64rem;
+}
+
+.dice-sidebar-heading h2,
+.dice-game-copy strong {
+  margin: 0;
+  color: var(--text);
+}
+
+.dice-segmented-toggle,
+.dice-roll-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem;
+  padding: 0.24rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(16, 14, 15, 0.76);
+}
+
+.dice-segment-button,
+.dice-roll-mode,
+.dice-mini-action,
+.dice-footer-button,
+.dice-history-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  color: rgba(245, 236, 222, 0.84);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.dice-segment-button,
+.dice-roll-mode {
+  min-height: 40px;
+  padding: 0.56rem 0.7rem;
+  font-weight: 700;
+}
+
+.dice-segment-button.is-active,
+.dice-roll-mode.is-active {
+  border-color: rgba(214, 171, 119, 0.24);
+  background:
+    linear-gradient(180deg, rgba(118, 41, 41, 0.98), rgba(47, 20, 20, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.14), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.06),
+    0 0 18px rgba(135, 38, 38, 0.14);
+}
+
+.dice-field-stack,
+.dice-auto-grid,
+.dice-play-stack {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.dice-field {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.dice-field > span,
+.dice-payout-card span,
+.dice-payout-card small,
+.dice-readout-card span,
+.dice-result-display span,
+.dice-mini-stat-card span,
+.dice-advanced-note span {
+  color: var(--dice-text-soft);
+}
+
+.dice-field > span,
+.dice-payout-card span,
+.dice-readout-card span,
+.dice-result-display span,
+.dice-mini-stat-card span,
+.dice-advanced-note span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-amount-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0;
+  min-width: 0;
+}
+
+.dice-amount-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.72rem 0.86rem;
+  border-radius: 16px 0 0 16px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  border-right: none;
+  background: rgba(15, 14, 16, 0.92);
+  color: var(--text);
+  font: inherit;
+}
+
+.dice-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 0.72rem 0.78rem;
+  border-radius: 0 16px 16px 0;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    linear-gradient(180deg, rgba(59, 41, 32, 0.98), rgba(20, 17, 18, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 72%);
+  color: rgba(243, 232, 214, 0.82);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.32rem;
+}
+
+.dice-mini-action,
+.dice-footer-button,
+.dice-history-chip {
+  min-height: 38px;
+  padding: 0.58rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dice-mini-action:hover,
+.dice-footer-button:hover,
+.dice-history-chip:hover,
+.dice-segment-button:hover,
+.dice-roll-mode:hover,
+.dice-fairness-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(214, 171, 119, 0.24);
+}
+
+.dice-payout-card,
+.dice-advanced-note,
+.dice-readout-card,
+.dice-result-display,
+.dice-mini-stat-card,
+.dice-history-strip,
+.dice-result-card {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.58rem 0.66rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(32, 22, 23, 0.96), rgba(13, 10, 11, 0.98));
+}
+
+.dice-payout-card strong,
+.dice-advanced-note strong,
+.dice-readout-card strong,
+.dice-result-display strong,
+.dice-mini-stat-card strong {
+  color: var(--text);
+}
+
+.dice-payout-card small,
+.dice-advanced-note strong {
+  font-size: 0.72rem;
+  line-height: 1.28;
+}
+
+.dice-play-stack .button-primary,
+.dice-play-stack .button-secondary {
+  min-height: 46px;
+}
+
+.dice-game-card {
+  display: grid;
+  grid-template-rows: auto auto minmax(280px, 1fr) auto auto;
+  gap: 0.56rem;
+  padding: 0.72rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dice-game-topline,
+.dice-result-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 0.54rem;
+  align-items: start;
+}
+
+.dice-game-copy {
+  display: grid;
+  gap: 0.08rem;
+}
+
+.dice-game-copy strong {
+  font-size: 1.05rem;
+}
+
+.dice-game-copy small,
+.dice-result-display small {
+  color: var(--dice-text-soft);
+  font-size: 0.73rem;
+  line-height: 1.28;
+}
+
+.dice-status-strip .table-status-pill {
+  padding: 0.42rem 0.62rem;
+  font-size: 0.8rem;
+}
+
+.dice-result-display[data-dice-result-state="win"] {
+  border-color: rgba(132, 190, 138, 0.24);
+  box-shadow: 0 0 26px rgba(132, 190, 138, 0.12);
+}
+
+.dice-result-display[data-dice-result-state="lose"] {
+  border-color: rgba(185, 90, 74, 0.24);
+  box-shadow: 0 0 26px rgba(185, 90, 74, 0.12);
+}
+
+.dice-result-display strong {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 0.92;
+}
+
+.dice-live-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.dice-mini-stat-card strong {
+  font-size: 0.92rem;
+}
+
+.dice-slider-stage {
+  display: grid;
+  gap: 0.68rem;
+  align-content: center;
+  padding: 1.1rem 0.32rem 0.52rem;
+}
+
+.dice-scale-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0 1.4rem;
+  color: rgba(246, 236, 220, 0.88);
+  font-weight: 700;
+  text-align: center;
+}
+
+.dice-slider-shell {
+  position: relative;
+  padding: 0.85rem 1.4rem;
+  border-radius: 28px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 171, 119, 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(22, 17, 19, 0.96), rgba(10, 10, 11, 0.98));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 228, 0.04),
+    inset 0 18px 36px rgba(0, 0, 0, 0.16);
+}
+
+.dice-slider-track {
+  position: relative;
+  height: 54px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(39, 32, 33, 0.98), rgba(18, 17, 18, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 68%);
+  overflow: hidden;
+}
+
+.dice-zone {
+  position: absolute;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.dice-zone-win {
+  background: linear-gradient(90deg, rgba(84, 152, 91, 0.94), rgba(135, 206, 143, 0.98));
+  box-shadow: 0 0 18px rgba(90, 156, 95, 0.26);
+}
+
+.dice-zone-loss {
+  background: linear-gradient(90deg, rgba(179, 62, 71, 0.98), rgba(121, 28, 35, 0.96));
+  box-shadow: 0 0 18px rgba(135, 38, 38, 0.24);
+}
+
+.dice-target-handle,
+.dice-roll-indicator {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.dice-target-handle {
+  z-index: 3;
+}
+
+.dice-target-handle::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 34px;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid rgba(214, 171, 119, 0.26);
+  background:
+    linear-gradient(180deg, rgba(178, 93, 82, 0.98), rgba(105, 34, 34, 0.98)),
+    radial-gradient(circle at top, rgba(255, 244, 228, 0.2), transparent 62%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.24);
+}
+
+.dice-target-handle span,
+.dice-roll-indicator span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 0.36rem 0.5rem;
+  margin-bottom: 0.34rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.18);
+  background: rgba(14, 13, 14, 0.94);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.dice-roll-indicator {
+  z-index: 4;
+}
+
+.dice-roll-indicator::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 228, 0.2);
+  background: linear-gradient(180deg, rgba(235, 223, 181, 0.98), rgba(169, 112, 44, 0.98));
+  box-shadow: 0 0 22px rgba(214, 171, 119, 0.26);
+}
+
+.dice-range-input {
+  position: absolute;
+  inset: 0.6rem 1.3rem;
+  width: calc(100% - 2.6rem);
+  height: 54px;
+  margin: 0;
+  opacity: 0.01;
+  cursor: pointer;
+}
+
+.dice-target-input-row {
+  width: min(320px, 100%);
+  justify-self: center;
+}
+
+.dice-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.dice-readout-card strong {
+  font-size: 1rem;
+}
+
+.dice-history-strip {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.56rem;
+}
+
+.dice-history-head {
+  display: grid;
+  gap: 0.08rem;
+  align-content: start;
+}
+
+.dice-history-head strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.dice-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  min-width: 0;
+}
+
+.dice-history-chip {
+  min-width: 70px;
+}
+
+.dice-history-chip.is-win {
+  border-color: rgba(132, 190, 138, 0.2);
+}
+
+.dice-history-chip.is-lose {
+  border-color: rgba(185, 90, 74, 0.2);
+}
+
+.dice-history-empty {
+  color: rgba(231, 219, 201, 0.5);
+  font-size: 0.76rem;
+}
+
+.dice-footer-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.58rem;
+  align-items: center;
+  padding: 0.44rem 0.76rem;
+  border-radius: 22px;
+}
+
+.dice-footer-actions,
+.dice-footer-utility {
+  gap: 0.4rem;
+}
+
+.dice-footer-brand {
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dice-footer-brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.2);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(214, 171, 119, 0.9), rgba(135, 38, 38, 0.8) 52%, rgba(0, 0, 0, 0.2) 100%);
+  box-shadow: 0 0 14px rgba(135, 38, 38, 0.22);
+}
+
+.dice-footer-brand strong,
+.dice-footer-brand span {
+  display: block;
+}
+
+.dice-footer-brand strong {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.dice-footer-brand span {
+  color: rgba(229, 217, 199, 0.58);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-audio-host {
+  min-width: 0;
+}
+
+.dice-fairness-button {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.48rem 0.74rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(37, 25, 25, 0.95), rgba(13, 11, 12, 0.98));
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dice-fairness-button strong {
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.dice-footer-note {
+  margin-top: 0.08rem;
+}
+
+.dice-main-stage {
+  grid-template-columns: minmax(272px, 296px) minmax(0, 1fr);
+  gap: 0.72rem;
+}
+
+.dice-sidebar {
+  gap: 0.42rem;
+  padding: 0.52rem;
+}
+
+.dice-sidebar-section {
+  gap: 0.32rem;
+  padding: 0.5rem;
+}
+
+.dice-field-stack {
+  gap: 0.42rem;
+}
+
+.dice-control-block {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.44rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.04), transparent 42%),
+    linear-gradient(180deg, rgba(23, 18, 18, 0.92), rgba(12, 11, 12, 0.96));
+}
+
+.dice-section-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.54);
+}
+
+.dice-sidebar[data-dice-view="manual"] .dice-sidebar-play {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.18), transparent 34%),
+    linear-gradient(180deg, rgba(43, 23, 23, 0.96), rgba(11, 10, 11, 0.99));
+}
+
+.dice-payout-card {
+  gap: 0.16rem;
+  padding: 0.62rem 0.72rem;
+  border-color: rgba(214, 171, 119, 0.18);
+}
+
+.dice-payout-card strong {
+  font-size: 1.18rem;
+  line-height: 0.96;
+}
+
+.dice-play-stack {
+  gap: 0.38rem;
+  margin-top: 0.06rem;
+}
+
+.dice-play-button {
+  min-height: 58px;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow:
+    0 18px 26px rgba(0, 0, 0, 0.24),
+    0 0 26px rgba(135, 38, 38, 0.18);
+}
+
+.dice-play-button.is-auto-mode {
+  box-shadow:
+    0 18px 26px rgba(0, 0, 0, 0.24),
+    0 0 26px rgba(214, 171, 119, 0.16);
+}
+
+.dice-random-button {
+  min-height: 40px;
+}
+
+.dice-game-card {
+  grid-template-rows: auto auto minmax(340px, 1fr) auto auto;
+  gap: 0.5rem;
+  padding: 0.78rem;
+}
+
+.dice-game-topline {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 0.48rem;
+}
+
+.dice-result-head {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0.52rem;
+  align-items: stretch;
+}
+
+.dice-game-copy small {
+  max-width: 42ch;
+}
+
+.dice-status-strip .table-status-pill {
+  min-height: 100%;
+  padding: 0.46rem 0.66rem;
+  border-color: rgba(214, 171, 119, 0.14);
+  background: rgba(18, 15, 16, 0.86);
+  line-height: 1.3;
+}
+
+.dice-result-display,
+.dice-mini-stat-card {
+  overflow: hidden;
+}
+
+.dice-result-display {
+  gap: 0.18rem;
+  padding: 0.76rem 0.82rem;
+  border-color: rgba(214, 171, 119, 0.18);
+}
+
+.dice-result-display strong {
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  text-shadow: 0 0 24px rgba(214, 171, 119, 0.12);
+}
+
+.dice-result-display[data-dice-result-state="rolling"] {
+  border-color: rgba(214, 171, 119, 0.24);
+  box-shadow:
+    0 0 26px rgba(214, 171, 119, 0.08),
+    inset 0 0 0 1px rgba(255, 244, 228, 0.04);
+}
+
+.dice-result-display[data-dice-result-state="rolling"] strong {
+  animation: dice-roll-glow 720ms ease-in-out infinite alternate;
+}
+
+.dice-live-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.22rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.04), transparent 40%),
+    linear-gradient(180deg, rgba(20, 16, 17, 0.9), rgba(12, 10, 11, 0.96));
+}
+
+.dice-mini-stat-card {
+  gap: 0.06rem;
+  padding: 0.46rem 0.56rem;
+  border-radius: 14px;
+}
+
+.dice-mini-stat-card strong {
+  font-size: 0.94rem;
+  line-height: 1.05;
+}
+
+.dice-slider-stage {
+  gap: 0.72rem;
+  padding: 1.08rem 0.58rem 0.62rem;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 171, 119, 0.07), transparent 26%),
+    linear-gradient(180deg, rgba(20, 16, 18, 0.88), rgba(11, 11, 12, 0.96));
+}
+
+.dice-scale-row {
+  padding: 0 1.8rem;
+  font-size: 0.92rem;
+}
+
+.dice-slider-shell {
+  padding: 1.1rem 1.8rem;
+  border-color: rgba(214, 171, 119, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 228, 0.04),
+    inset 0 18px 36px rgba(0, 0, 0, 0.16),
+    0 18px 30px rgba(0, 0, 0, 0.18);
+}
+
+.dice-slider-track {
+  height: 84px;
+  border-color: rgba(214, 171, 119, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 228, 0.04),
+    inset 0 18px 28px rgba(0, 0, 0, 0.18);
+}
+
+.dice-zone {
+  height: 14px;
+  transition: left 220ms ease, width 220ms ease, box-shadow 220ms ease;
+}
+
+.dice-zone-label {
+  position: absolute;
+  top: 16px;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 236, 222, 0.64);
+  pointer-events: none;
+}
+
+.dice-zone-label-loss {
+  left: 18px;
+}
+
+.dice-zone-label-win {
+  right: 18px;
+}
+
+.dice-target-handle,
+.dice-roll-indicator {
+  transition: left 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms ease;
+}
+
+.dice-target-handle::before {
+  width: 26px;
+  height: 42px;
+  border-radius: 12px;
+  border-color: rgba(214, 171, 119, 0.34);
+  background:
+    linear-gradient(180deg, rgba(204, 128, 112, 0.98), rgba(106, 35, 35, 0.98)),
+    radial-gradient(circle at top, rgba(255, 244, 228, 0.2), transparent 62%);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.24),
+    0 0 20px rgba(135, 38, 38, 0.18);
+}
+
+.dice-target-handle span,
+.dice-roll-indicator span {
+  min-width: 92px;
+  padding: 0.42rem 0.62rem;
+  margin-bottom: 0.42rem;
+  font-size: 0.74rem;
+}
+
+.dice-roll-indicator::before {
+  width: 18px;
+  height: 18px;
+}
+
+.dice-game-card.is-rolling .dice-roll-indicator::before {
+  box-shadow:
+    0 0 30px rgba(214, 171, 119, 0.34),
+    0 0 0 6px rgba(214, 171, 119, 0.08);
+}
+
+.dice-game-card.is-rolling .dice-slider-track {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 228, 0.04),
+    inset 0 18px 28px rgba(0, 0, 0, 0.18),
+    0 0 28px rgba(214, 171, 119, 0.08);
+}
+
+.dice-target-input-row {
+  width: min(280px, 100%);
+}
+
+.dice-odds-ribbon {
+  display: grid;
+  gap: 0.12rem;
+  justify-items: center;
+  padding: 0.54rem 0.7rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(26, 20, 21, 0.94), rgba(11, 10, 11, 0.98));
+  text-align: center;
+}
+
+.dice-odds-ribbon span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.58);
+}
+
+.dice-odds-ribbon strong {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.dice-readout-grid {
+  gap: 0.34rem;
+}
+
+.dice-readout-card {
+  gap: 0.1rem;
+  padding: 0.5rem 0.6rem;
+  min-height: 74px;
+}
+
+.dice-readout-card strong {
+  font-size: 0.95rem;
+  line-height: 1.05;
+}
+
+.dice-readout-card:first-child {
+  border-color: rgba(214, 171, 119, 0.2);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.12), transparent 44%),
+    linear-gradient(180deg, rgba(48, 32, 24, 0.96), rgba(14, 11, 12, 0.98));
+}
+
+.dice-readout-card:first-child strong {
+  font-size: 1.08rem;
+}
+
+.dice-history-strip {
+  gap: 0.48rem;
+  padding: 0.52rem 0.62rem;
+}
+
+.dice-history-chip {
+  min-width: 62px;
+  min-height: 34px;
+  padding: 0.48rem 0.62rem;
+}
+
+.dice-footer-bar {
+  gap: 0.44rem;
+  padding: 0.34rem 0.64rem;
+}
+
+.dice-footer-actions,
+.dice-footer-utility {
+  gap: 0.32rem;
+}
+
+.dice-footer-button {
+  min-height: 34px;
+  padding: 0.48rem 0.62rem;
+  font-size: 0.68rem;
+}
+
+.dice-fairness-button {
+  padding: 0.4rem 0.64rem;
+}
+
+.dice-room-body .audio-dock-toggle {
+  min-height: 34px;
+  padding: 0.46rem 0.68rem;
+}
+
+@keyframes dice-roll-glow {
+  from {
+    opacity: 0.74;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+/* Viewport-fit refinement */
+.dice-room-body {
+  --dice-shell-gap: clamp(0.46rem, 0.64vh, 0.74rem);
+}
+
+.dice-room-body.app-body .dice-shell {
+  width: min(1560px, calc(100% - 0.9rem));
+  padding: 0.3rem 0 0.4rem;
+}
+
+.dice-topnav {
+  gap: 0.72rem;
+  padding: 0.56rem 0.78rem;
+}
+
+.dice-main-stage {
+  grid-template-columns: minmax(270px, 304px) minmax(0, 1fr);
+  gap: 0.62rem;
+  align-items: start;
+}
+
+.dice-sidebar {
+  gap: 0.36rem;
+  padding: 0.46rem;
+}
+
+.dice-sidebar-section {
+  gap: 0.26rem;
+  padding: 0.44rem;
+}
+
+.dice-control-block {
+  gap: 0.24rem;
+  padding: 0.38rem;
+}
+
+.dice-segment-button,
+.dice-roll-mode {
+  min-height: 37px;
+  padding: 0.5rem 0.66rem;
+}
+
+.dice-amount-row input {
+  min-height: 39px;
+  padding: 0.62rem 0.78rem;
+}
+
+.dice-input-pill {
+  min-width: 60px;
+  padding: 0.62rem 0.72rem;
+}
+
+.dice-mini-action,
+.dice-footer-button,
+.dice-history-chip {
+  min-height: 34px;
+  padding: 0.48rem 0.6rem;
+}
+
+.dice-auto-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.dice-advanced-note {
+  display: none;
+}
+
+.dice-payout-card {
+  padding: 0.58rem 0.68rem;
+}
+
+.dice-payout-card strong {
+  font-size: 1.12rem;
+}
+
+.dice-play-stack {
+  gap: 0.34rem;
+}
+
+.dice-play-button {
+  min-height: 54px;
+  font-size: 0.94rem;
+}
+
+.dice-random-button {
+  min-height: 38px;
+}
+
+.dice-game-card {
+  grid-template-rows: auto auto minmax(286px, 1fr) auto auto;
+  gap: 0.46rem;
+  padding: 0.68rem;
+}
+
+.dice-game-topline,
+.dice-result-head {
+  gap: 0.46rem;
+}
+
+.dice-status-strip .table-status-pill {
+  padding: 0.4rem 0.58rem;
+  font-size: 0.77rem;
+}
+
+.dice-result-display {
+  padding: 0.68rem 0.78rem;
+}
+
+.dice-result-display strong {
+  font-size: clamp(2.2rem, 3.3vw, 3.05rem);
+}
+
+.dice-live-meta {
+  gap: 0.26rem;
+  padding: 0.2rem;
+}
+
+.dice-mini-stat-card {
+  padding: 0.4rem 0.5rem;
+}
+
+.dice-mini-stat-card strong {
+  font-size: 0.9rem;
+}
+
+.dice-slider-stage {
+  gap: 0.62rem;
+  padding: 0.92rem 0.48rem 0.52rem;
+}
+
+.dice-scale-row {
+  padding: 0 1.56rem;
+  font-size: 0.86rem;
+}
+
+.dice-slider-shell {
+  padding: 0.96rem 1.56rem;
+}
+
+.dice-slider-track {
+  height: 78px;
+}
+
+.dice-zone {
+  height: 13px;
+}
+
+.dice-zone-label {
+  top: 13px;
+  font-size: 0.62rem;
+}
+
+.dice-target-handle::before {
+  width: 25px;
+  height: 40px;
+}
+
+.dice-target-handle span,
+.dice-roll-indicator span {
+  min-width: 88px;
+  padding: 0.38rem 0.56rem;
+  margin-bottom: 0.38rem;
+  font-size: 0.72rem;
+}
+
+.dice-roll-indicator::before {
+  width: 17px;
+  height: 17px;
+}
+
+.dice-target-input-row {
+  width: min(282px, 100%);
+}
+
+.dice-odds-ribbon {
+  padding: 0.5rem 0.68rem;
+}
+
+.dice-odds-ribbon strong {
+  font-size: 0.96rem;
+}
+
+.dice-readout-grid {
+  gap: 0.3rem;
+}
+
+.dice-readout-card {
+  min-height: 68px;
+  padding: 0.48rem 0.58rem;
+}
+
+.dice-readout-card strong {
+  font-size: 0.94rem;
+}
+
+.dice-readout-card:first-child strong {
+  font-size: 1.04rem;
+}
+
+.dice-history-strip {
+  gap: 0.42rem;
+  padding: 0.44rem 0.58rem;
+}
+
+.dice-history-head strong {
+  font-size: 0.84rem;
+}
+
+.dice-history-chip {
+  min-width: 58px;
+  min-height: 32px;
+  padding: 0.4rem 0.52rem;
+}
+
+.dice-footer-bar {
+  gap: 0.3rem;
+  padding: 0.24rem 0.5rem;
+}
+
+.dice-footer-actions,
+.dice-footer-utility {
+  gap: 0.24rem;
+}
+
+.dice-footer-brand strong {
+  font-size: 0.76rem;
+}
+
+.dice-footer-brand span {
+  font-size: 0.58rem;
+}
+
+.dice-fairness-button {
+  padding: 0.3rem 0.5rem;
+}
+
+.dice-fairness-button strong {
+  font-size: 0.72rem;
+}
+
+.dice-room-body .audio-dock-toggle {
+  min-height: 30px;
+  padding: 0.34rem 0.54rem;
+}
+
+.dice-footer-note {
+  margin-top: 0;
+  font-size: 0.72rem;
+}
+
+@media (max-height: 940px) and (min-width: 1025px) {
+  .dice-room-body {
+    --dice-shell-gap: 0.38rem;
+  }
+
+  .dice-topnav {
+    padding: 0.46rem 0.66rem;
+  }
+
+  .dice-main-stage {
+    grid-template-columns: minmax(254px, 280px) minmax(0, 1fr);
+    gap: 0.54rem;
+  }
+
+  .dice-sidebar {
+    padding: 0.38rem;
+  }
+
+  .dice-sidebar-section,
+  .dice-control-block {
+    padding: 0.34rem;
+  }
+
+  .dice-game-card {
+    grid-template-rows: auto auto minmax(244px, 1fr) auto auto;
+    gap: 0.36rem;
+    padding: 0.52rem;
+  }
+
+  .dice-result-display {
+    padding: 0.54rem 0.62rem;
+  }
+
+  .dice-slider-stage {
+    gap: 0.46rem;
+    padding: 0.68rem 0.34rem 0.38rem;
+  }
+
+  .dice-slider-shell {
+    padding: 0.7rem 1.18rem;
+  }
+
+  .dice-slider-track {
+    height: 68px;
+  }
+
+  .dice-readout-card {
+    min-height: 60px;
+  }
+
+  .dice-history-strip {
+    padding: 0.34rem 0.46rem;
+  }
+
+  .dice-footer-bar {
+    padding: 0.24rem 0.48rem;
+  }
+}
+
+@media (max-width: 1320px) {
+  .dice-main-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .dice-footer-bar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dice-game-topline,
+  .dice-result-head,
+  .dice-readout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dice-live-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dice-room-body.app-body .dice-shell {
+    width: min(100%, calc(100% - 0.72rem));
+  }
+
+  .dice-topnav {
+    grid-template-columns: 1fr;
+  }
+
+  .dice-live-meta,
+  .dice-readout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dice-scale-row {
+    padding: 0 0.2rem;
+    font-size: 0.72rem;
+  }
+
+  .dice-slider-shell {
+    padding-inline: 0.72rem;
+  }
+
+  .dice-range-input {
+    inset-inline: 0.62rem;
+    width: calc(100% - 1.24rem);
+  }
+
+  .dice-footer-actions,
+  .dice-footer-utility {
+    flex-wrap: wrap;
+  }
+}

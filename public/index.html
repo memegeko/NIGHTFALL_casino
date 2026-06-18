@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/welcome-entry.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/auth.js"></script>
+</head>
+<body class="nightfall-body landing-body welcome-entry-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell welcome-entry-shell">
+    <header class="topbar welcome-entry-topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Fake credits only. Premium multiplayer class project.</span>
+        </div>
+      </a>
+
+      <div class="welcome-entry-topbar-actions">
+        <span class="welcome-entry-badge">No real gambling</span>
+        <a class="button-ghost compact-button" href="/help/index.html">Help</a>
+      </div>
+    </header>
+
+    <main class="welcome-entry-layout">
+      <section class="panel welcome-entry-hero">
+        <div class="welcome-entry-copy">
+          <span class="eyebrow">School Project. Fake Credits Only.</span>
+          <h1>Enter the Nightfall floor.</h1>
+          <p class="hero-text">
+            A cinematic multiplayer casino simulation with live rooms, visible chip action, polished table games,
+            and a dark lounge presentation. Every balance, wager, bonus, and payout uses fake classroom credits only.
+          </p>
+
+          <div class="hero-actions">
+            <button class="button-primary" data-auth-mode-trigger data-auth-target-mode="login" type="button">Log In</button>
+            <button class="button-secondary" data-auth-mode-trigger data-auth-target-mode="register" type="button">Create Account</button>
+          </div>
+        </div>
+
+        <div class="welcome-entry-summary-grid">
+          <article class="summary-card welcome-summary-card">
+            <span>Games</span>
+            <strong>8 modes</strong>
+            <p>Roulette, blackjack, baccarat, craps, slots, video poker, Plinko, and keno.</p>
+          </article>
+          <article class="summary-card welcome-summary-card">
+            <span>Tables</span>
+            <strong>Live rooms</strong>
+            <p>Public lobbies, private invite codes, visible bets, and synced room feeds.</p>
+          </article>
+          <article class="summary-card welcome-summary-card">
+            <span>Credits</span>
+            <strong>2,000 start</strong>
+            <p>New players begin with fake credits and can grow their profile with daily rewards.</p>
+          </article>
+        </div>
+
+        <div class="welcome-entry-feature-grid">
+          <article class="feature-card welcome-feature-card">
+            <span class="welcome-feature-kicker">Realtime Rooms</span>
+            <h3>Premium table presentation</h3>
+            <p>Join active rooms with visible seats, live status, result feeds, and shared fake-credit pacing.</p>
+          </article>
+          <article class="feature-card welcome-feature-card">
+            <span class="welcome-feature-kicker">Nightfall Identity</span>
+            <h3>Profiles with rank and style</h3>
+            <p>Pick a theme, build fake-credit stats, track leaderboard progress, and keep your profile on-brand.</p>
+          </article>
+          <article class="feature-card welcome-feature-card">
+            <span class="welcome-feature-kicker">Safe Scope</span>
+            <h3>No cash, no crypto, no withdrawals</h3>
+            <p>This build is strictly fictional classroom software with no real-money systems anywhere in the stack.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel welcome-auth-panel">
+        <div class="welcome-auth-shell" data-auth-shell>
+          <div class="welcome-auth-tabs" role="tablist" aria-label="Account access">
+            <button class="welcome-auth-tab is-active" data-auth-tab data-auth-target-mode="login" id="auth-tab-login" role="tab" aria-selected="true" aria-controls="auth-panel">
+              Login
+            </button>
+            <button class="welcome-auth-tab" data-auth-tab data-auth-target-mode="register" id="auth-tab-register" role="tab" aria-selected="false" aria-controls="auth-panel">
+              Register
+            </button>
+          </div>
+
+          <div class="welcome-auth-panel-inner" id="auth-panel" role="tabpanel" aria-labelledby="auth-tab-login">
+            <form class="auth-form welcome-auth-form" data-auth-form data-mode="login">
+              <div class="section-heading">
+                <span class="eyebrow" data-auth-eyebrow>Account Access</span>
+                <h2 data-auth-title>Enter the floor</h2>
+                <p data-auth-intro>Use your Nightfall profile to enter the fake-credit casino floor.</p>
+              </div>
+
+              <label class="field">
+                <span>Username</span>
+                <input name="username" type="text" maxlength="18" required autocomplete="username">
+              </label>
+
+              <label class="field">
+                <span>Password</span>
+                <input name="password" type="password" minlength="6" required autocomplete="current-password">
+              </label>
+
+              <button class="button-primary welcome-auth-submit" data-auth-submit type="submit">Log In</button>
+            </form>
+
+            <div class="welcome-auth-support">
+              <p class="welcome-auth-switch-line">
+                <span data-auth-switch-copy>Need a profile?</span>
+                <button class="welcome-auth-switch" data-auth-mode-trigger data-auth-target-mode="register" type="button">Create one here</button>
+              </p>
+
+              <div class="demo-box welcome-auth-note">
+                <div class="welcome-auth-note-head">
+                  <span class="eyebrow" data-auth-note-eyebrow>Demo Users</span>
+                  <strong data-auth-note-title>Quick access</strong>
+                </div>
+                <p data-auth-note-copy><strong>houseguest</strong> / <strong>nightfall123</strong><br><strong>pitboss</strong> / <strong>nightfall123</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Nightfall Casino is a fictional class project using fake credits only. No real gambling, real payments,
+      cryptocurrency, or withdrawals are supported.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Warming the house lights...</h2>
+      <p data-loading-copy>Checking if a player session is already active.</p>
+    </div>
+  </div>
+</body>
+</html>

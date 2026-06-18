@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/blackjack.js"></script>
+</head>
+<body class="nightfall-body blackjack-game-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="blackjack-shell">
+    <header class="blackjack-topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Blackjack table</span>
+        </div>
+      </a>
+
+      <div class="blackjack-room-strip">
+        <span class="eyebrow">School Project</span>
+        <strong data-room-name>Loading table...</strong>
+        <p data-room-meta>Fake credits only. No real gambling, deposits, withdrawals, or crypto.</p>
+        <div class="private-room-code-strip" data-private-room-code hidden>
+          <button class="button-ghost compact-button private-room-code-button" data-room-code-toggle type="button">
+            Show Room Code
+          </button>
+          <span class="private-room-code-value" data-room-code-value hidden></span>
+        </div>
+      </div>
+
+      <div class="blackjack-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button
+          class="button-secondary compact-button"
+          data-chat-toggle
+          data-chat-toggle-mode="topbar"
+          aria-expanded="false"
+          aria-controls="blackjack-chat-drawer"
+          type="button"
+        >
+          Open Feed
+        </button>
+        <button class="button-secondary compact-button" data-unseat-button type="button">Stand Up</button>
+        <button class="button-ghost compact-button" data-leave-room-button type="button">Leave</button>
+      </div>
+    </header>
+
+    <main class="blackjack-screen">
+      <section class="blackjack-main-stage">
+        <div class="blackjack-table-stage">
+          <div class="blackjack-table-header">
+            <p class="table-status-pill" data-table-status>
+              Take a seat, drag chips into your betting circle, and confirm a fake-credit bet.
+            </p>
+            <div class="blackjack-table-meta">
+              <span class="table-meta-pill">3-seat table</span>
+              <span class="table-meta-pill">Fake credits only</span>
+            </div>
+          </div>
+
+          <div class="blackjack-table-scene" data-blackjack-scene>
+            <div class="table-limits-sign">
+              <span>Table Limits</span>
+              <strong>50 / 1,000</strong>
+              <small>Fake credits only</small>
+            </div>
+
+            <div class="table-center-marking" aria-hidden="true">
+              <span>Nightfall Casino</span>
+              <strong>Blackjack</strong>
+              <small>Fake credits only</small>
+            </div>
+
+            <div class="dealer-shoe"></div>
+            <div class="dealer-chip-tray"></div>
+
+            <section class="dealer-station" data-dealer-station>
+              <div class="dealer-copy">
+                <span class="eyebrow">Dealer</span>
+                <strong>House Control</strong>
+                <small>Fictional blackjack dealer</small>
+              </div>
+              <div class="dealer-total-badge" data-dealer-score>?</div>
+              <div class="dealer-turn-indicator" data-turn-indicator>Waiting</div>
+              <div class="dealer-pointer" data-dealer-pointer></div>
+              <div class="dealer-cards card-row" data-dealer-cards></div>
+            </section>
+
+            <div class="blackjack-seat seat-left" data-seat-slot="0"></div>
+            <div class="blackjack-seat seat-center" data-seat-slot="1"></div>
+            <div class="blackjack-seat seat-right" data-seat-slot="2"></div>
+          </div>
+        </div>
+
+        <div class="blackjack-bottom-bar">
+          <section class="bet-console">
+            <div class="bet-console-header">
+              <div>
+                <span class="eyebrow">Chip Tray</span>
+                <h2>Pending bet</h2>
+              </div>
+              <div class="bet-console-values">
+                <span>Pending</span>
+                <strong data-pending-bet>0 cr</strong>
+              </div>
+            </div>
+
+            <div class="bet-chip-tray" data-chip-tray></div>
+
+            <div class="bet-console-actions">
+              <button class="button-primary" data-confirm-bet type="button">Confirm Bet</button>
+              <button class="button-secondary" data-clear-bet type="button">Clear Bet</button>
+              <button class="button-ghost" data-repeat-bet type="button">Repeat Bet</button>
+            </div>
+          </section>
+
+          <section class="action-console">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Actions</span>
+              <h2>Play the hand</h2>
+            </div>
+
+            <div class="blackjack-action-grid">
+              <button class="button-primary action-button" data-blackjack-hit type="button">Hit</button>
+              <button class="button-secondary action-button" data-blackjack-stand type="button">Stand</button>
+              <button class="button-secondary action-button" data-blackjack-double type="button">Double</button>
+              <button class="button-ghost action-button" data-blackjack-split type="button">Split</button>
+            </div>
+
+            <p class="blackjack-action-note">
+              All blackjack bets and payouts in this build use fake credits only.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <aside
+        id="blackjack-chat-drawer"
+        class="blackjack-chat-drawer is-collapsed"
+        data-chat-drawer
+        aria-hidden="true"
+      >
+        <button
+          class="chat-drawer-handle"
+          data-chat-toggle
+          data-chat-toggle-mode="drawer"
+          aria-expanded="false"
+          aria-controls="blackjack-chat-drawer"
+          type="button"
+        >
+          Feed
+        </button>
+
+        <section class="blackjack-chat-card">
+          <div class="blackjack-chat-header">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Chat + Feed</span>
+              <h2>Live table log</h2>
+            </div>
+            <button
+              class="button-ghost compact-button chat-close-button"
+              data-chat-toggle
+              data-chat-toggle-mode="close"
+              aria-expanded="false"
+              aria-controls="blackjack-chat-drawer"
+              type="button"
+            >
+              Hide
+            </button>
+          </div>
+
+          <div class="blackjack-chat-feed activity-feed" data-activity-feed></div>
+
+          <form class="blackjack-chat-form" data-chat-form>
+            <input
+              class="blackjack-chat-input"
+              data-chat-input
+              name="message"
+              type="text"
+              maxlength="160"
+              autocomplete="off"
+              placeholder="Send a short table message"
+            >
+            <button class="button-secondary compact-button" type="submit">Send</button>
+          </form>
+        </section>
+      </aside>
+    </main>
+
+    <div class="blackjack-footer-note">
+      Nightfall Casino is a fake-money school project. No real gambling, no deposits, no withdrawals, no crypto, and no cashout system.
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the blackjack felt...</h2>
+      <p data-loading-copy>Joining the room and syncing players.</p>
+    </div>
+  </div>
+</body>
+</html>

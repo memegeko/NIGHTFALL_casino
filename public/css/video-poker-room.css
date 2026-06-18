@@ -1,0 +1,844 @@
+.video-poker-room-body {
+  --vp-border: rgba(214, 171, 119, 0.16);
+  --vp-border-strong: rgba(214, 171, 119, 0.3);
+  --vp-ember: rgba(135, 38, 38, 0.96);
+  --vp-bronze: rgba(214, 171, 119, 0.9);
+  --vp-text-soft: rgba(231, 219, 201, 0.78);
+  --vp-shell-gap: clamp(0.55rem, 0.8vh, 0.9rem);
+  --vp-header-pad-y: clamp(0.68rem, 0.95vh, 0.88rem);
+  --vp-panel-pad: clamp(0.78rem, 1vh, 1rem);
+  --vp-card-height: clamp(176px, 20vh, 200px);
+  --vp-card-stage-height: clamp(248px, 28vh, 290px);
+  --vp-game-min-height: min(760px, calc(100dvh - 17rem));
+  background:
+    radial-gradient(circle at 16% 0%, rgba(135, 38, 38, 0.16), transparent 24%),
+    radial-gradient(circle at 88% 8%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0d 0%, #090909 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.video-poker-room-body *,
+.video-poker-room-body *::before,
+.video-poker-room-body *::after {
+  box-sizing: border-box;
+}
+
+.video-poker-room-body.app-body .video-poker-shell {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--vp-shell-gap);
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.45rem 0 0.55rem;
+  min-height: 100dvh;
+  height: auto;
+  align-content: start;
+  overflow: visible;
+}
+
+.video-poker-room-body.app-body .video-poker-shell > main {
+  min-height: auto;
+  overflow: visible;
+}
+
+.video-poker-topnav,
+.video-poker-room-header,
+.video-poker-sidebar,
+.video-poker-game-card {
+  border-radius: 30px;
+  border: 1px solid var(--vp-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.97), rgba(10, 10, 11, 0.99));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+}
+
+.video-poker-topbar-brand-group,
+.video-poker-top-actions,
+.video-poker-topbar-button-row,
+.video-poker-utility-actions,
+.video-poker-utility-support,
+.video-poker-status-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.video-poker-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: var(--vp-header-pad-y) 0.88rem;
+}
+
+.video-poker-topnav-links {
+  justify-content: center;
+}
+
+.video-poker-top-actions {
+  justify-content: flex-end;
+}
+
+.video-poker-room-brand-chip {
+  display: grid;
+  gap: 0.14rem;
+  padding: 0.55rem 0.82rem;
+  border-radius: 18px;
+  border: 1px solid var(--vp-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.video-poker-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.video-poker-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.video-poker-screen,
+.video-poker-main-stage {
+  display: grid;
+  gap: var(--vp-shell-gap);
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  align-content: start;
+  overflow: visible;
+}
+
+.video-poker-screen {
+  grid-template-rows: auto auto;
+}
+
+.video-poker-room-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+  gap: 0.85rem;
+  padding: 0.8rem 0.92rem;
+}
+
+.video-poker-room-copy {
+  display: grid;
+  gap: 0.24rem;
+}
+
+.video-poker-room-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+}
+
+.video-poker-room-copy p,
+.video-poker-action-note,
+.video-poker-action-stage-copy p,
+.video-poker-field > span {
+  margin: 0;
+  color: var(--vp-text-soft);
+}
+
+.video-poker-info-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.video-poker-info-card,
+.video-poker-summary-card {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+  padding: 0.72rem 0.82rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+}
+
+.video-poker-info-card strong,
+.video-poker-summary-card strong {
+  color: var(--text);
+}
+
+.video-poker-info-card small {
+  color: rgba(231, 219, 201, 0.62);
+}
+
+.video-poker-main-stage {
+  grid-template-columns: minmax(294px, 332px) minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-items: start;
+}
+
+.video-poker-main-stage > * {
+  min-width: 0;
+}
+
+.video-poker-sidebar {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  min-width: 0;
+  align-self: start;
+  height: auto;
+  overflow: hidden;
+}
+
+.video-poker-sidebar-section {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.62rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+}
+
+.video-poker-sidebar-play {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(36, 21, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.video-poker-field {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.video-poker-field > span,
+.video-poker-summary-card span,
+.video-poker-paytable-head span,
+.video-poker-paytable-row small,
+.video-poker-result-strip span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(229, 217, 199, 0.6);
+}
+
+.video-poker-amount-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.28rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background: rgba(10, 10, 11, 0.65);
+}
+
+.video-poker-amount-row input {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 0.82rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.video-poker-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(68, 46, 27, 0.96), rgba(28, 20, 15, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 65%);
+  color: rgba(245, 233, 215, 0.86);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.video-poker-chip-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.video-poker-chip-row .plinko-chip-button {
+  min-height: 46px;
+  border-radius: 14px;
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(26, 18, 19, 0.96), rgba(12, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  color: #fff5e7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 10px 18px rgba(0, 0, 0, 0.2);
+}
+
+.video-poker-chip-row .plinko-chip-button.is-selected {
+  border-color: rgba(214, 171, 119, 0.3);
+  background:
+    linear-gradient(180deg, rgba(135, 38, 38, 0.96), rgba(91, 25, 25, 1)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 70%);
+}
+
+.video-poker-quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.video-poker-mini-action,
+.video-poker-footer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.56rem 0.72rem;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 72%);
+  color: rgba(236, 225, 208, 0.8);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.video-poker-mini-action:hover,
+.video-poker-footer-button:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+  border-color: var(--vp-border-strong);
+}
+
+.video-poker-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.36rem;
+}
+
+.video-poker-sidebar-play-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.video-poker-sidebar-action,
+.video-poker-main-action {
+  min-height: 54px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 22px 34px rgba(60, 9, 9, 0.28),
+    0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.video-poker-sidebar-action:hover,
+.video-poker-main-action:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 26px 38px rgba(60, 9, 9, 0.3),
+    0 0 24px rgba(135, 38, 38, 0.14);
+}
+
+.video-poker-game-card {
+  display: grid;
+  grid-template-rows: auto auto minmax(var(--vp-card-stage-height), auto) auto auto;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  min-height: var(--vp-game-min-height);
+  padding: var(--vp-panel-pad);
+  align-content: start;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(135, 38, 38, 0.16), transparent 20%),
+    radial-gradient(circle at 86% 18%, rgba(214, 171, 119, 0.08), transparent 16%),
+    linear-gradient(180deg, rgba(20, 14, 15, 0.97), rgba(8, 8, 9, 0.99));
+}
+
+.video-poker-status-strip {
+  display: grid;
+  gap: 0.38rem;
+}
+
+.video-poker-status-meta {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.video-poker-payout-board {
+  display: grid;
+  gap: 0.46rem;
+  padding: 0.68rem 0.76rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 52%),
+    linear-gradient(180deg, rgba(14, 12, 13, 0.9), rgba(8, 8, 9, 0.86));
+}
+
+.video-poker-payout-table {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.video-poker-paytable-head,
+.video-poker-paytable-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.video-poker-paytable-head {
+  padding: 0 0.1rem 0.12rem;
+}
+
+.video-poker-paytable-head strong,
+.video-poker-paytable-row strong,
+.video-poker-paytable-row em {
+  color: var(--text);
+  font-style: normal;
+}
+
+.video-poker-paytable-row {
+  padding: 0.46rem 0.62rem;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 171, 119, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 48%);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.video-poker-paytable-row.is-winning-row {
+  border-color: rgba(214, 171, 119, 0.28);
+  background:
+    linear-gradient(180deg, rgba(135, 38, 38, 0.26), rgba(28, 16, 16, 0.86)),
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.1), transparent 48%);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 171, 119, 0.08),
+    0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.video-poker-card-stage {
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.05rem 0.1rem 0;
+  align-content: start;
+  min-height: var(--vp-card-stage-height);
+}
+
+.video-poker-card-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.72rem;
+  min-width: 0;
+  align-items: start;
+}
+
+.video-poker-card {
+  position: relative;
+  min-height: var(--vp-card-height);
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  gap: 0.28rem;
+  padding: 0.78rem 0.64rem 0.72rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background: linear-gradient(180deg, rgba(245, 242, 233, 0.98), rgba(220, 213, 196, 0.98));
+  color: #14181e;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  overflow: hidden;
+}
+
+.video-poker-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.24);
+}
+
+.video-poker-card.is-placeholder {
+  justify-items: stretch;
+  background:
+    linear-gradient(180deg, rgba(28, 24, 34, 0.98), rgba(12, 12, 18, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 72%);
+  color: #e5d4b2;
+  border-color: rgba(214, 171, 119, 0.16);
+}
+
+.video-poker-card.is-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at center, rgba(135, 38, 38, 0.16), transparent 58%),
+    linear-gradient(180deg, rgba(18, 15, 20, 0.94), rgba(10, 10, 13, 0.98));
+}
+
+.video-poker-card-back-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  min-height: 100%;
+  text-align: center;
+}
+
+.video-poker-card-back-copy strong {
+  font-size: 1.18rem;
+  color: #fff5e7;
+}
+
+.video-poker-card-back-copy span {
+  color: rgba(231, 219, 201, 0.72);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.video-poker-card.is-held {
+  border-color: rgba(214, 171, 119, 0.38);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(214, 171, 119, 0.12),
+    0 0 26px rgba(135, 38, 38, 0.1);
+}
+
+.video-poker-card.is-winning {
+  border-color: rgba(129, 188, 141, 0.34);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(129, 188, 141, 0.12),
+    0 0 28px rgba(129, 188, 141, 0.14);
+}
+
+.video-poker-card.is-final {
+  animation: video-poker-card-flip 420ms ease both;
+}
+
+.video-poker-card.is-red {
+  color: #8f1f28;
+}
+
+.video-poker-card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(18, 17, 20, 0.12);
+  color: rgba(20, 24, 30, 0.68);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.video-poker-card.is-held .video-poker-card-badge {
+  background: rgba(135, 38, 38, 0.12);
+  color: #6f1d1d;
+}
+
+.video-poker-card.is-winning .video-poker-card-badge {
+  background: rgba(40, 87, 51, 0.12);
+  color: #205635;
+}
+
+.video-poker-card-suit {
+  font-size: 1.3rem;
+}
+
+.video-poker-card strong {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.video-poker-card small,
+.video-poker-card em {
+  font-style: normal;
+}
+
+.video-poker-card em {
+  color: rgba(20, 24, 30, 0.6);
+  font-size: 0.72rem;
+}
+
+.video-poker-result-strip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  padding-top: 0.14rem;
+  border-top: 1px solid rgba(214, 171, 119, 0.1);
+}
+
+.video-poker-result-strip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.video-poker-action-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.42rem;
+  padding: 0.1rem 0 0;
+  text-align: center;
+}
+
+.video-poker-action-stage-copy {
+  display: grid;
+  gap: 0.08rem;
+  max-width: 28rem;
+}
+
+.video-poker-main-action {
+  min-width: min(280px, 100%);
+}
+
+.video-poker-utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.video-poker-utility-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.video-poker-utility-support {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.video-poker-audio-host {
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+
+.video-poker-room-body .audio-dock {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  justify-items: end;
+  pointer-events: auto;
+}
+
+.video-poker-room-body .audio-dock-toggle {
+  min-width: 92px;
+  min-height: 42px;
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.1), transparent 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+.video-poker-room-body .audio-dock-panel {
+  width: min(300px, calc(100vw - 2rem));
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(23, 16, 17, 0.98), rgba(9, 9, 10, 0.99)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 48%);
+}
+
+.video-poker-fairness-button {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 146px;
+  padding: 0.5rem 0.72rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    linear-gradient(180deg, rgba(45, 31, 20, 0.96), rgba(18, 13, 12, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 68%);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.video-poker-fairness-button strong {
+  font-size: 0.88rem;
+}
+
+.video-poker-footer-note {
+  margin: 0;
+  text-align: center;
+  color: rgba(229, 217, 199, 0.68);
+  font-size: 0.82rem;
+}
+
+@media (max-height: 980px) and (min-width: 981px) {
+  .video-poker-room-body {
+    --vp-shell-gap: 0.55rem;
+    --vp-header-pad-y: 0.62rem;
+    --vp-panel-pad: 0.72rem;
+    --vp-card-height: 168px;
+    --vp-card-stage-height: 232px;
+    --vp-game-min-height: calc(100dvh - 15.8rem);
+  }
+
+  .video-poker-room-copy h1 {
+    font-size: clamp(2rem, 3vw, 2.85rem);
+  }
+
+  .video-poker-room-header {
+    padding: 0.72rem 0.88rem;
+  }
+
+  .video-poker-info-card,
+  .video-poker-summary-card {
+    padding: 0.62rem 0.72rem;
+  }
+
+  .video-poker-sidebar {
+    padding: 0.64rem;
+  }
+
+  .video-poker-sidebar-section {
+    padding: 0.58rem;
+  }
+
+  .video-poker-paytable-row {
+    padding: 0.42rem 0.56rem;
+  }
+
+  .video-poker-main-action,
+  .video-poker-sidebar-action {
+    min-height: 50px;
+  }
+}
+
+@keyframes video-poker-card-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-18deg) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) translateY(0);
+  }
+}
+
+@media (max-width: 1280px) {
+  .video-poker-room-header,
+  .video-poker-main-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .video-poker-topnav {
+    grid-template-columns: 1fr;
+  }
+
+  .video-poker-topnav-links,
+  .video-poker-top-actions,
+  .video-poker-topbar-button-row,
+  .video-poker-utility-actions,
+  .video-poker-utility-support {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+ 
+  .video-poker-utility-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 980px) {
+  .video-poker-info-strip,
+  .video-poker-chip-row,
+  .video-poker-quick-row {
+    grid-template-columns: 1fr;
+  }
+
+  .video-poker-status-meta {
+    justify-content: flex-start;
+  }
+
+  .video-poker-paytable-head,
+  .video-poker-paytable-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .video-poker-paytable-head span:last-child,
+  .video-poker-paytable-row em {
+    display: none;
+  }
+
+  .video-poker-card-row {
+    grid-template-columns: repeat(5, minmax(140px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .video-poker-game-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .video-poker-room-body.app-body .video-poker-shell {
+    width: min(100%, calc(100% - 0.7rem));
+    gap: 0.75rem;
+    padding-top: 0.45rem;
+  }
+
+  .video-poker-topnav,
+  .video-poker-room-header,
+  .video-poker-sidebar,
+  .video-poker-game-card {
+    border-radius: 24px;
+  }
+
+  .video-poker-room-copy h1 {
+    font-size: clamp(2rem, 12vw, 2.8rem);
+  }
+
+  .video-poker-card {
+    min-height: 200px;
+  }
+
+  .video-poker-result-strip {
+    display: grid;
+    justify-items: flex-start;
+  }
+
+  .video-poker-room-body .audio-dock-panel {
+    width: min(260px, calc(100vw - 1.5rem));
+  }
+}

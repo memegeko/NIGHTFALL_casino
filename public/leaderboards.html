@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboards | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/leaderboards.js"></script>
+</head>
+<body class="nightfall-body app-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Competitive floor board</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/leaderboards.html" class="is-active">Leaderboards</a>
+        <a href="/house-rewards.html">House Rewards</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="leaderboards-layout">
+      <section class="panel featured-event-banner" data-leaderboard-event-banner>
+        <div>
+          <span class="eyebrow">Nightfall Spotlight</span>
+          <h1 data-leaderboard-event-title>Loading leaderboard spotlight...</h1>
+          <p data-leaderboard-event-copy>Checking the current casino event rotation.</p>
+        </div>
+        <div class="featured-event-meta">
+          <span class="featured-badge" data-leaderboard-event-badge>Featured</span>
+          <strong data-leaderboard-event-game>Featured Game</strong>
+        </div>
+      </section>
+
+      <section class="leaderboards-grid">
+        <section class="panel dashboard-section">
+          <div class="section-heading">
+            <span class="eyebrow">Categories</span>
+            <h2>Competitive Boards</h2>
+          </div>
+          <div class="filter-tabs leaderboard-tabs" data-leaderboard-tabs></div>
+          <div class="leaderboard-board">
+            <div class="leaderboard-board-head">
+              <div>
+                <h3 data-leaderboard-title>Leaderboard</h3>
+                <p class="muted-copy" data-leaderboard-copy>Checking the ranked entries.</p>
+              </div>
+              <span class="status-chip is-ready">All-Time</span>
+            </div>
+            <div class="leaderboard-list" data-leaderboard-list></div>
+          </div>
+        </section>
+
+        <aside class="leaderboards-side">
+          <section class="panel dashboard-section">
+            <div class="section-heading">
+              <span class="eyebrow">Casino Feed</span>
+              <h2>Recent Floor Activity</h2>
+            </div>
+            <div class="casino-feed-list compact-feed" data-leaderboard-activity></div>
+          </section>
+
+          <section class="panel dashboard-section">
+            <div class="section-heading">
+              <span class="eyebrow">Fake Credits Only</span>
+              <h2>School Project Notice</h2>
+            </div>
+            <p>
+              Leaderboards track fictional stats, fake-credit wins, and Nightfall progression only.
+              No real gambling, real-money payouts, deposits, withdrawals, or crypto systems exist.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Nightfall Casino leaderboards compare fake-credit-only school project progress and fictional wins.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the competitive board...</h2>
+      <p data-loading-copy>Fetching ranked floor data.</p>
+    </div>
+  </div>
+</body>
+</html>

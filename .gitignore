@@ -1,0 +1,5 @@
+node_modules/
+.env
+server/database/nightfall.db
+server/database/nightfall.db-shm
+server/database/nightfall.db-wal

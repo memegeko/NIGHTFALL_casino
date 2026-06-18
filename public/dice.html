@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dice-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/dice.js"></script>
+</head>
+<body class="nightfall-body app-body dice-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell dice-shell">
+    <header class="topbar dice-topnav">
+      <div class="dice-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Threshold room</span>
+          </div>
+        </a>
+        <div class="dice-room-brand-chip">
+          <span>Room</span>
+          <strong>Emberline Dice</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav dice-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/dice.html">Dice</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="dice-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="dice-topbar-button-row">
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dice-screen">
+      <section class="dice-main-stage">
+        <aside class="panel dice-sidebar" data-component="DiceSidebar">
+          <section class="dice-sidebar-section dice-sidebar-control">
+            <div class="section-heading compact-heading dice-sidebar-heading">
+              <span class="eyebrow">Solo Roll</span>
+              <h2>Emberline Dice</h2>
+            </div>
+
+            <div class="dice-segmented-toggle" role="tablist" aria-label="Dice mode">
+              <button class="dice-segment-button is-active" data-dice-view="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="dice-segment-button" data-dice-view="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+
+            <div class="dice-field-stack">
+              <div class="dice-control-block">
+                <span class="dice-section-label">Bet Controls</span>
+                <label class="dice-field" for="dice-amount">
+                  <span>Amount</span>
+                  <div class="dice-amount-row">
+                    <input id="dice-amount" data-dice-amount type="number" min="25" step="1" value="100">
+                    <span class="dice-input-pill">CR</span>
+                  </div>
+                </label>
+
+                <div class="dice-quick-row">
+                  <button class="dice-mini-action" data-dice-modifier="half" type="button">1/2</button>
+                  <button class="dice-mini-action" data-dice-modifier="double" type="button">2x</button>
+                  <button class="dice-mini-action" data-dice-modifier="max" type="button">Max Bet</button>
+                </div>
+              </div>
+
+              <div class="dice-control-block">
+                <span class="dice-section-label">Target Controls</span>
+                <div class="dice-roll-toggle" role="tablist" aria-label="Roll direction">
+                  <button class="dice-roll-mode is-active" data-dice-roll-mode="over" type="button" aria-pressed="true">Roll Over</button>
+                  <button class="dice-roll-mode" data-dice-roll-mode="under" type="button" aria-pressed="false">Roll Under</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dice-sidebar-section dice-sidebar-auto" data-dice-auto-panel hidden>
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Autoplay</span>
+              <h3>Auto ladder</h3>
+            </div>
+
+            <div class="dice-auto-grid">
+              <label class="dice-field" for="dice-auto-rounds">
+                <span>Rounds</span>
+                <div class="dice-amount-row">
+                  <input id="dice-auto-rounds" data-dice-auto-rounds type="number" min="1" step="1" value="10">
+                  <span class="dice-input-pill">Plays</span>
+                </div>
+              </label>
+
+              <label class="dice-field" for="dice-auto-win-adjust">
+                <span>On win</span>
+                <div class="dice-amount-row">
+                  <input id="dice-auto-win-adjust" data-dice-auto-win-adjust type="number" step="0.1" value="0">
+                  <span class="dice-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="dice-field" for="dice-auto-loss-adjust">
+                <span>On loss</span>
+                <div class="dice-amount-row">
+                  <input id="dice-auto-loss-adjust" data-dice-auto-loss-adjust type="number" step="0.1" value="0">
+                  <span class="dice-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="dice-field" for="dice-stop-profit">
+                <span>Stop profit</span>
+                <div class="dice-amount-row">
+                  <input id="dice-stop-profit" data-dice-stop-profit type="number" min="0" step="1" value="0">
+                  <span class="dice-input-pill">CR</span>
+                </div>
+              </label>
+
+              <label class="dice-field" for="dice-stop-loss">
+                <span>Stop loss</span>
+                <div class="dice-amount-row">
+                  <input id="dice-stop-loss" data-dice-stop-loss type="number" min="0" step="1" value="0">
+                  <span class="dice-input-pill">CR</span>
+                </div>
+              </label>
+            </div>
+
+            <article class="dice-advanced-note">
+              <span>Advanced scaffold</span>
+              <strong>Strategy presets can layer in here later.</strong>
+            </article>
+          </section>
+
+          <section class="dice-sidebar-section dice-sidebar-play">
+            <article class="dice-payout-card">
+              <span>Net Gain on Win</span>
+              <strong data-dice-net-win>98 cr</strong>
+              <small data-dice-sidebar-note>Set the target line, choose over or under, and roll against the house threshold.</small>
+            </article>
+
+            <div class="dice-play-stack">
+              <span class="dice-section-label">Primary Action</span>
+              <button class="button-primary dice-play-button" data-dice-play type="button">Roll Dice</button>
+              <button class="button-secondary dice-random-button" data-dice-random-target type="button">Random Target</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel dice-game-card" data-component="DiceGameCard">
+          <div class="dice-game-topline">
+            <div class="dice-game-copy">
+              <span class="eyebrow">Dice</span>
+              <strong data-dice-header-state>Ready to roll</strong>
+              <small data-dice-header-copy>Drag the target, set the odds, and fire a fast fake-credit roll.</small>
+            </div>
+
+            <div class="dice-status-strip">
+              <p class="table-status-pill" data-dice-status>Choose a target, pick over or under, and roll when the line looks right.</p>
+            </div>
+          </div>
+
+          <div class="dice-result-head">
+            <article class="dice-result-display" data-dice-result-state="idle">
+              <span>Last Roll</span>
+              <strong data-dice-last-roll>--.--</strong>
+              <small data-dice-last-outcome>Waiting for the first throw.</small>
+            </article>
+
+            <div class="dice-live-meta">
+              <article class="dice-mini-stat-card">
+                <span>Current mode</span>
+                <strong data-dice-mode-copy>Roll Over</strong>
+              </article>
+              <article class="dice-mini-stat-card">
+                <span>Expected payout</span>
+                <strong data-dice-current-payout>198 cr</strong>
+              </article>
+              <article class="dice-mini-stat-card">
+                <span>Auto state</span>
+                <strong data-dice-auto-state>Idle</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="dice-slider-stage">
+            <div class="dice-scale-row">
+              <span>0</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100</span>
+            </div>
+
+            <div class="dice-slider-shell" data-dice-mode-style="over">
+              <div class="dice-slider-track">
+                <div class="dice-zone dice-zone-loss" data-dice-loss-zone></div>
+                <div class="dice-zone dice-zone-win" data-dice-win-zone></div>
+                <span class="dice-zone-label dice-zone-label-loss">Miss side</span>
+                <span class="dice-zone-label dice-zone-label-win">Win side</span>
+                <div class="dice-target-handle" data-dice-target-handle>
+                  <span data-dice-target-badge>> 50.50</span>
+                </div>
+                <div class="dice-roll-indicator" data-dice-roll-indicator hidden>
+                  <span data-dice-roll-indicator-copy>64.22</span>
+                </div>
+              </div>
+              <input class="dice-range-input" data-dice-target-range type="range" min="100" max="9899" step="1" value="5050" aria-label="Dice target">
+            </div>
+
+            <div class="dice-target-input-row">
+              <label class="dice-field" for="dice-target-number">
+                <span>Target</span>
+                <div class="dice-amount-row">
+                  <input id="dice-target-number" data-dice-target-number type="number" min="1" max="98.99" step="0.01" value="50.50">
+                  <span class="dice-input-pill">Line</span>
+                </div>
+              </label>
+            </div>
+
+            <article class="dice-odds-ribbon">
+              <span data-dice-threshold-call>Over 50.50</span>
+              <strong data-dice-odds-call>49.50% chance for 2.0000x</strong>
+            </article>
+          </div>
+
+          <div class="dice-readout-grid">
+            <article class="dice-readout-card">
+              <span>Multiplier</span>
+              <strong data-dice-multiplier>2.0000x</strong>
+            </article>
+            <article class="dice-readout-card">
+              <span>Target</span>
+              <strong data-dice-target-copy>Over 50.50</strong>
+            </article>
+            <article class="dice-readout-card">
+              <span>Win Chance</span>
+              <strong data-dice-win-chance>49.50%</strong>
+            </article>
+            <article class="dice-readout-card">
+              <span>Session Net</span>
+              <strong data-dice-session-net>0 cr</strong>
+            </article>
+          </div>
+
+          <div class="dice-history-strip">
+            <div class="dice-history-head">
+              <span class="eyebrow">Recent Throws</span>
+              <strong data-dice-history-title>Fresh table state</strong>
+            </div>
+            <div class="dice-history-row" data-dice-history></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="dice-footer-bar" data-component="DiceFooterBar">
+      <div class="dice-footer-actions">
+        <button class="dice-footer-button" data-dice-utility="history" type="button">History</button>
+        <button class="dice-footer-button" data-dice-utility="fullscreen" type="button">Fullscreen</button>
+      </div>
+
+      <a class="dice-footer-brand" href="/dashboard.html">
+        <span class="dice-footer-brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Emberline Dice</span>
+        </div>
+      </a>
+
+      <div class="dice-footer-utility">
+        <div class="dice-audio-host" data-audio-dock-host></div>
+        <a class="dice-fairness-button" href="/help/dice.html#math">
+          <span class="eyebrow">Fairness</span>
+          <strong>Server-resolved roll math</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer dice-footer-note">
+      Fake credits only. Nightfall Casino Dice uses fictional balances and does not support real-money gambling or cash value of any kind.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Preparing Dice...</h2>
+      <p data-loading-copy>Building the target line and payout math.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Poker Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Video Poker guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div><strong>Nightfall Casino</strong><span>Video Poker guide</span></div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Video Poker Manual</span>
+        <h1>Video Poker Guide</h1>
+        <p>Learn the Jacks or Better ruleset, the five-card deal-and-draw flow, and how Nightfall resolves fake-credit payouts.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Solo machine</span>
+          <span class="help-pill">Jacks or Better</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Hand Works</a>
+          <a href="#holds">Holding and Drawing</a>
+          <a href="#paytable">Paytable</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>Video Poker is a five-card draw game presented like a polished casino machine. In this version, Nightfall uses a Jacks or Better paytable and one draw after the opening deal.</p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>Your goal is to finish with the highest qualifying poker hand possible after the draw. Winning hands return fake credits according to the paytable.</p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Hand Works</h2>
+            <ol>
+              <li>Choose a fake-credit bet and press Deal.</li>
+              <li>Five cards are dealt.</li>
+              <li>Select any cards you want to hold.</li>
+              <li>Press Draw once to replace the unheld cards.</li>
+              <li>The server evaluates the final hand and pays out if it qualifies.</li>
+            </ol>
+          </article>
+
+          <article id="holds" class="panel help-card">
+            <h2>Holding and Drawing</h2>
+            <p>Held cards stay in place for the draw. Unheld cards are discarded and replaced from the remaining deck.</p>
+            <p>If you reload the page before drawing, the active hand is resumed from the server.</p>
+          </article>
+
+          <article id="paytable" class="panel help-card">
+            <h2>Supported Hands and Paytable</h2>
+            <ul>
+              <li>Jacks or Better</li>
+              <li>Two Pair</li>
+              <li>Three of a Kind</li>
+              <li>Straight</li>
+              <li>Flush</li>
+              <li>Full House</li>
+              <li>Four of a Kind</li>
+              <li>Straight Flush</li>
+              <li>Royal Flush</li>
+            </ul>
+            <p>Payout is the hand multiplier multiplied by your fake-credit bet size.</p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>Nightfall uses a fixed Jacks or Better paytable and server-resolved hands. There is no multi-draw mode and no real-money machine logic.</p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>Video Poker uses fake credits only. There are no deposits, withdrawals, cash value, or crypto systems in this project.</p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Look for strong pairs or four-card draws before deciding what to hold.</li>
+              <li>Use smaller fake-credit bets while learning the paytable.</li>
+              <li>Watch the history panel to compare final hands and payouts.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/video-poker.html">Go to Video Poker</a>
+            <a class="button-secondary" href="/help/keno.html">Next: Keno Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino Video Poker uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Video Poker guide...</h2>
+      <p data-loading-copy>Preparing Video Poker instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

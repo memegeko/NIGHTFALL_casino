@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baccarat | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/baccarat-room.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/baccarat.js"></script>
+</head>
+<body class="nightfall-body app-body baccarat-game-body baccarat-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell baccarat-shell">
+    <header class="topbar baccarat-topbar baccarat-room-topnav">
+      <div class="baccarat-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Baccarat salon. Fake credits only.</span>
+          </div>
+        </a>
+        <div class="baccarat-room-brand-chip">
+          <span>Room</span>
+          <strong>Baccarat</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav baccarat-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/dashboard.html#games">Games</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/leaderboards.html">Leaderboards</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="baccarat-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="baccarat-topbar-button-row">
+          <button class="button-secondary compact-button" data-unseat-button type="button">Stand Up</button>
+          <button class="button-ghost compact-button" data-leave-room-button type="button">Leave Table</button>
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="baccarat-screen">
+      <section class="panel baccarat-room-header" data-component="BaccaratHeader">
+        <div class="baccarat-room-copy">
+          <span class="eyebrow">Automatic Baccarat</span>
+          <h1 data-room-name>Loading table...</h1>
+          <p data-room-meta>Fake credits only. No real gambling, deposits, withdrawals, or crypto.</p>
+          <div class="private-room-code-strip baccarat-private-room-code" data-private-room-code hidden>
+            <button class="button-ghost compact-button private-room-code-button" data-room-code-toggle type="button">
+              Show Room Code
+            </button>
+            <span class="private-room-code-value" data-room-code-value hidden></span>
+          </div>
+        </div>
+
+        <div class="baccarat-info-strip" data-component="BaccaratInfoStrip">
+          <article class="baccarat-info-card baccarat-info-card-primary">
+            <span class="eyebrow">Dealer / Flow</span>
+            <strong>House Control</strong>
+            <small>Server-resolved salon flow</small>
+            <div class="baccarat-info-inline">
+              <div class="baccarat-info-mini" data-table-limits>
+                <span>Table limits</span>
+                <strong>--</strong>
+                <small>Fake credits only</small>
+              </div>
+              <div class="baccarat-info-mini">
+                <span>Table type</span>
+                <strong>Multiplayer</strong>
+                <small>Player, Tie, Banker</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="baccarat-info-card baccarat-info-card-secondary">
+            <div class="baccarat-info-grid">
+              <div class="baccarat-info-mini">
+                <span>Round</span>
+                <strong data-phase-label>Betting Open</strong>
+                <small data-phase-copy>Confirm before the table locks.</small>
+              </div>
+              <div class="baccarat-info-mini">
+                <span>Outcome</span>
+                <strong data-outcome-label>Waiting</strong>
+                <small data-outcome-copy>Player, Banker, or Tie.</small>
+              </div>
+              <div class="baccarat-info-mini">
+                <span>Natural</span>
+                <strong data-natural-label>None</strong>
+                <small data-natural-copy>Natural 8 or 9 ends the draw.</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="baccarat-main-stage">
+        <div class="baccarat-stage-grid">
+          <aside class="panel baccarat-chip-console baccarat-sidebar" data-component="BaccaratSidebar">
+            <section class="baccarat-sidebar-section baccarat-sidebar-mode-block">
+              <div class="section-heading compact-heading">
+                <span class="eyebrow">Mode</span>
+                <h2>Bet control</h2>
+              </div>
+              <div class="baccarat-segmented-toggle" role="tablist" aria-label="Baccarat control mode">
+                <button class="baccarat-segment-button is-active" data-baccarat-mode="manual" type="button" aria-pressed="true">Manual</button>
+                <button class="baccarat-segment-button" data-baccarat-mode="auto" type="button" aria-pressed="false">Auto</button>
+              </div>
+            </section>
+
+            <section class="baccarat-sidebar-section" data-component="BaccaratChipSelector">
+              <div class="section-heading compact-heading">
+                <span class="eyebrow">Chip Stack</span>
+                <h2>Select value</h2>
+              </div>
+              <div class="baccarat-chip-selector">
+                <button class="baccarat-chip-nav" data-chip-prev type="button" aria-label="Previous chip values">‹</button>
+                <div class="baccarat-chip-tray" data-chip-tray></div>
+                <button class="baccarat-chip-nav" data-chip-next type="button" aria-label="Next chip values">›</button>
+              </div>
+
+              <label class="baccarat-field" for="baccarat-chip-amount">
+                <span>Selected amount</span>
+                <div class="baccarat-amount-row">
+                  <input id="baccarat-chip-amount" data-chip-amount type="number" min="25" step="1" value="100">
+                  <span class="baccarat-input-pill">CR</span>
+                </div>
+              </label>
+
+              <div class="baccarat-quick-row">
+                <button class="baccarat-mini-action" data-chip-modifier="half" type="button">1/2</button>
+                <button class="baccarat-mini-action" data-chip-modifier="double" type="button">2x</button>
+              </div>
+            </section>
+
+            <section class="baccarat-sidebar-section baccarat-sidebar-play-block" data-component="BaccaratPlayControls">
+              <div class="section-heading compact-heading">
+                <span class="eyebrow">Play</span>
+                <h2>Lock the round</h2>
+              </div>
+              <div class="baccarat-play-stack">
+                <button class="button-primary baccarat-play-button" data-confirm-bets type="button">Confirm Bet</button>
+                <div class="baccarat-secondary-actions">
+                  <button class="button-secondary" data-repeat-bets type="button">Repeat</button>
+                  <button class="button-ghost" data-undo-bets type="button">Undo</button>
+                  <button class="button-ghost" data-clear-bets type="button">Clear</button>
+                </div>
+                <p class="baccarat-play-hint" data-baccarat-play-hint>Select a chip, choose Player, Tie, or Banker, then confirm before betting closes.</p>
+              </div>
+            </section>
+
+            <section class="baccarat-sidebar-section baccarat-action-console" data-component="BaccaratSidebarSummary">
+              <div class="section-heading compact-heading">
+                <span class="eyebrow">Live read</span>
+                <h2 data-selection-label>No zone selected</h2>
+              </div>
+              <p class="baccarat-action-copy" data-selection-copy>
+                Select a chip, then click Player, Banker, or Tie to stage a fake-credit bet.
+              </p>
+
+              <div class="baccarat-sidebar-mini-stats baccarat-sidebar-mini-stats-wide">
+                <article class="baccarat-sidebar-stat">
+                  <span>Pending</span>
+                  <strong data-pending-total>0 cr</strong>
+                </article>
+                <article class="baccarat-sidebar-stat">
+                  <span>Locked</span>
+                  <strong data-confirmed-total>0 cr</strong>
+                </article>
+                <article class="baccarat-sidebar-stat">
+                  <span>Total</span>
+                  <strong data-committed-total>0 cr</strong>
+                </article>
+              </div>
+
+              <div class="baccarat-result-pill-row">
+                <article class="baccarat-summary-card">
+                  <span>Round</span>
+                  <strong data-outcome-label-secondary>Watching</strong>
+                </article>
+                <article class="baccarat-summary-card">
+                  <span>Result</span>
+                  <strong data-result-net>Waiting</strong>
+                </article>
+              </div>
+            </section>
+          </aside>
+
+          <section class="panel baccarat-table-block baccarat-table-card" data-baccarat-scene data-component="BaccaratTableCard">
+            <div class="baccarat-table-header">
+              <p class="table-status-pill" data-table-status>
+                Place fake-credit chips on Player, Banker, or Tie, then confirm before betting closes.
+              </p>
+              <div class="baccarat-table-status-strip" data-component="BaccaratStatusStrip">
+                <article class="baccarat-table-stat">
+                  <span>Round</span>
+                  <strong data-table-phase>Betting open</strong>
+                  <small>Salon live</small>
+                </article>
+                <article class="baccarat-table-stat">
+                  <span>Outcome</span>
+                  <strong data-table-outcome>Waiting</strong>
+                  <small data-table-outcome-copy>Awaiting deal</small>
+                </article>
+                <article class="baccarat-table-stat">
+                  <span>Rule</span>
+                  <strong>Tie pays 8 to 1</strong>
+                  <small>Player 1:1 · Banker 0.95:1</small>
+                </article>
+              </div>
+            </div>
+
+            <div class="baccarat-table-surface">
+              <div class="baccarat-felt-toprow">
+                <section class="baccarat-seat-row-shell">
+                  <div class="baccarat-seat-row">
+                    <div class="baccarat-seat" data-seat-slot="0"></div>
+                    <div class="baccarat-seat" data-seat-slot="1"></div>
+                    <div class="baccarat-seat" data-seat-slot="2"></div>
+                    <div class="baccarat-seat" data-seat-slot="3"></div>
+                    <div class="baccarat-seat" data-seat-slot="4"></div>
+                    <div class="baccarat-seat" data-seat-slot="5"></div>
+                  </div>
+                </section>
+
+                <div class="baccarat-shoe-visual" data-component="BaccaratDeckVisual" aria-hidden="true">
+                  <div class="baccarat-shoe-stack">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="baccarat-shoe-copy">
+                    <span class="eyebrow">Shoe</span>
+                    <strong>Six-deck salon stack</strong>
+                  </div>
+                </div>
+              </div>
+
+              <section class="baccarat-hand-row baccarat-hand-row-player" data-component="BaccaratCardZone">
+                <div class="baccarat-hand-heading">
+                  <span>Player</span>
+                  <strong data-player-total>--</strong>
+                </div>
+                <div class="baccarat-card-row" data-player-cards></div>
+              </section>
+
+              <div class="baccarat-center-banner" data-component="BaccaratCenterRule">
+                <span class="eyebrow">Center Rule</span>
+                <strong>Tie Pays 8 to 1</strong>
+                <small>Player 1:1 · Banker 0.95:1</small>
+              </div>
+
+              <section class="baccarat-hand-row baccarat-hand-row-banker" data-component="BaccaratCardZone">
+                <div class="baccarat-hand-heading">
+                  <span>Banker</span>
+                  <strong data-banker-total>--</strong>
+                </div>
+                <div class="baccarat-card-row" data-banker-cards></div>
+              </section>
+
+              <section class="baccarat-bet-arena" data-component="BaccaratBetZones">
+                <div class="baccarat-bet-grid">
+                  <button class="baccarat-bet-zone baccarat-zone-player" data-zone-key="player" type="button">
+                    <span class="baccarat-zone-eyebrow">1:1 payout</span>
+                    <strong>Player</strong>
+                    <small>Back the Player hand to finish closer to 9.</small>
+                    <em data-zone-total="player">0 cr</em>
+                  </button>
+                  <button class="baccarat-bet-zone baccarat-zone-tie" data-zone-key="tie" type="button">
+                    <span class="baccarat-zone-eyebrow">8:1 payout</span>
+                    <strong>Tie</strong>
+                    <small>Both hands land on the same total.</small>
+                    <em data-zone-total="tie">0 cr</em>
+                  </button>
+                  <button class="baccarat-bet-zone baccarat-zone-banker" data-zone-key="banker" type="button">
+                    <span class="baccarat-zone-eyebrow">0.95:1 payout</span>
+                    <strong>Banker</strong>
+                    <small>Back the Banker hand to finish closer to 9.</small>
+                    <em data-zone-total="banker">0 cr</em>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel baccarat-footer-bar" data-component="BaccaratUtilityRow">
+      <div class="baccarat-footer-actions">
+        <button class="baccarat-footer-button" data-baccarat-utility="feed" type="button">Feed</button>
+        <button class="baccarat-footer-button" data-baccarat-utility="results" type="button">Results</button>
+        <button class="baccarat-footer-button" data-baccarat-utility="fullscreen" type="button">Fullscreen</button>
+      </div>
+
+      <section class="baccarat-feed-panel baccarat-footer-center">
+        <div class="baccarat-footer-lane baccarat-footer-lane-results">
+          <span class="eyebrow">Latest Results</span>
+          <div class="baccarat-result-feed" data-result-summary></div>
+        </div>
+        <div class="baccarat-footer-lane baccarat-footer-lane-feed">
+          <span class="eyebrow">Salon Feed</span>
+          <div class="baccarat-feed activity-feed" data-activity-feed></div>
+        </div>
+      </section>
+
+      <div class="baccarat-footer-utility">
+        <div class="baccarat-audio-host" data-audio-dock-host></div>
+        <a class="baccarat-fairness-button" href="/help/baccarat.html#how-it-works">
+          <span class="eyebrow">Fairness</span>
+          <strong>Server-resolved round</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer baccarat-footer-note">
+      Nightfall Casino is a fake-money school project. No real gambling, deposits, withdrawals, crypto, or cashout systems exist.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the baccarat salon...</h2>
+      <p data-loading-copy>Joining the room and syncing the felt.</p>
+    </div>
+  </div>
+</body>
+</html>

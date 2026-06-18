@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plinko | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/plinko-polish.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/plinko.js"></script>
+</head>
+<body class="nightfall-body plinko-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="plinko-shell">
+    <header class="plinko-topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Plinko board</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobby</a>
+        <a href="/plinko.html" class="is-active">Plinko</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-leave-plinko type="button">Leave Table</button>
+      </div>
+    </header>
+
+    <main class="plinko-main">
+      <aside class="plinko-control-rail">
+        <section class="panel plinko-control-panel">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">Solo Control Rail</span>
+            <h1>Needle Rain Plinko</h1>
+          </div>
+
+          <p class="plinko-control-copy">
+            Tune the fake-credit drop, swap between manual and finite auto mode,
+            and let the board carry the ball through a cleaner premium solo flow.
+          </p>
+
+          <section class="plinko-control-card">
+            <div class="plinko-card-head">
+              <span class="eyebrow">Mode</span>
+              <strong data-plinko-mode-label>Manual</strong>
+            </div>
+
+            <div class="plinko-mode-toggle" role="tablist" aria-label="Plinko mode">
+              <button class="button-secondary is-active" data-plinko-mode="manual" type="button">Manual</button>
+              <button class="button-secondary" data-plinko-mode="auto" type="button">Auto</button>
+            </div>
+
+            <div class="plinko-auto-panel" data-plinko-auto-panel hidden>
+              <div class="plinko-card-head is-inline">
+                <span class="plinko-inline-label">Auto drops</span>
+                <strong data-plinko-auto-count-label>10</strong>
+              </div>
+              <div class="plinko-auto-counts">
+                <button class="button-secondary is-active" data-plinko-auto-count="10" type="button">10</button>
+                <button class="button-secondary" data-plinko-auto-count="25" type="button">25</button>
+                <button class="button-secondary" data-plinko-auto-count="50" type="button">50</button>
+              </div>
+              <p class="plinko-control-note">Finite autoplay only. Each drop waits for the full board animation to finish.</p>
+            </div>
+          </section>
+
+          <section class="plinko-control-card">
+            <div class="plinko-card-head">
+              <span class="eyebrow">Bet</span>
+              <strong data-plinko-bet-label>50 cr</strong>
+            </div>
+
+            <label class="field">
+              <span>Bet amount</span>
+              <input data-plinko-bet-input type="number" min="10" step="1" value="50">
+            </label>
+
+            <div class="plinko-chip-row" data-plinko-chip-row></div>
+          </section>
+
+          <section class="plinko-control-card">
+            <div class="plinko-card-head">
+              <span class="eyebrow">Risk</span>
+              <strong data-plinko-risk-pill>Medium risk</strong>
+            </div>
+
+            <div class="plinko-risk-buttons">
+              <button class="button-secondary" data-plinko-risk="low" type="button">Low</button>
+              <button class="button-secondary" data-plinko-risk="medium" type="button">Medium</button>
+              <button class="button-secondary" data-plinko-risk="high" type="button">High</button>
+            </div>
+          </section>
+
+          <section class="plinko-control-card">
+            <div class="plinko-card-head">
+              <span class="eyebrow">Rows</span>
+              <strong data-plinko-rows-pill>12 rows</strong>
+            </div>
+
+            <div class="plinko-rows-buttons" data-plinko-rows-buttons></div>
+          </section>
+
+          <section class="plinko-control-card plinko-action-card">
+            <button class="button-primary plinko-drop-button" data-plinko-drop type="button">Drop Ball</button>
+
+            <div class="plinko-action-meta">
+              <span class="table-meta-pill" data-plinko-auto-pill>Manual ready</span>
+              <span class="table-meta-pill" data-plinko-auto-remaining hidden>0 left</span>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel plinko-result-panel" data-plinko-result-panel>
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">Result Spotlight</span>
+            <h2>Current drop</h2>
+          </div>
+
+          <div class="plinko-outcome-box is-spotlight">
+            <span>Multiplier</span>
+            <strong data-plinko-multiplier-readout>--</strong>
+            <small data-plinko-payout-readout>Waiting for a drop.</small>
+          </div>
+
+          <div class="plinko-last-result">
+            <span>Last slot</span>
+            <strong data-plinko-last-label>Waiting</strong>
+            <p data-plinko-last-copy>Fake credits only.</p>
+          </div>
+        </section>
+
+        <section class="panel plinko-history-panel">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">Recent drops</span>
+            <h2>Ledger trail</h2>
+          </div>
+          <div class="plinko-history-list" data-plinko-history></div>
+        </section>
+      </aside>
+
+      <section class="panel plinko-board-panel">
+        <div class="plinko-board-header">
+          <div class="plinko-board-copy">
+            <span class="eyebrow">Solo side game</span>
+            <h2>Premium peg board</h2>
+            <p>
+              Guided physics, cleaner multipliers, and readable fake-credit feedback.
+              The backend still resolves the outcome while the board sells the motion.
+            </p>
+          </div>
+
+          <div class="plinko-board-pills">
+            <span class="table-meta-pill">Fake credits only</span>
+            <span class="table-meta-pill">Solo board</span>
+            <span class="table-meta-pill" data-plinko-board-mode>Manual flow</span>
+          </div>
+        </div>
+
+        <div class="plinko-status-strip">
+          <p class="table-status-pill" data-plinko-status>
+            Choose a fake-credit bet, set the risk, and drop the ball.
+          </p>
+        </div>
+
+        <div class="plinko-stage">
+          <div class="plinko-drop-crown">Drop point</div>
+          <div class="plinko-board" data-plinko-board>
+            <div class="plinko-stage-aura"></div>
+            <div class="plinko-peg-layer" data-peg-layer></div>
+            <div class="plinko-ball-layer" data-ball-layer></div>
+            <div class="plinko-bin-row" data-bin-row></div>
+          </div>
+        </div>
+
+        <div class="plinko-board-footer">
+          <div class="plinko-board-note">
+            <span class="eyebrow">Board note</span>
+            <p>Readable peg spacing, locally rendered motion, backend-settled fake-credit results.</p>
+          </div>
+
+          <div class="plinko-board-summary">
+            <span>Landing focus</span>
+            <strong data-plinko-board-summary>Awaiting your next drop.</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="plinko-footer-note">
+      Nightfall Casino is a fake-money school project. Plinko uses fake credits only. No real gambling, no deposits, no withdrawals, and no crypto systems exist here.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Lighting the peg board...</h2>
+      <p data-loading-copy>Preparing the fake-credit Plinko board.</p>
+    </div>
+  </div>
+</body>
+</html>

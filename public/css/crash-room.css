@@ -1,0 +1,762 @@
+.crash-room-body {
+  --crash-border: rgba(214, 171, 119, 0.16);
+  --crash-border-strong: rgba(214, 171, 119, 0.34);
+  --crash-text-soft: rgba(231, 219, 201, 0.74);
+  --crash-shell-gap: clamp(0.62rem, 0.9vh, 0.94rem);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(135, 38, 38, 0.2), transparent 24%),
+    radial-gradient(circle at 84% 8%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0d 0%, #090909 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.crash-room-body *,
+.crash-room-body *::before,
+.crash-room-body *::after {
+  box-sizing: border-box;
+}
+
+.crash-room-body.app-body .crash-shell {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--crash-shell-gap);
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.4rem 0 0.7rem;
+  min-height: 100dvh;
+  align-content: start;
+}
+
+.crash-room-body.app-body .crash-shell > main {
+  min-height: auto;
+  overflow: visible;
+}
+
+.crash-topnav,
+.crash-room-header,
+.crash-sidebar,
+.crash-stage-card,
+.crash-help-card,
+.crash-hotkey-card {
+  border-radius: 28px;
+  border: 1px solid var(--crash-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.97), rgba(10, 10, 11, 0.99));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+}
+
+.crash-topbar-brand-group,
+.crash-top-actions,
+.crash-topbar-button-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.crash-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.68rem 0.86rem;
+}
+
+.crash-topnav-links {
+  justify-content: center;
+}
+
+.crash-top-actions {
+  justify-content: flex-end;
+}
+
+.crash-room-brand-chip {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.44rem 0.72rem;
+  border-radius: 18px;
+  border: 1px solid var(--crash-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.crash-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.crash-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.crash-screen,
+.crash-main-stage,
+.crash-lower-grid,
+.crash-stage-grid {
+  display: grid;
+  gap: var(--crash-shell-gap);
+  min-width: 0;
+  align-content: start;
+}
+
+.crash-room-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.92rem 1rem;
+}
+
+.crash-room-header-copy,
+.crash-room-header-tags,
+.crash-stage-copy,
+.crash-stage-stats,
+.crash-player-side-meta,
+.crash-user-summary,
+.crash-social-list,
+.crash-history-row,
+.crash-feed-list,
+.crash-hotkey-grid {
+  min-width: 0;
+}
+
+.crash-room-header-copy {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.crash-room-header-copy h1,
+.crash-sidebar-heading h2,
+.crash-stage-copy strong,
+.crash-help-card h2,
+.crash-hotkey-card h2 {
+  margin: 0;
+  color: var(--text);
+}
+
+.crash-room-header-copy p,
+.crash-stage-copy small,
+.crash-payout-card small,
+.crash-help-card p,
+.crash-help-modal-copy p,
+.crash-hotkey-card .muted-copy {
+  margin: 0;
+  color: var(--crash-text-soft);
+}
+
+.crash-room-header-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.46rem;
+  justify-content: flex-end;
+}
+
+.crash-room-tag,
+.crash-game-tag,
+.crash-history-chip,
+.crash-mini-action,
+.crash-input-pill,
+.crash-summary-pill,
+.crash-side-stat,
+.crash-social-item,
+.crash-feed-item,
+.crash-mini-stat-card,
+.crash-hotkey-item strong {
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+}
+
+.crash-room-tag,
+.crash-game-tag {
+  padding: 0.46rem 0.82rem;
+  color: rgba(245, 236, 222, 0.88);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crash-main-stage {
+  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+}
+
+.crash-sidebar,
+.crash-stage-card {
+  min-width: 0;
+}
+
+.crash-sidebar {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.62rem;
+  align-content: start;
+}
+
+.crash-sidebar-section,
+.crash-social-section,
+.crash-history-block {
+  display: grid;
+  gap: 0.42rem;
+  padding: 0.64rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.1), transparent 34%),
+    linear-gradient(180deg, rgba(31, 20, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.crash-sidebar-heading .eyebrow,
+.crash-stage-copy .eyebrow,
+.crash-social-section .eyebrow,
+.crash-help-card .eyebrow,
+.crash-hotkey-card .eyebrow {
+  font-size: 0.64rem;
+}
+
+.crash-mode-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem;
+  padding: 0.24rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(16, 14, 15, 0.76);
+}
+
+.crash-mode-button,
+.crash-mini-action,
+.crash-history-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  color: rgba(245, 236, 222, 0.84);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.crash-mode-button {
+  min-height: 40px;
+  padding: 0.56rem 0.7rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  font-weight: 700;
+}
+
+.crash-mode-button.is-active,
+.crash-history-chip.is-current {
+  border-color: rgba(214, 171, 119, 0.24);
+  background:
+    linear-gradient(180deg, rgba(118, 41, 41, 0.98), rgba(47, 20, 20, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.14), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.06),
+    0 0 18px rgba(135, 38, 38, 0.14);
+}
+
+.crash-control-block,
+.crash-play-stack,
+.crash-field,
+.crash-auto-grid,
+.crash-stage-stats,
+.crash-social-list,
+.crash-feed-list,
+.crash-hotkey-grid {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.crash-auto-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.crash-section-label,
+.crash-field > span,
+.crash-payout-card span,
+.crash-side-stat span,
+.crash-summary-pill span,
+.crash-mini-stat-card span,
+.crash-social-item span,
+.crash-feed-item span,
+.crash-hotkey-item span,
+.crash-multiplier-display span,
+.crash-multiplier-display small,
+.crash-surface-copy,
+.crash-axis span,
+.crash-crash-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crash-text-soft);
+}
+
+.crash-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.crash-input-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.72rem 0.86rem;
+  border-radius: 16px 0 0 16px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  border-right: none;
+  background: rgba(15, 14, 16, 0.92);
+  color: var(--text);
+  font: inherit;
+}
+
+.crash-input-row input:focus {
+  outline: none;
+  border-color: var(--crash-border-strong);
+  box-shadow: 0 0 0 3px rgba(214, 171, 119, 0.12);
+}
+
+.crash-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0.72rem 0.8rem;
+  border-radius: 0 16px 16px 0;
+  color: rgba(245, 236, 222, 0.86);
+}
+
+.crash-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.crash-mini-action {
+  min-height: 34px;
+  padding: 0.48rem 0.74rem;
+  font-size: 0.76rem;
+}
+
+.crash-payout-card {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.72rem 0.76rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top right, rgba(214, 171, 119, 0.1), transparent 40%),
+    linear-gradient(180deg, rgba(46, 25, 25, 0.96), rgba(11, 10, 11, 0.98));
+}
+
+.crash-payout-card strong,
+.crash-side-stat strong,
+.crash-summary-pill strong,
+.crash-mini-stat-card strong,
+.crash-social-item strong,
+.crash-feed-item strong,
+.crash-hotkey-item strong,
+.crash-help-modal-copy strong {
+  color: var(--text);
+}
+
+.crash-player-side-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.crash-side-stat,
+.crash-summary-pill,
+.crash-mini-stat-card {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.62rem 0.72rem;
+}
+
+.crash-play-stack {
+  gap: 0.46rem;
+}
+
+.crash-primary-button,
+.crash-secondary-button {
+  width: 100%;
+}
+
+.crash-stage-card {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.72rem;
+  min-width: 0;
+}
+
+.crash-stage-topline {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.66rem;
+  align-items: start;
+}
+
+.crash-stage-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.44rem;
+}
+
+.crash-stage-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  align-items: start;
+}
+
+.crash-graph-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.72rem;
+  min-width: 0;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 52%),
+    linear-gradient(180deg, rgba(18, 19, 21, 0.98), rgba(8, 9, 10, 0.99));
+}
+
+.crash-graph-card[data-crash-phase-style="live"] {
+  box-shadow: inset 0 0 0 1px rgba(132, 192, 140, 0.08), 0 0 22px rgba(132, 192, 140, 0.07);
+}
+
+.crash-graph-card[data-crash-phase-style="crashed"] {
+  box-shadow: inset 0 0 0 1px rgba(170, 60, 60, 0.08), 0 0 22px rgba(170, 60, 60, 0.08);
+}
+
+.crash-graph-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.64rem;
+  align-items: start;
+}
+
+.crash-multiplier-display {
+  display: grid;
+  gap: 0.08rem;
+}
+
+.crash-multiplier-display strong {
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 0.94;
+  color: #f7f0e5;
+  text-shadow: 0 0 28px rgba(214, 171, 119, 0.16);
+}
+
+.crash-user-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.crash-graph-surface {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.crash-axis-y {
+  display: grid;
+  align-content: stretch;
+  justify-items: end;
+  gap: 0;
+  padding: 0.4rem 0;
+}
+
+.crash-axis-y span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.crash-graph-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 360px;
+  border-radius: 28px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 16%, rgba(214, 171, 119, 0.08), transparent 26%),
+    radial-gradient(circle at 78% 18%, rgba(135, 38, 38, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(7, 11, 16, 0.98), rgba(6, 7, 10, 0.99));
+}
+
+.crash-graph-frame::before,
+.crash-graph-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crash-graph-frame::before {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to top, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 12.5% 100%, 100% 20%;
+  opacity: 0.22;
+}
+
+.crash-graph-frame::after {
+  background: linear-gradient(180deg, rgba(6, 9, 13, 0.02), rgba(6, 9, 13, 0.64));
+}
+
+.crash-graph-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.crash-graph-path {
+  fill: none;
+  stroke: rgba(244, 213, 151, 0.96);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 12px rgba(214, 171, 119, 0.18));
+}
+
+.crash-graph-area {
+  fill: rgba(214, 171, 119, 0.12);
+}
+
+.crash-graph-dot {
+  fill: #f7f0e5;
+  filter: drop-shadow(0 0 12px rgba(247, 240, 229, 0.24));
+}
+
+.crash-graph-user-dot {
+  fill: rgba(130, 213, 149, 0.95);
+  stroke: rgba(14, 18, 16, 0.98);
+  stroke-width: 3;
+}
+
+.crash-surface-overlay {
+  position: absolute;
+  inset: auto 1rem 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.72rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.crash-crash-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.52rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 60, 60, 0.22);
+  background:
+    linear-gradient(180deg, rgba(97, 29, 29, 0.96), rgba(36, 14, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 70%);
+  color: rgba(255, 236, 228, 0.94);
+}
+
+.crash-axis-x {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.crash-axis-x span:last-child {
+  text-align: right;
+}
+
+.crash-social-panel {
+  display: grid;
+  gap: 0.52rem;
+  min-width: 0;
+}
+
+.crash-social-item,
+.crash-feed-item {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.62rem 0.72rem;
+  min-width: 0;
+}
+
+.crash-social-item small,
+.crash-feed-item small {
+  color: rgba(231, 219, 201, 0.62);
+}
+
+.crash-history-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 0.5rem;
+}
+
+.crash-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.crash-history-chip {
+  min-height: 36px;
+  padding: 0.46rem 0.7rem;
+}
+
+.crash-history-chip.is-low {
+  border-color: rgba(170, 60, 60, 0.16);
+}
+
+.crash-history-chip.is-mid {
+  border-color: rgba(214, 171, 119, 0.16);
+}
+
+.crash-history-chip.is-high {
+  border-color: rgba(132, 192, 140, 0.2);
+  box-shadow: 0 0 18px rgba(132, 192, 140, 0.08);
+}
+
+.crash-feed-list {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.crash-lower-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.crash-help-card,
+.crash-hotkey-card {
+  padding: 0.86rem 0.96rem;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.crash-hotkey-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.crash-hotkey-item {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+}
+
+.crash-hotkey-item strong {
+  justify-self: start;
+  padding: 0.38rem 0.62rem;
+}
+
+.crash-footer-note {
+  padding-top: 0;
+}
+
+.crash-help-modal-card {
+  max-width: 620px;
+}
+
+.crash-help-modal-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.crash-room-body .button-primary:hover,
+.crash-room-body .button-secondary:hover,
+.crash-mode-button:hover,
+.crash-mini-action:hover,
+.crash-history-chip:hover {
+  transform: translateY(-1px);
+}
+
+.crash-room-body .button-primary:disabled,
+.crash-room-body .button-secondary:disabled,
+.crash-mode-button:disabled,
+.crash-mini-action:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 1320px) {
+  .crash-main-stage {
+    grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  }
+
+  .crash-stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crash-social-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .crash-room-body.app-body .crash-shell {
+    width: min(100%, calc(100% - 0.7rem));
+    padding-bottom: 0.8rem;
+  }
+
+  .crash-room-header,
+  .crash-main-stage,
+  .crash-stage-topline,
+  .crash-history-strip,
+  .crash-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crash-stage-stats,
+  .crash-user-summary,
+  .crash-hotkey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .crash-topnav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crash-topnav-links,
+  .crash-top-actions {
+    justify-content: flex-start;
+  }
+
+  .crash-room-header-tags,
+  .crash-player-side-meta,
+  .crash-social-panel,
+  .crash-hotkey-grid,
+  .crash-stage-stats,
+  .crash-user-summary,
+  .crash-auto-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crash-graph-frame {
+    min-height: 300px;
+  }
+}

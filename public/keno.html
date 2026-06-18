@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keno | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/keno-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/keno.js"></script>
+</head>
+<body class="nightfall-body app-body keno-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell keno-shell">
+    <header class="topbar keno-topbar keno-room-topnav" data-component="TopNav">
+      <div class="keno-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Night Board lounge. Fake credits only.</span>
+          </div>
+        </a>
+        <div class="keno-room-brand-chip">
+          <span>Room</span>
+          <strong>Keno</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav keno-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/dashboard.html#games">Games</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/leaderboards.html">Leaderboards</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status keno-topbar-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="keno-topbar-button-row">
+          <button class="button-ghost" data-leave-mode type="button">Leave Lounge</button>
+          <button class="button-ghost" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="keno-game">
+      <section class="panel keno-room-header" data-component="RoomHeader">
+        <div class="keno-room-copy">
+          <span class="eyebrow">Automatic Keno</span>
+          <h1>Night Board Keno</h1>
+          <p>Select 1 to 10 numbers, set a fake-credit stake, and settle a premium 40-ball draw under the Nightfall lights.</p>
+        </div>
+
+        <div class="keno-room-status-grid">
+          <article class="keno-status-card" data-component="StatusCard">
+            <span>Play mode</span>
+            <strong data-keno-mode-pill>Manual</strong>
+            <small>Switch anytime</small>
+          </article>
+          <article class="keno-status-card" data-component="StatusCard">
+            <span>Difficulty</span>
+            <strong data-keno-difficulty-pill>Classic</strong>
+            <small>Suggested auto pattern</small>
+          </article>
+          <article class="keno-status-card" data-component="StatusCard">
+            <span>Last result</span>
+            <strong data-keno-result-label>Waiting</strong>
+            <small data-keno-result-copy>Fake credits only.</small>
+          </article>
+          <article class="keno-status-card keno-status-card-wide" data-component="StatusCard">
+            <span>Board note</span>
+            <strong data-keno-estimate>Pick 1-10 numbers to unlock the next draw.</strong>
+            <small>Premium solo draw board</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="keno-stage-grid">
+        <aside class="panel keno-sidebar" data-component="KenoSidebar">
+          <section class="keno-sidebar-section keno-sidebar-mode-block">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Mode</span>
+              <h2>Draw control</h2>
+            </div>
+            <div class="keno-segmented-toggle" role="tablist" aria-label="Keno play mode">
+              <button class="keno-segment-button is-active" data-keno-mode="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="keno-segment-button" data-keno-mode="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+          </section>
+
+          <section class="keno-sidebar-section" data-component="KenoAmountControl">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Stake</span>
+              <h2>Amount</h2>
+            </div>
+            <label class="keno-field" for="keno-bet-input">
+              <span>Bet amount</span>
+              <div class="keno-amount-row">
+                <input id="keno-bet-input" data-keno-bet type="number" min="25" max="500" step="1" value="25">
+                <span class="keno-input-pill">CR</span>
+              </div>
+            </label>
+            <div class="keno-bet-modifiers">
+              <button class="keno-mini-action" data-keno-modifier="half" type="button">1/2</button>
+              <button class="keno-mini-action" data-keno-modifier="double" type="button">2x</button>
+            </div>
+            <div class="keno-chip-row" data-keno-chip-row></div>
+          </section>
+
+          <section class="keno-sidebar-section" data-component="KenoDifficultySelect">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Pattern</span>
+              <h2>Difficulty</h2>
+            </div>
+            <label class="keno-field" for="keno-difficulty-select">
+              <span>Board style</span>
+              <div class="keno-select-shell">
+                <select id="keno-difficulty-select" data-keno-difficulty>
+                  <option value="steady">Steady</option>
+                  <option value="classic" selected>Classic</option>
+                  <option value="high-heat">High Heat</option>
+                </select>
+              </div>
+            </label>
+            <p class="keno-sidebar-note" data-keno-difficulty-note>Classic uses a balanced 6-pick auto pattern and medium-volatility pacing.</p>
+          </section>
+
+          <section class="keno-sidebar-section" data-component="KenoActionButtons">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Actions</span>
+              <h2>Play controls</h2>
+            </div>
+            <div class="keno-action-stack">
+              <div class="keno-action-secondary-row">
+                <button class="button-secondary" data-keno-random type="button">Random Pick</button>
+                <button class="button-ghost" data-keno-clear type="button">Clear Table</button>
+              </div>
+              <button class="button-primary keno-play-button" data-keno-draw type="button">Play Draw</button>
+              <p class="keno-play-hint" data-keno-play-hint>Pick 1-10 numbers to unlock the next draw.</p>
+            </div>
+            <p class="keno-sidebar-note">Server-resolved fake-credit draws only. No real-money systems, deposits, or crypto tools exist anywhere in Nightfall.</p>
+          </section>
+        </aside>
+
+        <section class="panel keno-board-panel" data-component="KenoBoard">
+          <div class="keno-board-header">
+            <div class="keno-board-header-copy">
+              <span class="eyebrow">Main Board</span>
+              <h2>Numbers 1-40</h2>
+              <div class="keno-board-live-readout">
+                <article class="keno-board-live-stat">
+                  <span>Selected</span>
+                  <strong data-keno-header-selected>0 / 10</strong>
+                </article>
+                <article class="keno-board-live-stat">
+                  <span>Bet</span>
+                  <strong data-keno-header-bet>25 cr</strong>
+                </article>
+                <article class="keno-board-live-stat is-accent">
+                  <span>Top line</span>
+                  <strong data-keno-header-top-line>100x</strong>
+                </article>
+              </div>
+            </div>
+            <div class="keno-board-header-meta">
+              <span class="keno-header-pill" data-keno-board-mode-pill>Manual</span>
+              <span class="keno-header-pill keno-header-pill-muted">40-ball solo board</span>
+            </div>
+          </div>
+
+          <div class="keno-board-wrap">
+            <div class="keno-board" data-keno-board></div>
+          </div>
+
+          <section class="keno-status-bar" data-component="KenoStatusBar">
+            <div class="keno-status-copy-shell">
+              <div class="keno-status-copy-top">
+                <span class="eyebrow">Board Status</span>
+                <span class="keno-status-badge" data-keno-status-badge>Pick 1-10</span>
+              </div>
+              <p class="keno-status-copy" data-keno-status>Select your numbers and choose a fake-credit bet.</p>
+            </div>
+            <div class="keno-status-metrics">
+              <div class="keno-status-metric is-primary">
+                <span>Selected</span>
+                <strong data-keno-selected-count>0 / 10</strong>
+              </div>
+              <div class="keno-status-metric">
+                <span>Current bet</span>
+                <strong data-keno-current-bet>25 cr</strong>
+              </div>
+              <div class="keno-status-metric">
+                <span>Auto pattern</span>
+                <strong data-keno-pattern-count>6 picks</strong>
+              </div>
+              <div class="keno-status-metric is-accent">
+                <span>Payout read</span>
+                <strong data-keno-payout-estimate>Top line 100x</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="keno-info-deck">
+            <article class="keno-info-card keno-info-card-wide" data-component="KenoRecentDraws">
+              <div class="keno-info-card-header">
+                <div>
+                  <span class="eyebrow">Recent Draw</span>
+                  <h3>Result lane</h3>
+                </div>
+                <div class="keno-info-pill-group">
+                  <span class="keno-info-pill" data-keno-info-result-label>Waiting</span>
+                  <span class="keno-info-pill" data-keno-info-result-copy>Fake credits only.</span>
+                </div>
+              </div>
+              <div class="keno-draw-strip" data-keno-drawn-numbers></div>
+            </article>
+
+            <article class="keno-info-card" data-component="KenoResultsPanel">
+              <div class="keno-info-card-header">
+                <div>
+                  <span class="eyebrow">Selections</span>
+                  <h3>Pick summary</h3>
+                </div>
+              </div>
+              <div class="keno-result-stat-grid">
+                <article class="keno-result-stat">
+                  <span>Matches</span>
+                  <strong data-keno-match-count>0</strong>
+                </article>
+                <article class="keno-result-stat">
+                  <span>Multiplier</span>
+                  <strong data-keno-multiplier>0x</strong>
+                </article>
+                <article class="keno-result-stat">
+                  <span>Payout</span>
+                  <strong data-keno-payout>0 cr</strong>
+                </article>
+              </div>
+              <div class="keno-pick-chip-row" data-keno-selected-picks></div>
+            </article>
+
+            <article class="keno-info-card" data-component="KenoPayoutPreview">
+              <div class="keno-info-card-header">
+                <div>
+                  <span class="eyebrow">Payout Read</span>
+                  <h3>Current ladder</h3>
+                </div>
+                <span class="keno-info-callout" data-keno-payout-focus>Classic · 6 picks</span>
+              </div>
+              <div class="keno-payout-preview" data-keno-payout-preview></div>
+            </article>
+
+            <article class="keno-info-card" data-component="KenoSessionSnapshot" data-keno-history-panel>
+              <div class="keno-info-card-header">
+                <div>
+                  <span class="eyebrow">Session Read</span>
+                  <h3>Recent rhythm</h3>
+                </div>
+              </div>
+              <div class="keno-session-stat-grid">
+                <article class="keno-session-stat">
+                  <span>Last 5</span>
+                  <strong data-keno-session-last-five>0W / 0L</strong>
+                </article>
+                <article class="keno-session-stat">
+                  <span>Best recent</span>
+                  <strong data-keno-session-best>0x</strong>
+                </article>
+                <article class="keno-session-stat">
+                  <span>Hit rate</span>
+                  <strong data-keno-session-hit-rate>0%</strong>
+                </article>
+              </div>
+              <div class="keno-history-list keno-history-list-compact" data-keno-history></div>
+            </article>
+          </section>
+        </section>
+      </section>
+
+      <section class="panel keno-footer-bar" data-component="KenoFooterBar">
+        <div class="keno-footer-actions">
+          <button class="keno-footer-button" data-keno-footer-action="history" type="button">History</button>
+          <a class="keno-footer-button" href="/help/keno.html">Guide</a>
+          <button class="keno-footer-button" data-keno-footer-action="clear" type="button">Reset</button>
+        </div>
+        <a class="keno-footer-brand" href="/dashboard.html">
+          <span class="keno-footer-brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Night Board Keno</span>
+          </div>
+        </a>
+        <div class="keno-footer-utility">
+          <div class="keno-audio-host" data-audio-dock-host></div>
+          <a class="keno-fairness-button" href="/help/keno.html#draw">
+            <span class="eyebrow">Fairness</span>
+            <strong>Server-resolved draw</strong>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Keno in Nightfall Casino uses fake credits only. No deposits, withdrawals, or real-money systems exist in this project.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the number board...</h2>
+      <p data-loading-copy>Preparing Keno.</p>
+    </div>
+  </div>
+</body>
+</html>

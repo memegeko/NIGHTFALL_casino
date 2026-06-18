@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plinko Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Plinko guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Plinko guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Plinko Manual</span>
+        <h1>Plinko Guide</h1>
+        <p>Bet setup, risk profiles, row count, drop flow, multipliers, and fake-credit payout calculations in Plinko mode.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Side game</span>
+          <span class="help-pill">Rows and multipliers</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Round Works</a>
+          <a href="#betting">Betting and Controls</a>
+          <a href="#outcomes">Winning and Losing</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Plinko is a solo drop game where a ball falls through peg rows and lands in a multiplier slot at the bottom.
+              The final multiplier determines your round payout compared to your fake-credit bet.
+            </p>
+            <p>
+              You control setup variables before each drop, then the board resolves one complete outcome per round.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              The goal is to choose a risk profile and row count that match your strategy, then land in favorable
+              multipliers often enough to grow your fake-credit balance over many drops.
+            </p>
+            <p>
+              Lower-risk setups are steadier, while higher-risk setups create larger swings between low and high outcomes.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Round Works</h2>
+            <ol>
+              <li>Enter a fake-credit bet amount.</li>
+              <li>Select risk level: low, medium, or high.</li>
+              <li>Select board rows (for example 8, 10, 12, or 14 based on supported options).</li>
+              <li>Press drop to release the ball from the top point.</li>
+              <li>The ball travels through pegs and settles in a multiplier slot.</li>
+              <li>Payout is calculated and history updates with the drop result.</li>
+            </ol>
+            <p>
+              The board visual and multiplier bins are aligned to show exactly where each final result came from.
+            </p>
+          </article>
+
+          <article id="betting" class="panel help-card">
+            <h2>Betting and Controls</h2>
+            <p>
+              Main controls include bet input, quick chip amounts, risk buttons, row selector, and the drop action button.
+              These controls define expected volatility and payout profile before each ball is released.
+            </p>
+            <p>
+              In this project, all stakes and returns are fake credits. Balance updates happen immediately after each drop.
+            </p>
+          </article>
+
+          <article id="outcomes" class="panel help-card">
+            <h2>Winning and Losing</h2>
+            <ul>
+              <li><strong>Round payout:</strong> `bet x landed multiplier`.</li>
+              <li><strong>Net win:</strong> payout is greater than your original bet value.</li>
+              <li><strong>Net loss:</strong> payout is lower than your original bet value.</li>
+              <li><strong>Break-even:</strong> payout equals the original bet.</li>
+            </ul>
+            <p>
+              Edge multipliers can be very high or very low depending on selected risk and row count.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              Nightfall Plinko is tuned as a polished side mode for learning probability and UI feedback, not as a real
+              gambling product. Risk presets and row options are constrained for predictable classroom testing.
+            </p>
+            <p>
+              Low risk generally narrows outcomes, medium balances swing and return, and high risk increases volatility with
+              larger multiplier spread.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Plinko in Nightfall Casino is fake-credit-only gameplay for school demonstration. There are no deposits,
+              withdrawals, monetary payouts, or crypto features.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Start with medium or low risk until you learn multiplier distribution.</li>
+              <li>Change one variable at a time (risk or rows) so results are easier to compare.</li>
+              <li>Use history entries to track streaks and volatility behavior over several drops.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/plinko.html">Go to Plinko</a>
+            <a class="button-secondary" href="/help/fake-credits.html">Next: Fake Credits Notice</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino plinko uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Plinko guide...</h2>
+      <p data-loading-copy>Preparing plinko instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

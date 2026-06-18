@@ -1,0 +1,200 @@
+.main-nav-global {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  flex-wrap: nowrap;
+}
+
+.topbar.has-global-nav,
+.roulette-topbar.has-global-nav,
+.plinko-topbar.has-global-nav,
+.blackjack-topbar.has-global-nav,
+.craps-topbar.has-global-nav,
+.baccarat-topbar.has-global-nav {
+  overflow: visible;
+  z-index: 220;
+}
+
+.topnav-link,
+.topnav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.54rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: 150ms ease;
+}
+
+.topnav-link:hover,
+.topnav-link.is-active,
+.topnav-dropdown-toggle.is-active,
+.topnav-dropdown-toggle:hover,
+.topnav-dropdown.is-open .topnav-dropdown-toggle {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(211, 155, 95, 0.28);
+}
+
+.topnav-dropdown {
+  position: relative;
+  z-index: 230;
+}
+
+.topnav-dropdown-toggle {
+  cursor: pointer;
+}
+
+.topnav-dropdown-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 0.46rem;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  opacity: 0.86;
+}
+
+.topnav-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  z-index: 400;
+  width: max-content;
+  min-width: 270px;
+  max-width: min(92vw, 420px);
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.62rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    linear-gradient(180deg, rgba(18, 21, 29, 0.98), rgba(8, 11, 18, 0.98)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.08), transparent 56%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+}
+
+.topnav-menu-help {
+  min-width: 360px;
+}
+
+.topnav-dropdown.is-open .topnav-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.topnav-menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.18rem;
+  justify-items: stretch;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.62rem 0.74rem;
+  color: var(--muted);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: 140ms ease;
+}
+
+.topnav-menu-item:hover {
+  color: var(--text);
+  border-color: rgba(211, 155, 95, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.topnav-menu-title {
+  display: block;
+  width: 100%;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+.topnav-menu-subtitle {
+  display: block;
+  width: 100%;
+  margin-top: 0.02rem;
+  color: #9f9385;
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+
+.blackjack-topbar.has-global-nav,
+.craps-topbar.has-global-nav,
+.baccarat-topbar.has-global-nav {
+  grid-template-columns: auto minmax(190px, 1fr) auto auto;
+}
+
+.blackjack-topbar.has-global-nav .main-nav-global,
+.craps-topbar.has-global-nav .main-nav-global,
+.baccarat-topbar.has-global-nav .main-nav-global {
+  justify-content: center;
+}
+
+.blackjack-topbar.has-global-nav .topnav-link,
+.blackjack-topbar.has-global-nav .topnav-dropdown-toggle,
+.craps-topbar.has-global-nav .topnav-link,
+.craps-topbar.has-global-nav .topnav-dropdown-toggle,
+.baccarat-topbar.has-global-nav .topnav-link,
+.baccarat-topbar.has-global-nav .topnav-dropdown-toggle {
+  min-height: 34px;
+  padding: 0.4rem 0.64rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1500px) {
+  .topnav-link,
+  .topnav-dropdown-toggle {
+    padding: 0.48rem 0.72rem;
+    font-size: 0.84rem;
+  }
+
+  .blackjack-topbar.has-global-nav,
+  .craps-topbar.has-global-nav,
+  .baccarat-topbar.has-global-nav {
+    grid-template-columns: auto minmax(150px, 1fr) auto auto;
+  }
+}
+
+@media (max-width: 1260px) {
+  .main-nav-global {
+    gap: 0.2rem;
+  }
+
+  .topnav-link,
+  .topnav-dropdown-toggle {
+    padding: 0.4rem 0.58rem;
+    font-size: 0.8rem;
+  }
+
+  .topnav-menu {
+    min-width: 230px;
+  }
+
+  .topnav-menu-help {
+    min-width: 290px;
+  }
+
+}

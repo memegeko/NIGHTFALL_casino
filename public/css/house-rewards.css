@@ -1,0 +1,384 @@
+.rewards-shell {
+  width: min(var(--shell-standard-width), calc(100% - 1.4rem));
+  margin: 0 auto;
+  padding: var(--shell-padding-top) 0 var(--shell-padding-bottom);
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--shell-gap);
+  overflow: hidden;
+}
+
+.rewards-main {
+  display: grid;
+  gap: 0.85rem;
+  min-height: 0;
+  overflow: auto;
+  align-content: start;
+  padding-right: 0.3rem;
+  padding-bottom: 0.35rem;
+}
+
+.rewards-hero,
+.rewards-panel,
+.challenge-card,
+.achievement-card,
+.history-item {
+  padding: 1.2rem;
+}
+
+.rewards-hero {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rewards-hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+}
+
+.rewards-hero p {
+  margin: 0;
+  max-width: 76ch;
+}
+
+.rewards-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.rewards-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.68rem;
+  text-transform: uppercase;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.rewards-stack {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.rewards-panel {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.lucky-wheel-panel {
+  padding: 1rem 1.05rem;
+}
+
+.lucky-wheel-panel .lucky-wheel-widget {
+  justify-items: center;
+}
+
+.lucky-wheel-panel .lucky-wheel-head,
+.lucky-wheel-panel .lucky-wheel-actions {
+  width: 100%;
+}
+
+.lucky-wheel-panel .lucky-wheel-shell {
+  width: min(260px, 100%);
+}
+
+.lucky-wheel-panel .lucky-wheel-legend {
+  gap: 0.35rem;
+}
+
+.daily-highlight {
+  border: 1px solid rgba(211, 155, 95, 0.45);
+  background:
+    linear-gradient(160deg, rgba(26, 31, 45, 0.95), rgba(12, 16, 24, 0.95)),
+    radial-gradient(circle at top left, rgba(211, 155, 95, 0.2), transparent 58%);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(211, 155, 95, 0.22);
+}
+
+.daily-header,
+.challenge-top,
+.achievement-top,
+.history-row,
+.streak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.daily-value {
+  margin-top: 0.55rem;
+  display: grid;
+  gap: 0.22rem;
+}
+
+.daily-value strong {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  color: #f0d1aa;
+}
+
+.daily-countdown,
+.rewards-inline-note {
+  display: block;
+  color: rgba(227, 232, 239, 0.76);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 0.2rem 0.66rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+
+.status-chip.is-claimed,
+.status-chip.is-locked {
+  background: rgba(100, 110, 132, 0.2);
+  border-color: rgba(100, 110, 132, 0.45);
+}
+
+.status-chip.is-ready,
+.status-chip.is-completed,
+.status-chip.is-unlocked {
+  background: rgba(91, 141, 104, 0.18);
+  border-color: rgba(91, 141, 104, 0.4);
+}
+
+.challenge-list,
+.achievement-grid,
+.history-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.challenge-card,
+.achievement-card,
+.history-item,
+.streak-tile {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.challenge-card {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.challenge-copy h3,
+.achievement-copy h3,
+.rewards-panel h2 {
+  margin: 0;
+}
+
+.challenge-copy p,
+.achievement-copy p {
+  margin: 0.35rem 0 0;
+}
+
+.mode-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.55rem;
+  min-height: 26px;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mode-baccarat {
+  border-color: rgba(211, 155, 95, 0.34);
+  background: rgba(211, 155, 95, 0.12);
+}
+
+.challenge-meta,
+.achievement-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8d5f30, #d8a96b);
+}
+
+.challenge-foot,
+.achievement-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.achievement-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.achievement-card {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.achievement-card.is-locked {
+  opacity: 0.64;
+  border-color: rgba(110, 122, 145, 0.32);
+}
+
+.achievement-card.is-unlocked {
+  border-color: rgba(211, 155, 95, 0.32);
+}
+
+.achievement-card.is-claimed {
+  border-color: rgba(91, 141, 104, 0.44);
+}
+
+.streak-overview {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rank-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rank-card-top,
+.rank-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 169, 107, 0.35);
+  background: rgba(216, 169, 107, 0.12);
+  color: #f0d1aa;
+}
+
+.rank-card-top p,
+.rank-card-foot small,
+.rank-points span {
+  margin: 0;
+  color: rgba(227, 232, 239, 0.76);
+}
+
+.rank-points {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.rank-progress-track {
+  height: 10px;
+}
+
+.rank-summary-panel .progress-track,
+.rank-summary-panel .progress-fill {
+  transition: width 220ms ease;
+}
+
+.baccarat-rewards-summary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.baccarat-summary-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rewards-footnote {
+  margin: 0;
+  color: rgba(227, 232, 239, 0.78);
+}
+
+.streak-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.62rem;
+}
+
+.streak-tile {
+  padding: 0.78rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.streak-tile strong {
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.history-item {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.history-item p {
+  margin: 0;
+}
+
+.rewards-empty {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .achievement-grid,
+  .streak-grid {
+    grid-template-columns: 1fr;
+  }
+}

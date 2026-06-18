@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/admin.js"></script>
+</head>
+<body class="nightfall-body app-body admin-page">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Admin console</span>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <span class="admin-pill">School project · Fake credits only</span>
+        <button class="button-ghost" data-admin-logout type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="admin-main" data-admin-view>
+      <section class="panel admin-login" data-admin-login>
+        <span class="eyebrow">Admin Access</span>
+        <h1>Administrator Login</h1>
+        <p>Enter the admin panel password to access moderation and account tools. Fake credits only.</p>
+        <form class="admin-login-form" data-admin-login-form>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+          <button class="button-primary" type="submit">Enter Admin Panel</button>
+        </form>
+      </section>
+
+      <section class="admin-dashboard" data-admin-dashboard hidden>
+        <aside class="panel admin-sidebar">
+          <h2>Admin</h2>
+          <nav>
+            <button type="button" class="admin-nav is-active" data-admin-section="dashboard">Dashboard</button>
+            <button type="button" class="admin-nav" data-admin-section="players">Players</button>
+            <button type="button" class="admin-nav" data-admin-section="moderation">Moderation</button>
+            <button type="button" class="admin-nav" data-admin-section="ip-bans">IP Bans</button>
+            <button type="button" class="admin-nav" data-admin-section="logs">Logs</button>
+            <button type="button" class="admin-nav" data-admin-section="stats">Site Stats</button>
+          </nav>
+        </aside>
+
+        <section class="admin-content">
+          <div class="admin-section is-active" data-admin-panel="dashboard">
+            <div class="section-heading">
+              <span class="eyebrow">Overview</span>
+              <h2>Admin Dashboard</h2>
+            </div>
+            <div class="admin-stats-grid" data-admin-stats></div>
+          </div>
+
+          <div class="admin-section" data-admin-panel="players">
+            <div class="section-heading">
+              <span class="eyebrow">Player Search</span>
+              <h2>Find Players</h2>
+            </div>
+            <div class="admin-search">
+              <input type="text" placeholder="Search by username, user id, or IP" data-admin-search>
+              <button class="button-secondary" type="button" data-admin-search-btn>Search</button>
+            </div>
+            <div class="admin-grid">
+              <div class="panel admin-list" data-admin-results></div>
+              <div class="panel admin-detail" data-admin-detail>
+                <h3>Player Details</h3>
+                <p class="muted-copy">Select a player to view details and actions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-section" data-admin-panel="moderation">
+            <div class="section-heading">
+              <span class="eyebrow">Moderation</span>
+              <h2>Account Actions</h2>
+            </div>
+            <div class="panel" data-admin-moderation>
+              <p class="muted-copy">Use the Players panel to select a user, then apply credit, ban, or unban actions.</p>
+            </div>
+          </div>
+
+          <div class="admin-section" data-admin-panel="ip-bans">
+            <div class="section-heading">
+              <span class="eyebrow">Access Control</span>
+              <h2>IP Bans</h2>
+            </div>
+            <div class="panel admin-ip-form">
+              <label>
+                <span>IP Address</span>
+                <input type="text" placeholder="203.0.113.42" data-admin-ip>
+              </label>
+              <label>
+                <span>Reason</span>
+                <input type="text" placeholder="Reason for ban" data-admin-ip-reason>
+              </label>
+              <button class="button-primary" type="button" data-admin-ip-ban>Add IP Ban</button>
+            </div>
+            <div class="panel admin-list" data-admin-ip-list></div>
+          </div>
+
+          <div class="admin-section" data-admin-panel="logs">
+            <div class="section-heading">
+              <span class="eyebrow">Audit Trail</span>
+              <h2>Moderation Logs</h2>
+            </div>
+            <div class="panel admin-list" data-admin-logs></div>
+          </div>
+
+          <div class="admin-section" data-admin-panel="stats">
+            <div class="section-heading">
+              <span class="eyebrow">Totals</span>
+              <h2>Site Stats</h2>
+            </div>
+            <div class="panel" data-admin-stats-panel></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Admin tools are for moderation in this fake-credit school project. No real gambling, deposits, or withdrawals.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+</body>
+</html>

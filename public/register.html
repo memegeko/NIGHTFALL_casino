@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/auth.js"></script>
+</head>
+<body class="nightfall-body auth-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell auth-shell">
+    <main class="auth-grid">
+      <section class="panel auth-side">
+        <span class="eyebrow">Fake Credits Only</span>
+        <h1>Create a Nightfall account</h1>
+        <p>
+          New players start with a fake balance of credits for classroom play-testing.
+          No cash, payment, crypto, or real-value prizes exist in this app.
+        </p>
+        <ul class="text-list">
+          <li>Username: letters, numbers, underscores</li>
+          <li>Password: at least 6 characters</li>
+          <li>Starting balance: 2,000 fake credits</li>
+        </ul>
+      </section>
+
+      <section class="panel auth-panel">
+        <form class="auth-form" data-auth-form data-mode="register">
+          <div class="section-heading">
+            <span class="eyebrow">New Player</span>
+            <h2>Open a fake-money profile</h2>
+          </div>
+
+          <label class="field">
+            <span>Username</span>
+            <input name="username" type="text" maxlength="18" required autocomplete="username">
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" minlength="6" required autocomplete="new-password">
+          </label>
+
+          <button class="button-primary" type="submit">Create Account</button>
+        </form>
+
+        <p class="auth-links">
+          Already registered? <a href="/login.html">Log in here</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Nightfall Casino is a fictional school project with fake credits only.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Setting the ledger...</h2>
+      <p data-loading-copy>Opening the registration desk.</p>
+    </div>
+  </div>
+</body>
+</html>

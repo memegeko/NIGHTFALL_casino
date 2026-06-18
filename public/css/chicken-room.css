@@ -1,0 +1,777 @@
+.chicken-room-body {
+  --chicken-border: rgba(214, 171, 119, 0.16);
+  --chicken-border-strong: rgba(214, 171, 119, 0.32);
+  --chicken-text-soft: rgba(231, 219, 201, 0.74);
+  --chicken-shell-gap: clamp(0.6rem, 0.9vh, 0.96rem);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(135, 38, 38, 0.18), transparent 24%),
+    radial-gradient(circle at 82% 10%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0d 0%, #090909 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.chicken-room-body *,
+.chicken-room-body *::before,
+.chicken-room-body *::after {
+  box-sizing: border-box;
+}
+
+.chicken-room-body.app-body .chicken-shell {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--chicken-shell-gap);
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.4rem 0 0.7rem;
+  min-height: 100dvh;
+  align-content: start;
+}
+
+.chicken-topnav,
+.chicken-room-header,
+.chicken-sidebar,
+.chicken-stage-card,
+.chicken-help-card,
+.chicken-session-card {
+  border-radius: 28px;
+  border: 1px solid var(--chicken-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.97), rgba(10, 10, 11, 0.99));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+}
+
+.chicken-topbar-brand-group,
+.chicken-top-actions,
+.chicken-topbar-button-row,
+.chicken-room-header-tags,
+.chicken-play-stack,
+.chicken-quick-row,
+.chicken-toggle-row,
+.chicken-history-row,
+.chicken-session-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.chicken-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.68rem 0.86rem;
+}
+
+.chicken-topnav-links {
+  justify-content: center;
+}
+
+.chicken-top-actions {
+  justify-content: flex-end;
+}
+
+.chicken-room-brand-chip {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.44rem 0.72rem;
+  border-radius: 18px;
+  border: 1px solid var(--chicken-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.chicken-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.chicken-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.chicken-screen,
+.chicken-main-stage,
+.chicken-lower-grid,
+.chicken-stage-stats,
+.chicken-history-strip {
+  display: grid;
+  gap: var(--chicken-shell-gap);
+  min-width: 0;
+  align-content: start;
+}
+
+.chicken-room-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.92rem 1rem;
+}
+
+.chicken-room-header-copy,
+.chicken-stage-copy,
+.chicken-run-copy,
+.chicken-sidebar-heading {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.chicken-room-header-copy h1,
+.chicken-sidebar-heading h2,
+.chicken-stage-copy strong,
+.chicken-run-copy strong,
+.chicken-help-card h2,
+.chicken-session-card h2 {
+  margin: 0;
+  color: var(--text);
+}
+
+.chicken-room-header-copy p,
+.chicken-stage-copy small,
+.chicken-run-copy small,
+.chicken-payout-card small,
+.chicken-help-card p,
+.chicken-session-card p,
+.chicken-help-modal-copy p,
+.chicken-difficulty-copy {
+  margin: 0;
+  color: var(--chicken-text-soft);
+}
+
+.chicken-room-header-tags {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chicken-room-tag,
+.chicken-history-chip,
+.chicken-mini-action,
+.chicken-input-pill,
+.chicken-summary-pill,
+.chicken-side-stat,
+.chicken-feed-item,
+.chicken-mini-stat-card,
+.chicken-session-chip,
+.chicken-difficulty-button,
+.chicken-runner,
+.chicken-hazard {
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+}
+
+.chicken-room-tag,
+.chicken-difficulty-button,
+.chicken-history-chip,
+.chicken-session-chip,
+.chicken-game-chip {
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+}
+
+.chicken-room-tag,
+.chicken-game-chip {
+  padding: 0.46rem 0.82rem;
+  color: rgba(245, 236, 222, 0.88);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chicken-main-stage {
+  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+}
+
+.chicken-sidebar {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.62rem;
+  align-content: start;
+}
+
+.chicken-sidebar-section,
+.chicken-history-block {
+  display: grid;
+  gap: 0.42rem;
+  padding: 0.64rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.1), transparent 34%),
+    linear-gradient(180deg, rgba(31, 20, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.chicken-mode-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem;
+  padding: 0.24rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(16, 14, 15, 0.76);
+}
+
+.chicken-mode-button,
+.chicken-mini-action,
+.chicken-difficulty-button,
+.chicken-history-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  color: rgba(245, 236, 222, 0.84);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.chicken-mode-button {
+  min-height: 40px;
+  padding: 0.56rem 0.7rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  font-weight: 700;
+}
+
+.chicken-mode-button.is-active,
+.chicken-difficulty-button.is-active,
+.chicken-history-chip.is-current {
+  border-color: rgba(214, 171, 119, 0.24);
+  background:
+    linear-gradient(180deg, rgba(118, 41, 41, 0.98), rgba(47, 20, 20, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.14), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.06),
+    0 0 18px rgba(135, 38, 38, 0.14);
+}
+
+.chicken-control-block,
+.chicken-field,
+.chicken-auto-grid,
+.chicken-player-side-meta,
+.chicken-stage-stats,
+.chicken-run-summary,
+.chicken-feed-list,
+.chicken-session-chips {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.chicken-difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.chicken-difficulty-button {
+  min-height: 38px;
+  padding: 0.56rem 0.7rem;
+}
+
+.chicken-auto-grid,
+.chicken-player-side-meta,
+.chicken-stage-stats,
+.chicken-run-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chicken-section-label,
+.chicken-field > span,
+.chicken-payout-card span,
+.chicken-side-stat span,
+.chicken-summary-pill span,
+.chicken-mini-stat-card span,
+.chicken-feed-item span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chicken-text-soft);
+}
+
+.chicken-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.chicken-input-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.72rem 0.86rem;
+  border-radius: 16px 0 0 16px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  border-right: none;
+  background: rgba(15, 14, 16, 0.92);
+  color: var(--text);
+  font: inherit;
+}
+
+.chicken-input-row input:focus {
+  outline: none;
+  border-color: var(--chicken-border-strong);
+  box-shadow: 0 0 0 3px rgba(214, 171, 119, 0.12);
+}
+
+.chicken-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0.72rem 0.8rem;
+  color: rgba(245, 236, 222, 0.86);
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  border-radius: 0 16px 16px 0;
+}
+
+.chicken-quick-row {
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.chicken-mini-action,
+.chicken-history-chip {
+  min-height: 34px;
+  padding: 0.48rem 0.74rem;
+}
+
+.chicken-toggle-row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chicken-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--chicken-text-soft);
+  font-size: 0.82rem;
+}
+
+.chicken-payout-card {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.72rem 0.76rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top right, rgba(214, 171, 119, 0.1), transparent 40%),
+    linear-gradient(180deg, rgba(46, 25, 25, 0.96), rgba(11, 10, 11, 0.98));
+}
+
+.chicken-payout-card strong,
+.chicken-side-stat strong,
+.chicken-summary-pill strong,
+.chicken-mini-stat-card strong,
+.chicken-feed-item strong,
+.chicken-run-copy strong {
+  color: var(--text);
+}
+
+.chicken-play-stack {
+  display: grid;
+  gap: 0.46rem;
+}
+
+.chicken-primary-button,
+.chicken-secondary-button {
+  width: 100%;
+}
+
+.chicken-stage-card {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.72rem;
+  min-width: 0;
+}
+
+.chicken-stage-topline {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.66rem;
+  align-items: start;
+}
+
+.chicken-stage-stats {
+  gap: 0.44rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.chicken-mini-stat-card,
+.chicken-summary-pill,
+.chicken-side-stat,
+.chicken-feed-item,
+.chicken-session-chip {
+  padding: 0.62rem 0.72rem;
+  background:
+    linear-gradient(180deg, rgba(43, 31, 31, 0.96), rgba(15, 13, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+}
+
+.chicken-playfield-card {
+  display: grid;
+  gap: 0.62rem;
+  padding: 0.72rem;
+  min-width: 0;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 52%),
+    linear-gradient(180deg, rgba(18, 19, 21, 0.98), rgba(8, 9, 10, 0.99));
+}
+
+.chicken-playfield-card[data-chicken-state="lose"] {
+  box-shadow: inset 0 0 0 1px rgba(170, 60, 60, 0.08), 0 0 22px rgba(170, 60, 60, 0.08);
+}
+
+.chicken-playfield-card[data-chicken-state="win"],
+.chicken-playfield-card[data-chicken-state="cashout"] {
+  box-shadow: inset 0 0 0 1px rgba(132, 192, 140, 0.08), 0 0 22px rgba(132, 192, 140, 0.07);
+}
+
+.chicken-playfield-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.64rem;
+  align-items: start;
+}
+
+.chicken-board-shell {
+  min-width: 0;
+  overflow: auto hidden;
+  padding-bottom: 0.18rem;
+}
+
+.chicken-road-board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(110px, 1fr));
+  gap: 0.64rem;
+  min-width: 1060px;
+}
+
+.chicken-board-tile {
+  position: relative;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(22, 25, 31, 0.98), rgba(10, 12, 15, 0.99));
+}
+
+.chicken-board-tile.is-start {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(214, 171, 119, 0.14), transparent 32%),
+    linear-gradient(180deg, rgba(29, 23, 20, 0.98), rgba(11, 10, 11, 0.99));
+}
+
+.chicken-board-tile.is-cleared {
+  box-shadow: inset 0 0 0 1px rgba(132, 192, 140, 0.08);
+}
+
+.chicken-board-tile.is-next {
+  box-shadow: inset 0 0 0 1px rgba(214, 171, 119, 0.12), 0 0 18px rgba(214, 171, 119, 0.06);
+}
+
+.chicken-board-tile.is-hit {
+  box-shadow: inset 0 0 0 1px rgba(170, 60, 60, 0.1), 0 0 18px rgba(170, 60, 60, 0.08);
+}
+
+.chicken-board-tile.is-collected {
+  box-shadow: inset 0 0 0 1px rgba(132, 192, 140, 0.12), 0 0 18px rgba(132, 192, 140, 0.08);
+}
+
+.chicken-board-tile-head,
+.chicken-board-tile-foot {
+  position: relative;
+  z-index: 2;
+  padding: 0.72rem 0.8rem;
+}
+
+.chicken-board-tile-head {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.chicken-board-tile-head span,
+.chicken-board-tile-head small,
+.chicken-board-tile-foot small {
+  color: var(--chicken-text-soft);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chicken-board-tile-head strong,
+.chicken-board-tile-foot strong {
+  color: var(--text);
+}
+
+.chicken-road-surface {
+  position: absolute;
+  inset: 4.2rem 0.75rem 4.4rem;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.03), transparent 16%),
+    linear-gradient(180deg, rgba(11, 18, 24, 0.98), rgba(9, 12, 16, 0.99));
+}
+
+.chicken-road-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 0 8px, transparent 8px 44px);
+  opacity: 0.2;
+}
+
+.chicken-road-divider {
+  position: absolute;
+  left: 50%;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 6px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.1) 0 28px,
+      transparent 28px 64px
+    );
+}
+
+.chicken-hazard-track {
+  position: absolute;
+  inset: 0;
+}
+
+.chicken-hazard {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 18px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(170, 60, 60, 0.92), rgba(214, 171, 119, 0.58));
+  box-shadow: 0 0 16px rgba(170, 60, 60, 0.14);
+  animation: chickenHazardMove linear infinite;
+  animation-duration: var(--hazard-duration, 4s);
+  animation-delay: var(--hazard-delay, 0s);
+}
+
+.chicken-runner {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  width: 58px;
+  height: 58px;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 234, 166, 0.98) 0 8px, transparent 9px),
+    radial-gradient(circle at 58% 56%, rgba(214, 171, 119, 0.24), transparent 32%),
+    linear-gradient(180deg, rgba(252, 231, 196, 0.98), rgba(206, 164, 102, 0.96));
+  box-shadow:
+    0 16px 24px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.chicken-runner::before,
+.chicken-runner::after {
+  content: "";
+  position: absolute;
+}
+
+.chicken-runner::before {
+  width: 16px;
+  height: 16px;
+  right: 6px;
+  top: 18px;
+  border-radius: 10px 10px 10px 2px;
+  background: linear-gradient(180deg, rgba(170, 60, 60, 0.98), rgba(109, 29, 29, 0.98));
+}
+
+.chicken-runner::after {
+  width: 16px;
+  height: 10px;
+  left: 20px;
+  bottom: -5px;
+  border-radius: 0 0 10px 10px;
+  background: rgba(214, 171, 119, 0.78);
+  box-shadow: 12px 0 0 rgba(214, 171, 119, 0.78);
+}
+
+.chicken-runner.is-hit {
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 214, 166, 0.92) 0 8px, transparent 9px),
+    radial-gradient(circle at 58% 56%, rgba(170, 60, 60, 0.22), transparent 32%),
+    linear-gradient(180deg, rgba(235, 195, 155, 0.98), rgba(124, 69, 51, 0.96));
+  box-shadow:
+    0 16px 24px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(170, 60, 60, 0.16);
+}
+
+.chicken-runner.is-collected {
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 240, 186, 0.98) 0 8px, transparent 9px),
+    radial-gradient(circle at 58% 56%, rgba(132, 192, 140, 0.2), transparent 32%),
+    linear-gradient(180deg, rgba(252, 231, 196, 0.98), rgba(179, 167, 102, 0.96));
+  box-shadow:
+    0 16px 24px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(132, 192, 140, 0.15);
+}
+
+.chicken-board-tile-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.1rem;
+  background: linear-gradient(180deg, rgba(9, 11, 13, 0.02), rgba(9, 11, 13, 0.72));
+}
+
+.chicken-history-strip,
+.chicken-feed-list,
+.chicken-session-chips {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chicken-history-strip {
+  display: grid;
+}
+
+.chicken-history-row,
+.chicken-session-chips {
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.chicken-history-chip,
+.chicken-session-chip {
+  padding: 0.48rem 0.74rem;
+  color: rgba(245, 236, 222, 0.84);
+}
+
+.chicken-feed-item {
+  display: grid;
+  gap: 0.08rem;
+}
+
+.chicken-lower-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chicken-help-card,
+.chicken-session-card {
+  padding: 0.86rem 0.96rem;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.chicken-help-modal-card {
+  max-width: 620px;
+}
+
+.chicken-help-modal-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chicken-footer-note {
+  padding-top: 0;
+}
+
+.chicken-room-body .button-primary:hover,
+.chicken-room-body .button-secondary:hover,
+.chicken-mode-button:hover,
+.chicken-mini-action:hover,
+.chicken-difficulty-button:hover,
+.chicken-history-chip:hover {
+  transform: translateY(-1px);
+}
+
+.chicken-room-body .button-primary:disabled,
+.chicken-room-body .button-secondary:disabled,
+.chicken-mode-button:disabled,
+.chicken-mini-action:disabled,
+.chicken-difficulty-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+@keyframes chickenHazardMove {
+  0% {
+    transform: translateY(120%);
+  }
+  100% {
+    transform: translateY(-140%);
+  }
+}
+
+@media (max-width: 1320px) {
+  .chicken-main-stage {
+    grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .chicken-room-body.app-body .chicken-shell {
+    width: min(100%, calc(100% - 0.7rem));
+  }
+
+  .chicken-room-header,
+  .chicken-main-stage,
+  .chicken-stage-topline,
+  .chicken-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chicken-stage-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .chicken-topnav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chicken-topnav-links,
+  .chicken-top-actions {
+    justify-content: flex-start;
+  }
+
+  .chicken-difficulty-grid,
+  .chicken-auto-grid,
+  .chicken-player-side-meta,
+  .chicken-stage-stats,
+  .chicken-run-summary,
+  .chicken-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chicken-road-board {
+    grid-template-columns: repeat(9, minmax(96px, 1fr));
+    min-width: 920px;
+  }
+
+  .chicken-board-tile {
+    min-height: 360px;
+  }
+}

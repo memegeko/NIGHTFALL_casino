@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craps Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Craps guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Craps guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Craps Manual</span>
+        <h1>Craps Guide</h1>
+        <p>Two-dice table flow, point cycle, supported bet types, and fake-credit outcomes for Nightfall craps rooms.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Dice table</span>
+          <span class="help-pill">Come-out and point</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Round Works</a>
+          <a href="#betting">Betting and Controls</a>
+          <a href="#outcomes">Winning and Losing</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Craps is a dice game centered on the total of two rolled dice. Players place bets on whether the shooter will
+              roll certain totals at different stages of a round.
+            </p>
+            <p>
+              The game alternates between a come-out phase and a point phase. Table bets remain active or resolve depending
+              on dice totals and the current phase.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              The goal depends on your selected bet type. For pass-line style bets, you generally want favorable totals on
+              the come-out roll or to hit the established point before a seven appears.
+            </p>
+            <p>
+              For don't-pass style bets, outcomes are reversed in key situations. Field bets resolve quickly based on the
+              next roll total.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Round Works</h2>
+            <ol>
+              <li>Players place fake-credit bets before the dice are rolled.</li>
+              <li>On a come-out roll, special totals may resolve immediately or establish a point number.</li>
+              <li>If a point is set, rounds continue with additional rolls.</li>
+              <li>The point phase ends when the point repeats or seven-out occurs, depending on bet type.</li>
+              <li>Resolved bets update balances and the table cycles into the next round.</li>
+            </ol>
+            <p>
+              The UI displays whether the table is point-on or point-off so players can place bets with the right context.
+            </p>
+          </article>
+
+          <article id="betting" class="panel help-card">
+            <h2>Betting and Controls</h2>
+            <p>
+              Supported project bets include core options such as pass line, don't pass, field, and selected simplified
+              table bets where available. You choose chip values, place or remove bets, and lock your setup before rolling.
+            </p>
+            <p>
+              Betting controls are intentionally constrained for clarity so outcomes are easier to track during multiplayer
+              room play.
+            </p>
+          </article>
+
+          <article id="outcomes" class="panel help-card">
+            <h2>Winning and Losing</h2>
+            <ul>
+              <li><strong>Pass line:</strong> wins or loses based on come-out totals and point/7 outcome sequence.</li>
+              <li><strong>Don't pass:</strong> opposite side of key pass-line outcomes.</li>
+              <li><strong>Field:</strong> quick resolution on the next roll according to supported field totals.</li>
+              <li><strong>Table mix:</strong> different bet types can win and lose at the same time on one roll.</li>
+            </ul>
+            <p>
+              Payout values are applied in fake credits according to each supported bet's configured multiplier.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              Nightfall craps emphasizes understandable room flow over full casino bet catalog depth. Some advanced props may
+              be simplified or omitted to keep UI manageable for school use.
+            </p>
+            <p>
+              Dice outcomes, point tracking, and fake-credit settlement are presented clearly for educational demonstration.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              This craps table uses fictional school-project credits only. There is no real-money wagering, no cash value,
+              and no financial transfer feature.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Always check whether the table is in come-out or point phase before placing bets.</li>
+              <li>Start with core bets first, then add extra positions once you understand roll flow.</li>
+              <li>Watch the point indicator each roll to avoid confusing pass and don't-pass expectations.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/lobby.html?gameType=craps">Go to Craps</a>
+            <a class="button-secondary" href="/help/plinko.html">Next: Plinko Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino craps uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Craps guide...</h2>
+      <p data-loading-copy>Preparing craps instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

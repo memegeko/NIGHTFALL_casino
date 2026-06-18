@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Blackjack guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Blackjack guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Blackjack Manual</span>
+        <h1>Blackjack Guide</h1>
+        <p>Cards, table flow, and fake-credit betting rules for Nightfall Casino's 3-seat blackjack tables.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">3-seat table</span>
+          <span class="help-pill">Dealer vs players</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Round Works</a>
+          <a href="#betting">Betting and Controls</a>
+          <a href="#outcomes">Winning and Losing</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Blackjack is a card game where each player competes against the dealer, not against other players. You build
+              a hand value from two or more cards and decide whether to draw more cards or stop.
+            </p>
+            <p>
+              Number cards count as their face value, face cards count as 10, and aces count as either 1 or 11 depending
+              on what keeps the hand strongest without going over 21.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              Your goal is to finish with a hand closer to 21 than the dealer while staying at 21 or below. If your hand
+              goes above 21, you bust and lose that hand immediately.
+            </p>
+            <p>
+              A natural blackjack means your first two cards total exactly 21 (usually an ace plus a 10-value card). This
+              is one of the strongest outcomes and is usually paid higher than a normal win in standard blackjack rules.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Round Works</h2>
+            <ol>
+              <li>Each occupied seat places a fake-credit bet before cards are dealt.</li>
+              <li>Players and dealer receive opening cards based on table flow.</li>
+              <li>Each player takes a turn and chooses actions like hit, stand, double, or split when allowed.</li>
+              <li>After all player turns finish, the dealer reveals and draws cards following dealer rules.</li>
+              <li>Final totals are compared and the table resolves each seat as win, loss, or push.</li>
+            </ol>
+            <p>
+              In Nightfall's 3-seat setup, each seat is tracked independently, so one seat can win while another loses in
+              the same round based on separate hand totals.
+            </p>
+          </article>
+
+          <article id="betting" class="panel help-card">
+            <h2>Betting and Controls</h2>
+            <p>
+              Before each hand, you set a fake-credit bet for your active seat. During your turn, controls become available:
+              hit to draw another card, stand to hold, double to increase stake and draw one final card, and split to divide
+              a matching pair into two hands if the table logic allows it.
+            </p>
+            <p>
+              The dealer logic and turn indicator keep actions ordered. You can only act when your seat is active, and you
+              cannot edit resolved bets once the hand is in progress.
+            </p>
+          </article>
+
+          <article id="outcomes" class="panel help-card">
+            <h2>Winning and Losing</h2>
+            <ul>
+              <li><strong>Win:</strong> your hand is higher than the dealer without busting, or dealer busts first.</li>
+              <li><strong>Lose:</strong> your hand busts, or dealer has a higher valid total.</li>
+              <li><strong>Push:</strong> your final total ties the dealer; your fake-credit stake is returned.</li>
+              <li><strong>Natural blackjack:</strong> opening two-card 21, resolved by table payout rules.</li>
+            </ul>
+            <p>
+              If you split, each resulting hand is resolved separately, which can produce mixed outcomes in the same round.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              Nightfall Casino is built for classroom-safe simulation, so some table behaviors are simplified for clear UI
+              flow, beginner readability, and consistent testing. Visual prompts guide legal actions each turn.
+            </p>
+            <p>
+              The 3-seat table emphasizes transparent progression and fake-credit accounting, not real-world casino variance.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              This is a school project. Credits are fictional values with no cash value. There are no deposits, no
+              withdrawals, no payout systems, and no cryptocurrency features.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Do not rush actions; read the current total and dealer up-card first.</li>
+              <li>Use double and split only when table conditions clearly support the move.</li>
+              <li>Track each seat independently in 3-seat play to avoid accidental over-betting.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/lobby.html?gameType=blackjack">Go to Blackjack</a>
+            <a class="button-secondary" href="/help/roulette.html">Next: Roulette Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino blackjack uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Blackjack guide...</h2>
+      <p data-loading-copy>Preparing blackjack instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "nightfall-casino",
+  "version": "1.0.0",
+  "description": "A premium dark fake-credit casino simulator built with Node.js, Express, Socket.IO, and SQLite.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "keywords": [
+    "casino-simulator",
+    "fake-credits",
+    "socket-io",
+    "sqlite",
+    "express",
+    "vanilla-javascript",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "socket.io": "^4.8.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

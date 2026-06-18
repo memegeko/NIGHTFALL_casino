@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crash | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/crash-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/crash.js"></script>
+</head>
+<body class="nightfall-body app-body crash-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell crash-shell">
+    <header class="topbar crash-topnav">
+      <div class="crash-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Crash room</span>
+          </div>
+        </a>
+        <div class="crash-room-brand-chip">
+          <span>Room</span>
+          <strong>Nightfall Crash</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav crash-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/crash.html">Crash</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="crash-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="crash-topbar-button-row">
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="crash-screen">
+      <section class="panel crash-room-header">
+        <div class="crash-room-header-copy">
+          <span class="eyebrow">Live Crash</span>
+          <h1>Nightfall Crash</h1>
+          <p>Set your wager, lock a target if you want one, and cash out before the line breaks. Shared round. One curve. One crash.</p>
+        </div>
+        <div class="crash-room-header-tags">
+          <span class="crash-room-tag">Originals</span>
+          <span class="crash-room-tag">Instant Room</span>
+          <span class="crash-room-tag">Shared Round</span>
+        </div>
+      </section>
+
+      <section class="crash-main-stage">
+        <aside class="panel crash-sidebar" data-component="CrashSidebar">
+          <section class="crash-sidebar-section">
+            <div class="section-heading compact-heading crash-sidebar-heading">
+              <span class="eyebrow">Crash Room</span>
+              <h2>Queue the next climb</h2>
+            </div>
+
+            <div class="crash-mode-toggle" role="tablist" aria-label="Crash mode">
+              <button class="crash-mode-button is-active" data-crash-view="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="crash-mode-button" data-crash-view="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+          </section>
+
+          <section class="crash-sidebar-section">
+            <div class="crash-control-block">
+              <span class="crash-section-label">Bet Controls</span>
+              <label class="crash-field" for="crash-amount">
+                <span>Amount</span>
+                <div class="crash-input-row">
+                  <input id="crash-amount" data-crash-amount type="number" min="25" step="1" value="100">
+                  <span class="crash-input-pill">CR</span>
+                </div>
+              </label>
+
+              <div class="crash-quick-row">
+                <button class="crash-mini-action" data-crash-modifier="half" type="button">1/2</button>
+                <button class="crash-mini-action" data-crash-modifier="double" type="button">2x</button>
+                <button class="crash-mini-action" data-crash-modifier="max" type="button">Max Bet</button>
+                <button class="crash-mini-action" data-crash-modifier="clear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="crash-control-block">
+              <span class="crash-section-label">Cashout Target</span>
+              <label class="crash-field" for="crash-auto-cashout">
+                <span>Cashout At</span>
+                <div class="crash-input-row">
+                  <input id="crash-auto-cashout" data-crash-auto-cashout type="number" min="1.05" max="100" step="0.01" value="2.00">
+                  <span class="crash-input-pill">x</span>
+                </div>
+              </label>
+
+              <div class="crash-quick-row">
+                <button class="crash-mini-action" data-crash-modifier="cashout-clear" type="button">Clear Auto</button>
+                <button class="crash-mini-action" data-crash-modifier="cashout-2x" type="button">2.00x</button>
+                <button class="crash-mini-action" data-crash-modifier="cashout-3x" type="button">3.00x</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="crash-sidebar-section crash-auto-panel" data-crash-auto-panel hidden>
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Autoplay</span>
+              <h3>Repeat the climb</h3>
+            </div>
+
+            <div class="crash-auto-grid">
+              <label class="crash-field" for="crash-auto-plays">
+                <span>Plays</span>
+                <div class="crash-input-row">
+                  <input id="crash-auto-plays" data-crash-auto-plays type="number" min="1" step="1" value="10">
+                  <span class="crash-input-pill">Rounds</span>
+                </div>
+              </label>
+
+              <label class="crash-field" for="crash-on-win">
+                <span>On win</span>
+                <div class="crash-input-row">
+                  <input id="crash-on-win" data-crash-on-win type="number" step="0.1" value="0">
+                  <span class="crash-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="crash-field" for="crash-on-loss">
+                <span>On loss</span>
+                <div class="crash-input-row">
+                  <input id="crash-on-loss" data-crash-on-loss type="number" step="0.1" value="0">
+                  <span class="crash-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="crash-field" for="crash-stop-profit">
+                <span>Stop on profit</span>
+                <div class="crash-input-row">
+                  <input id="crash-stop-profit" data-crash-stop-profit type="number" min="0" step="1" value="0">
+                  <span class="crash-input-pill">CR</span>
+                </div>
+              </label>
+
+              <label class="crash-field" for="crash-stop-loss">
+                <span>Stop on loss</span>
+                <div class="crash-input-row">
+                  <input id="crash-stop-loss" data-crash-stop-loss type="number" min="0" step="1" value="0">
+                  <span class="crash-input-pill">CR</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section class="crash-sidebar-section">
+            <article class="crash-payout-card">
+              <span>Net Gain on Win</span>
+              <strong data-crash-net-win>100 cr</strong>
+              <small data-crash-sidebar-note>Cash out before the line breaks.</small>
+            </article>
+
+            <div class="crash-player-side-meta">
+              <article class="crash-side-stat">
+                <span>Players this round</span>
+                <strong data-crash-side-players>0</strong>
+              </article>
+              <article class="crash-side-stat">
+                <span>Total wagered</span>
+                <strong data-crash-side-pool>0 cr</strong>
+              </article>
+            </div>
+
+            <div class="crash-play-stack">
+              <button class="button-primary crash-primary-button" data-crash-primary type="button">Play Next Round</button>
+              <button class="button-secondary crash-secondary-button" data-crash-secondary type="button">How Crash Works</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel crash-stage-card" data-component="CrashGraphPanel">
+          <div class="crash-stage-topline">
+            <div class="crash-stage-copy">
+              <span class="eyebrow">Solo Crash</span>
+              <strong data-crash-phase>Accepting bets</strong>
+              <small data-crash-status>Lock a spot for the next lift and cash out before the room line snaps.</small>
+            </div>
+
+            <div class="crash-stage-stats">
+              <article class="crash-mini-stat-card">
+                <span>Next round in</span>
+                <strong data-crash-next-round>6.5s</strong>
+              </article>
+              <article class="crash-mini-stat-card">
+                <span>Last crash</span>
+                <strong data-crash-last-crash>--</strong>
+              </article>
+              <article class="crash-mini-stat-card">
+                <span>Players this round</span>
+                <strong data-crash-player-count>0</strong>
+              </article>
+              <article class="crash-mini-stat-card">
+                <span>Total wagered</span>
+                <strong data-crash-pool>0 cr</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="crash-stage-grid">
+            <article class="crash-graph-card" data-crash-phase-style="waiting">
+              <div class="crash-graph-head">
+                <div class="crash-multiplier-display">
+                  <span>Live multiplier</span>
+                  <strong data-crash-multiplier>1.00x</strong>
+                  <small data-crash-multiplier-copy>Shared round. One curve. One crash.</small>
+                </div>
+                <div class="crash-user-summary">
+                  <article class="crash-summary-pill">
+                    <span>Your wager</span>
+                    <strong data-crash-your-wager>100 cr</strong>
+                  </article>
+                  <article class="crash-summary-pill">
+                    <span>Cashout at</span>
+                    <strong data-crash-your-target>2.00x</strong>
+                  </article>
+                  <article class="crash-summary-pill">
+                    <span>Est. win</span>
+                    <strong data-crash-your-payout>200 cr</strong>
+                  </article>
+                </div>
+              </div>
+
+              <div class="crash-graph-surface">
+                <div class="crash-axis crash-axis-y">
+                  <span>25x</span>
+                  <span>10x</span>
+                  <span>5x</span>
+                  <span>2x</span>
+                  <span>1x</span>
+                </div>
+
+                <div class="crash-graph-frame">
+                  <svg class="crash-graph-svg" data-crash-graph-svg viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="crash-path-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(211,155,95,0.75)"></stop>
+                        <stop offset="65%" stop-color="rgba(248,212,146,0.95)"></stop>
+                        <stop offset="100%" stop-color="rgba(145,221,164,0.92)"></stop>
+                      </linearGradient>
+                      <linearGradient id="crash-fill-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="rgba(211,155,95,0.24)"></stop>
+                        <stop offset="100%" stop-color="rgba(211,155,95,0.01)"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path class="crash-graph-area" data-crash-graph-area d=""></path>
+                    <path class="crash-graph-path" data-crash-graph-path d=""></path>
+                    <circle class="crash-graph-dot" data-crash-graph-dot cx="0" cy="0" r="8"></circle>
+                    <circle class="crash-graph-user-dot" data-crash-user-dot cx="0" cy="0" r="7" hidden></circle>
+                  </svg>
+
+                  <div class="crash-surface-overlay">
+                    <span class="crash-crash-badge" data-crash-crash-badge hidden>Crashed</span>
+                    <span class="crash-surface-copy" data-crash-surface-copy>Waiting for the next climb.</span>
+                  </div>
+                </div>
+
+                <div class="crash-axis crash-axis-x">
+                  <span>Lift off</span>
+                  <span>Heat</span>
+                  <span>Pressure</span>
+                  <span>Break line</span>
+                </div>
+              </div>
+            </article>
+
+            <aside class="crash-social-panel">
+              <section class="crash-social-section">
+                <div class="section-heading compact-heading">
+                  <span class="eyebrow">Cashouts</span>
+                  <h3>Recent exits</h3>
+                </div>
+                <div class="crash-social-list" data-crash-cashouts></div>
+              </section>
+
+              <section class="crash-social-section">
+                <div class="section-heading compact-heading">
+                  <span class="eyebrow">Round Seats</span>
+                  <h3>Who is in</h3>
+                </div>
+                <div class="crash-social-list" data-crash-participants></div>
+              </section>
+            </aside>
+          </div>
+
+          <div class="crash-history-strip">
+            <section class="crash-history-block">
+              <span class="crash-section-label">Recent crashes</span>
+              <div class="crash-history-row" data-crash-history></div>
+            </section>
+            <section class="crash-history-block">
+              <span class="crash-section-label">Round feed</span>
+              <div class="crash-feed-list" data-crash-feed></div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="crash-lower-grid">
+        <article class="panel crash-help-card">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">How Crash Works</span>
+            <h2>Cash out before the line breaks</h2>
+          </div>
+          <p>
+            Nightfall Crash is a shared-round multiplier climb. Choose a wager, optionally set an auto cashout target, and try to leave the curve before it snaps.
+          </p>
+          <p>
+            Everyone rides the same round. If the crash happens before you leave, the wager is gone. If you cash out first, the multiplier locks and the fake-credit payout settles instantly.
+          </p>
+        </article>
+
+        <article class="panel crash-hotkey-card">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">Hotkeys</span>
+            <h2>Quick room controls</h2>
+          </div>
+          <div class="crash-hotkey-grid" data-crash-hotkeys></div>
+          <p class="muted-copy">Manual or Auto. Same risk. Different rhythm.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer crash-footer-note">
+      Fake credits only. Nightfall Crash is a fictional shared-round game with no real-money gambling or real payouts.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="crash-help-modal" hidden>
+    <div class="modal-card crash-help-modal-card">
+      <div class="section-heading">
+        <span class="eyebrow">Crash Help</span>
+        <h2>How this room runs</h2>
+      </div>
+      <div class="crash-help-modal-copy">
+        <p>Crash is a live multiplier climb. Place a fake-credit bet before the round starts, then leave the line before the random break point lands.</p>
+        <p>Manual mode lets you join and cash out yourself. Auto mode can repeat rounds, shift the wager after wins or losses, and stop when your chosen limits are hit.</p>
+        <p>Hotkeys: <strong>S</strong> doubles the amount, <strong>A</strong> halves it, <strong>D</strong> clears it, <strong>Space</strong> places the next bet, and <strong>Q</strong> cancels a queued entry.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="button-primary" type="button" data-close-modal="#crash-help-modal">Back to the room</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Warming the crash line...</h2>
+      <p data-loading-copy>Preparing the shared round feed.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard-lobby.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/dashboard.js"></script>
+</head>
+<body class="nightfall-body app-body dashboard-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell dashboard-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>School project. Fake credits only.</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html" class="is-active">Dashboard</a>
+        <a href="/lobby.html">Lobby</a>
+        <a href="/lobby.html?gameType=craps">Craps</a>
+        <a href="/slots.html">Slots</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-browser" data-dashboard-browser>
+      <section class="panel dashboard-browser-header">
+        <div class="dashboard-browser-topline">
+          <div class="dashboard-browser-copy">
+            <span class="eyebrow">Game Browser</span>
+            <h1 data-dashboard-title>Browse the Floor</h1>
+            <p data-dashboard-copy>
+              Recommended rooms, original games, and every Nightfall fake-credit table in one tighter browsing surface.
+            </p>
+          </div>
+        </div>
+
+        <div class="dashboard-browser-controls">
+          <div class="dashboard-filter-bar" data-dashboard-filters></div>
+
+          <div class="dashboard-sort-wrap">
+            <label class="dashboard-sort-field">
+              <span>Sort</span>
+              <select data-dashboard-sort>
+                <option value="recommended">Recommended</option>
+                <option value="popular">Popular</option>
+                <option value="players">Players Live</option>
+                <option value="alphabetical">A-Z</option>
+                <option value="recent">Recently Played</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="dashboard-browser-summary">
+          <div class="dashboard-summary-line">
+            <strong data-dashboard-result-count>0 games</strong>
+            <span data-dashboard-result-copy>Browsing the Nightfall floor.</span>
+          </div>
+          <div class="dashboard-summary-tags" data-dashboard-summary-tags></div>
+        </div>
+      </section>
+
+      <section class="dashboard-featured-strip" data-dashboard-featured-strip></section>
+
+      <section class="panel dashboard-grid-shell">
+        <div class="dashboard-grid-head">
+          <div class="section-heading">
+            <span class="eyebrow">Casino Catalog</span>
+            <h2>Browse the floor</h2>
+            <p>Every Nightfall game in one dense premium catalog.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-game-grid" data-dashboard-game-grid></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Nightfall Casino is fictional and uses fake credits only. No real gambling, real money, payments,
+      withdrawals, or crypto systems are included.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Lighting the dashboard...</h2>
+      <p data-loading-copy>Preparing the Nightfall game browser.</p>
+    </div>
+  </div>
+</body>
+</html>

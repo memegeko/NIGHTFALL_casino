@@ -1,0 +1,341 @@
+.room-card-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.room-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  justify-self: start;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tier-low-stakes {
+  background: rgba(142, 111, 79, 0.18);
+  color: #f0d7bc;
+}
+
+.tier-street-stakes {
+  background: rgba(72, 103, 160, 0.2);
+  color: #dce8ff;
+}
+
+.tier-rising-stakes {
+  background: rgba(143, 87, 44, 0.22);
+  color: #ffd8b5;
+}
+
+.tier-high-roller {
+  background: rgba(185, 145, 58, 0.22);
+  color: #ffe7a9;
+}
+
+.tier-elite-tables {
+  background: rgba(145, 63, 45, 0.24);
+  color: #ffd1bc;
+}
+
+.tier-vip-blackroom {
+  background: rgba(55, 58, 72, 0.3);
+  color: #e1e5f0;
+}
+
+.tier-million-room {
+  background: rgba(92, 57, 18, 0.34);
+  color: #ffe6ad;
+}
+
+.lobby-filter-stack {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: stretch;
+  width: min(860px, 100%);
+}
+
+.lobby-filter-copy,
+.lobby-tier-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.tier-filter-panel {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.tier-filter-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.tier-filter-button {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.tier-filter-button.is-active {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(211, 155, 95, 0.14);
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-layout {
+  grid-template-columns: minmax(0, 1.7fr) minmax(360px, 0.92fr);
+  gap: 1.05rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-hero {
+  grid-column: 1 / -1;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-hero-copy {
+  align-content: start;
+  max-width: 760px;
+}
+
+body.lobby-page .app-scale-frame .lobby-hero-actions {
+  justify-items: stretch;
+  align-content: space-between;
+  min-width: 0;
+}
+
+body.lobby-page .app-scale-frame .lobby-hero-actions .button-primary {
+  justify-self: end;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  min-height: 0;
+  padding: 1.15rem 1.2rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+body.lobby-page .app-scale-frame .room-list-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+}
+
+body.lobby-page .app-scale-frame .room-list-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+body.lobby-page .app-scale-frame .room-list-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(217, 176, 127, 0.28);
+}
+
+body.lobby-page .app-scale-frame .lobby-room-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-content: start;
+}
+
+body.lobby-page .app-scale-frame .lobby-side-panel {
+  grid-column: 2;
+  min-height: 0;
+  padding: 1.05rem 1.1rem;
+  align-content: start;
+}
+
+body.lobby-page .app-scale-frame .lobby-side-panel:first-of-type {
+  grid-row: 2;
+}
+
+body.lobby-page .app-scale-frame .lobby-side-panel:last-of-type {
+  grid-row: 3;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .inline-heading {
+  align-items: start;
+  gap: 1rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .muted-copy {
+  max-width: 42rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card {
+  min-height: 452px;
+  height: 452px;
+  display: grid;
+  grid-template-rows: auto 104px minmax(42px, auto) auto 72px;
+  gap: 0.8rem;
+  padding: 1.05rem;
+  align-content: start;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer {
+  margin-top: auto;
+  align-items: center;
+  min-height: 72px;
+  gap: 0.9rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-heading {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-subtitle {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-header {
+  align-items: start;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .game-badge {
+  flex: 0 0 auto;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-visual {
+  min-height: 104px;
+  height: 104px;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-overlay {
+  align-items: end;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-overlay span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-content: start;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-stat {
+  min-width: 0;
+  padding: 0.62rem 0.72rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 0.15rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-stat small {
+  color: #9b8e81;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-stat strong {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer-meta {
+  min-width: 0;
+  display: grid;
+  gap: 0.4rem;
+  align-content: center;
+  justify-items: start;
+  overflow: hidden;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-tier-badge {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer .button-secondary {
+  width: 132px;
+  min-width: 132px;
+  justify-content: center;
+  justify-self: end;
+  align-self: center;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-header,
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer {
+  display: flex;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-header,
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer,
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-stats {
+  gap: 0.7rem;
+}
+
+body.lobby-page .app-scale-frame .lobby-browser-panel .room-card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+}

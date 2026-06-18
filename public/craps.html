@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craps | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/craps.js"></script>
+</head>
+<body class="nightfall-body craps-game-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="craps-shell">
+    <header class="craps-topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Craps table</span>
+        </div>
+      </a>
+
+      <div class="craps-room-strip">
+        <span class="eyebrow">School Project</span>
+        <strong data-room-name>Loading table...</strong>
+        <p data-room-meta>Fake credits only. No real gambling, deposits, withdrawals, or crypto.</p>
+        <div class="private-room-code-strip" data-private-room-code hidden>
+          <button class="button-ghost compact-button private-room-code-button" data-room-code-toggle type="button">
+            Show Room Code
+          </button>
+          <span class="private-room-code-value" data-room-code-value hidden></span>
+        </div>
+      </div>
+
+      <div class="craps-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-secondary compact-button" data-unseat-button type="button">Stand Up</button>
+        <button class="button-ghost compact-button" data-leave-room-button type="button">Leave</button>
+      </div>
+    </header>
+
+    <main class="craps-screen">
+      <section class="craps-main-stage">
+        <div class="craps-table-header">
+          <p class="table-status-pill" data-table-status>
+            Take a seat, drag fake-credit chips onto the felt, confirm your bets, then roll the dice.
+          </p>
+          <div class="blackjack-table-meta">
+            <span class="table-meta-pill">Fake credits only</span>
+            <span class="table-meta-pill">Multiplayer craps</span>
+          </div>
+        </div>
+
+        <section class="craps-table-scene" data-craps-scene>
+          <div class="craps-table-marking" aria-hidden="true">
+            <span>Nightfall Casino</span>
+            <strong>Craps</strong>
+            <small>Fake credits only</small>
+          </div>
+
+          <div class="craps-dealer-station">
+            <div class="craps-dealer-badge">Stick</div>
+            <div class="craps-dealer-copy">
+              <span class="eyebrow">Dealer Crew</span>
+              <strong>House Rail</strong>
+              <small>Fictional stickperson and dealer team</small>
+            </div>
+          </div>
+
+          <div class="craps-dice-cluster">
+            <div class="craps-puck" data-point-puck>OFF</div>
+            <div class="craps-dice-box" data-dice-box>
+              <div class="craps-die" data-die-left>1</div>
+              <div class="craps-die" data-die-right>1</div>
+            </div>
+            <div class="craps-roll-total">
+              <span>Last roll</span>
+              <strong data-last-roll-total>--</strong>
+              <small data-last-roll-copy>Waiting for the shooter.</small>
+            </div>
+          </div>
+
+          <aside class="craps-status-rail">
+            <article class="craps-rail-card">
+              <span>Phase</span>
+              <strong data-phase-label>Come-out</strong>
+              <small data-phase-copy>Puck is OFF. Pass line is live.</small>
+            </article>
+            <article class="craps-rail-card">
+              <span>Point</span>
+              <strong data-point-label>OFF</strong>
+              <small data-shooter-copy>No shooter yet.</small>
+            </article>
+            <article class="craps-rail-card">
+              <span>Result</span>
+              <strong data-result-label>Waiting</strong>
+              <small data-result-copy>Next roll will resolve fake-credit bets.</small>
+            </article>
+          </aside>
+
+          <section class="craps-chat-panel">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Table Feed</span>
+              <h2>Live log</h2>
+            </div>
+
+            <div class="craps-chat-feed activity-feed" data-activity-feed></div>
+
+            <form class="craps-chat-form" data-chat-form>
+              <input
+                class="craps-chat-input"
+                data-chat-input
+                name="message"
+                type="text"
+                maxlength="160"
+                autocomplete="off"
+                placeholder="Send a short table message"
+              >
+              <button class="button-secondary compact-button" type="submit">Send</button>
+            </form>
+          </section>
+
+          <div class="craps-board" data-craps-board></div>
+
+          <div class="craps-seat-row">
+            <div class="craps-seat" data-seat-slot="0"></div>
+            <div class="craps-seat" data-seat-slot="1"></div>
+            <div class="craps-seat" data-seat-slot="2"></div>
+            <div class="craps-seat" data-seat-slot="3"></div>
+          </div>
+        </section>
+
+        <div class="craps-bottom-bar">
+          <section class="craps-chip-console">
+            <div class="bet-console-header">
+              <div>
+                <span class="eyebrow">Chip Tray</span>
+                <h2>Pending bets</h2>
+              </div>
+              <div class="bet-console-values">
+                <span>Pending</span>
+                <strong data-pending-total>0 cr</strong>
+              </div>
+            </div>
+
+            <div class="craps-chip-tray" data-chip-tray></div>
+
+            <div class="bet-console-actions">
+              <button class="button-primary" data-confirm-bets type="button">Confirm Bets</button>
+              <button class="button-secondary" data-clear-bets type="button">Clear Bets</button>
+              <button class="button-ghost" data-repeat-bets type="button">Repeat Bets</button>
+            </div>
+          </section>
+
+          <section class="craps-action-console">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Shooter</span>
+              <h2>Roll the dice</h2>
+            </div>
+
+            <button class="button-primary craps-roll-button" data-roll-dice type="button">Roll Dice</button>
+            <p class="blackjack-action-note">
+              One seated player triggers the roll for the table. Every payout in this build uses fake credits only.
+            </p>
+
+            <div class="craps-result-feed" data-result-summary></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="craps-footer-note">
+      Nightfall Casino is a fake-money school project. No real gambling, no deposits, no withdrawals, no crypto, and no cashout system.
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the dice rail...</h2>
+      <p data-loading-copy>Joining the craps table and syncing the felt.</p>
+    </div>
+  </div>
+</body>
+</html>

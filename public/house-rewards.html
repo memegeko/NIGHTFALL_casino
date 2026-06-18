@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Rewards | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/house-rewards.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/lucky-wheel.js"></script>
+  <script defer src="/js/house-rewards.js"></script>
+</head>
+<body class="nightfall-body app-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="rewards-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>House rewards hub</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/house-rewards.html" class="is-active">House Rewards</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="rewards-main">
+      <section class="panel rewards-hero">
+        <span class="eyebrow">House Rewards</span>
+        <h1>Progression and Reward Hub</h1>
+        <p>
+          Track fake-credit progression in one place: daily reward, daily challenges, long-term milestones,
+          streak consistency, and recent reward claims. School project mode only.
+        </p>
+        <div class="rewards-pill-row">
+          <span class="rewards-pill">Fake credits only</span>
+          <span class="rewards-pill">No deposits or withdrawals</span>
+          <span class="rewards-pill">No real-money gambling</span>
+        </div>
+      </section>
+
+      <section class="rewards-grid">
+        <div class="rewards-stack">
+          <section class="panel rewards-panel daily-highlight" data-daily-reward-card>
+            <div class="daily-header">
+              <div>
+                <span class="eyebrow">Daily Reward</span>
+                <h2>House Daily Credit</h2>
+              </div>
+              <span class="status-chip" data-daily-reward-status>Loading</span>
+            </div>
+            <div class="daily-value">
+              <span>Today reward</span>
+              <strong data-daily-reward-amount>0 cr</strong>
+            </div>
+            <p data-daily-reward-copy>Checking daily fake-credit claim status.</p>
+            <small class="daily-countdown" data-daily-reward-countdown>Checking next claim window.</small>
+            <div class="hero-actions">
+              <button class="button-primary" data-claim-daily-reward type="button">Claim Daily Reward</button>
+            </div>
+          </section>
+
+          <section class="panel rewards-panel lucky-wheel-panel">
+            <div data-lucky-wheel-widget></div>
+            <p class="rewards-inline-note">
+              Lucky Wheel is a once-per-day fake-credit spin. No real money, no deposits, no withdrawals, and no crypto systems exist.
+            </p>
+          </section>
+
+          <section class="panel rewards-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Daily Challenges</span>
+              <h2>Today's Objectives</h2>
+            </div>
+            <p class="rewards-inline-note" data-active-challenge-set>
+              Rotating daily objectives are loading.
+            </p>
+            <div class="challenge-list" data-challenge-list></div>
+          </section>
+
+          <section class="panel rewards-panel">
+            <div class="section-heading">
+              <span class="eyebrow">House Milestones</span>
+              <h2>Achievements</h2>
+            </div>
+            <div class="achievement-grid" data-achievement-list></div>
+          </section>
+        </div>
+
+        <aside class="rewards-stack">
+          <section class="panel rewards-panel rank-summary-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Casino Rank</span>
+              <h2>Rank Progression</h2>
+            </div>
+            <div class="rank-card compact-rank-card">
+              <div class="rank-card-top">
+                <div>
+                  <strong class="rank-badge" data-rank-badge>Bronze</strong>
+                  <p data-rank-copy>Building your Nightfall rank.</p>
+                </div>
+                <div class="rank-points">
+                  <span>Points</span>
+                  <strong data-rank-points>0</strong>
+                </div>
+              </div>
+              <div class="progress-track rank-progress-track">
+                <div class="progress-fill rank-progress-fill" data-rank-progress-fill></div>
+              </div>
+              <div class="rank-card-foot">
+                <small data-rank-progress-copy>Bronze floor</small>
+                <strong data-rank-next>Next: Silver</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel rewards-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Consistency</span>
+              <h2>Streak Tracker</h2>
+            </div>
+            <div class="streak-overview" data-streak-panel></div>
+          </section>
+
+          <section class="panel rewards-panel baccarat-rewards-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Progression Summary</span>
+              <h2>Replayability Snapshot</h2>
+            </div>
+            <div class="baccarat-rewards-summary" data-progression-summary></div>
+          </section>
+
+          <section class="panel rewards-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Reward History</span>
+              <h2>Recent Claims</h2>
+            </div>
+            <div class="history-list" data-reward-history></div>
+          </section>
+
+          <section class="panel rewards-panel">
+            <span class="eyebrow">Project Notice</span>
+            <h2>School Project Mode</h2>
+            <p>
+              All progression rewards in House Rewards are fake credits with no cash value.
+              There are no payment systems, no deposits, no withdrawals, and no crypto functionality.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      House Rewards is part of a fake-money school project. All rewards and credits are fictional and non-monetary.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening House Rewards...</h2>
+      <p data-loading-copy>Fetching your progression and fake-credit reward status.</p>
+    </div>
+  </div>
+</body>
+</html>

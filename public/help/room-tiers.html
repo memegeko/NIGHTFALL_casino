@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Tiers and Matchmaking Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the room tier guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Room tiers and matchmaking guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Systems Manual</span>
+        <h1>Room Tiers and Matchmaking Guide</h1>
+        <p>How Nightfall Casino organizes multiplayer rooms by stake tier, how Play Now picks a table, and how manual tier selection works in the Lobbies browser.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Stake tiers</span>
+          <span class="help-pill">Smart Play Now</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-are-tiers">What Are Room Tiers?</a>
+          <a href="#why-stakes-exist">Why Tables Have Different Stakes</a>
+          <a href="#tier-list">Tier List and Bet Ranges</a>
+          <a href="#play-now">How Play Now Matchmaking Works</a>
+          <a href="#lobbies">Manual Tier Selection in Lobbies</a>
+          <a href="#private-rooms">Private Tables and Stake Limits</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-are-tiers" class="panel help-card">
+            <h2>What Are Room Tiers?</h2>
+            <p>
+              Room tiers are named stake bands for multiplayer tables in Blackjack, Roulette, and Craps. Each public or private room belongs to one tier, and that tier determines the minimum and maximum bet allowed inside the room.
+            </p>
+            <p>
+              Instead of every table using the same betting limits, Nightfall Casino groups rooms into clear lanes such as Low Stakes, High Roller, or Million Room. This makes the floor feel more like a full casino client while still staying inside a school-project fake-credit system.
+            </p>
+          </article>
+
+          <article id="why-stakes-exist" class="panel help-card">
+            <h2>Why Tables Have Different Stakes</h2>
+            <p>
+              Different stake levels give players a cleaner progression path. New players can stay in safer rooms with smaller minimum bets, while larger fake-credit balances can move into higher prestige rooms without cluttering the basic tables.
+            </p>
+            <p>
+              This also helps matchmaking. When the app knows the betting range of each room, it can route a low-balance player away from expensive tables and keep stronger balances in higher lanes where the limits make sense.
+            </p>
+          </article>
+
+          <article id="tier-list" class="panel help-card">
+            <h2>Tier List and Bet Ranges</h2>
+            <ul>
+              <li><strong>Low Stakes:</strong> 50 to 1,000 fake credits.</li>
+              <li><strong>Street Stakes:</strong> 500 to 5,000 fake credits.</li>
+              <li><strong>Rising Stakes:</strong> 1,000 to 10,000 fake credits.</li>
+              <li><strong>High Roller:</strong> 5,000 to 50,000 fake credits.</li>
+              <li><strong>Elite Tables:</strong> 10,000 to 100,000 fake credits.</li>
+              <li><strong>VIP Blackroom:</strong> 50,000 to 500,000 fake credits.</li>
+              <li><strong>Million Room:</strong> 100,000 to 1,000,000 fake credits.</li>
+            </ul>
+            <p>
+              Inside a table, these limits are enforced directly. If a room is set to High Roller, players cannot place a bet below 5,000 or above 50,000 for that table’s supported betting flow.
+            </p>
+          </article>
+
+          <article id="play-now" class="panel help-card">
+            <h2>How Play Now Matchmaking Works</h2>
+            <p>
+              Play Now is budget-aware. The system checks the player’s current fake-credit balance and looks for the highest tier where the player has at least eight times the minimum bet available. That rule is meant to keep players out of rooms where one or two bets would immediately exhaust their balance.
+            </p>
+            <p>
+              After choosing the best sensible tier, the backend looks for an open public room in that tier. If a suitable room already exists and has open seats, the player is joined there. If no matching public room exists, the backend creates one automatically in that tier and then joins the player. If the ideal tier is not sensible for the player’s balance, the system falls back to the next lower tier until it finds a valid match.
+            </p>
+            <p>
+              Example: a player with 2,000 fake credits qualifies for Low Stakes under the eight-times rule, but not Street Stakes. A player with 150,000 fake credits qualifies for Elite Tables, while VIP Blackroom would still require a stronger bankroll under the same rule.
+            </p>
+          </article>
+
+          <article id="lobbies" class="panel help-card">
+            <h2>How To Manually Choose a Tier in Lobbies</h2>
+            <p>
+              The Lobbies page lets players browse rooms by both game and stake tier. You can first filter the floor to a specific game such as Roulette, then filter again to a specific stake lane such as Rising Stakes or High Roller.
+            </p>
+            <p>
+              Every room card shows the tier name, betting range, player count, public or private status, and a recommended bankroll indicator. This lets players ignore automatic matchmaking and choose the exact environment they want to enter.
+            </p>
+          </article>
+
+          <article id="private-rooms" class="panel help-card">
+            <h2>Private Tables and Stake Limits</h2>
+            <p>
+              When a player creates a private multiplayer room, they must now choose both the game and the stake tier. The private invite code opens that exact tiered room. Stake limits stay active after the room is created, so a Street Stakes private table still enforces the Street Stakes minimum and maximum bet range.
+            </p>
+            <p>
+              This keeps private rooms consistent with public rooms. The invite code changes who can access the room, but it does not remove the fake-credit table rules.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Nightfall Casino is a school project. All balances, rewards, rooms, and stake tiers use fake credits only. No real money is used. There are no deposits, withdrawals, cash value systems, payment processors, or crypto features in this app.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Stay in Low Stakes until you can comfortably cover multiple minimum bets in a row.</li>
+              <li>Use Play Now if you want the system to choose the safest strong tier for your current fake-credit balance.</li>
+              <li>Use manual lobby filters if you want to study one specific tier or create a themed private room for classmates.</li>
+              <li>Read the min and max range shown on each room card before joining.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/lobby.html">Open Lobbies</a>
+            <a class="button-secondary" href="/dashboard.html">Back to Dashboard</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino room tiers are fake-credit-only gameplay lanes for a school project. No real-money gambling systems exist in this app.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Room Tiers guide...</h2>
+      <p data-loading-copy>Preparing the matchmaking and stake tier guide.</p>
+    </div>
+  </div>
+</body>
+</html>

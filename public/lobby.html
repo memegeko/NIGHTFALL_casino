@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/lobby-tiers.css">
+  <link rel="stylesheet" href="/css/lobby-browser.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/lobby.js"></script>
+</head>
+<body class="nightfall-body app-body lobby-page">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Fake credits only</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html" class="is-active">Lobby</a>
+        <a href="/lobby.html?gameType=baccarat">Baccarat</a>
+        <a href="/lobby.html?gameType=craps">Craps</a>
+        <a href="/slots.html">Slots</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="lobby-room-browser">
+      <section class="panel lobby-browser-header">
+        <div class="lobby-browser-header-copy">
+          <span class="eyebrow">Lobby Browser</span>
+          <h1 data-lobby-title>All Tables</h1>
+          <p data-lobby-copy>
+            Browse public Nightfall rooms, compare tiers at a glance, and jump into the best fake-credit table for your mood.
+          </p>
+        </div>
+        <div class="lobby-browser-header-actions">
+          <a class="button-ghost" href="/dashboard.html">Back to Dashboard</a>
+          <button class="button-primary" data-header-quick-play type="button">Smart Play Now</button>
+        </div>
+      </section>
+
+      <section class="lobby-browser-shell">
+        <aside class="panel lobby-filter-rail">
+          <section class="lobby-rail-card lobby-smart-play-card">
+            <div class="section-heading">
+              <span class="eyebrow">Smart Play</span>
+              <h2>Best fit right now</h2>
+            </div>
+            <p class="muted-copy" data-tier-summary>
+              Smart Play uses your fake-credit balance to choose the highest sensible public room tier, then falls back lower if needed.
+            </p>
+            <button class="button-primary" data-quick-play type="button">Smart Play Now</button>
+          </section>
+
+          <section class="lobby-rail-card">
+            <div class="section-heading compact-section-heading">
+              <span class="eyebrow">Game</span>
+              <h2>Choose your floor</h2>
+            </div>
+            <div class="lobby-filter-group" data-game-filters>
+              <button class="filter-button" data-filter="all" type="button">All</button>
+              <button class="filter-button" data-filter="blackjack" type="button">Blackjack</button>
+              <button class="filter-button" data-filter="roulette" type="button">Roulette</button>
+              <button class="filter-button" data-filter="baccarat" type="button">Baccarat</button>
+              <button class="filter-button" data-filter="craps" type="button">Craps</button>
+              <button class="filter-button" data-filter="keno" type="button">Keno</button>
+              <button class="filter-button" data-filter="dice" type="button">Dice</button>
+              <button class="filter-button" data-filter="crash" type="button">Crash</button>
+              <button class="filter-button" data-filter="chicken" type="button">Chicken</button>
+              <button class="filter-button" data-filter="plinko" type="button">Plinko</button>
+              <button class="filter-button" data-filter="slots" type="button">Slots</button>
+              <button class="filter-button" data-filter="video-poker" type="button">Video Poker</button>
+              <button class="filter-button" data-filter="mines" type="button">Mines</button>
+            </div>
+          </section>
+
+          <section class="lobby-rail-card">
+            <div class="section-heading compact-section-heading">
+              <span class="eyebrow">Tier</span>
+              <h2>Manual bankroll lane</h2>
+            </div>
+            <div class="lobby-filter-group lobby-tier-filter-group" data-tier-filters></div>
+          </section>
+
+          <section class="lobby-rail-card">
+            <div class="section-heading compact-section-heading">
+              <span class="eyebrow">Room Type</span>
+              <h2>Table style</h2>
+            </div>
+            <div class="lobby-filter-group" data-room-type-filters>
+              <button class="filter-button" data-room-type="all" type="button">All Room Types</button>
+              <button class="filter-button" data-room-type="public" type="button">Public Tables</button>
+              <button class="filter-button" data-room-type="solo" type="button">Solo / Instant</button>
+              <button class="filter-button" data-room-type="featured" type="button">Featured Floor</button>
+            </div>
+          </section>
+
+          <section class="lobby-rail-card lobby-utility-card" data-private-tools-card>
+            <div class="section-heading compact-section-heading">
+              <span class="eyebrow">Private Table</span>
+              <h2 data-private-title>Host a room</h2>
+            </div>
+            <form class="form-grid compact-form" data-create-room-form>
+              <label class="field">
+                <span>Table name</span>
+                <input type="text" name="name" maxlength="32" placeholder="The Rust Room">
+              </label>
+
+              <label class="field">
+                <span>Game</span>
+                <select name="gameType" required data-create-game-select>
+                  <option value="blackjack">Blackjack</option>
+                  <option value="roulette">Roulette</option>
+                  <option value="baccarat">Baccarat</option>
+                  <option value="craps">Craps</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Stake tier</span>
+                <select name="stakeTierId" required data-create-tier-select>
+                  <option value="low-stakes">Low Stakes</option>
+                  <option value="street-stakes">Street Stakes</option>
+                  <option value="rising-stakes">Rising Stakes</option>
+                  <option value="high-roller">High Roller</option>
+                  <option value="elite-tables">Elite Tables</option>
+                  <option value="vip-blackroom">VIP Blackroom</option>
+                  <option value="million-room">Million Room</option>
+                </select>
+              </label>
+
+              <button class="button-secondary" type="submit">Create Private Table</button>
+            </form>
+          </section>
+
+          <section class="lobby-rail-card lobby-utility-card" data-join-tools-card>
+            <div class="section-heading compact-section-heading">
+              <span class="eyebrow">Join By Code</span>
+              <h2 data-code-title>Private invite access</h2>
+            </div>
+            <form class="form-grid compact-form" data-join-room-form>
+              <label class="field">
+                <span>Room code</span>
+                <input type="text" name="code" maxlength="6" placeholder="AB12CD" required>
+              </label>
+
+              <button class="button-ghost" type="submit">Join Private Table</button>
+            </form>
+            <p class="muted-copy" data-code-copy>
+              Invite codes unlock fictional private tables only. Fake credits only.
+            </p>
+          </section>
+        </aside>
+
+        <section class="panel lobby-results-area">
+          <div class="lobby-results-head">
+            <div class="lobby-results-copy">
+              <span class="eyebrow">Room Results</span>
+              <h2 data-public-room-heading>Open Tables</h2>
+              <p class="muted-copy" data-public-room-meta>
+                Public rooms update live. Solo and instant modes appear beside the live floor when they fit the current filters.
+              </p>
+            </div>
+            <div class="lobby-results-tools">
+              <label class="field compact-select-field">
+                <span>Sort</span>
+                <select data-room-sort>
+                  <option value="recommended">Recommended</option>
+                  <option value="most-active">Most Active</option>
+                  <option value="lowest-stakes">Lowest Stakes</option>
+                  <option value="high-limit">High Limit</option>
+                </select>
+              </label>
+              <div class="lobby-results-summary">
+                <strong data-public-room-count>0 rooms</strong>
+                <span data-active-filter-summary>All games • All tiers • All room types</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lobby-results-scroll">
+            <div class="lobby-room-grid" data-public-rooms></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      School project disclaimer: all balances are fake credits only. No real gambling or real-money features exist.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="room-code-modal" hidden>
+    <div class="modal-card">
+      <div class="section-heading">
+        <span class="eyebrow">Private Room Created</span>
+        <h2>Invite code ready</h2>
+      </div>
+      <p>Share this code with classmates. It only unlocks a fake-money private table.</p>
+      <div class="code-box" data-created-room-code>------</div>
+      <div class="hero-actions">
+        <button class="button-primary" id="copy-room-code" type="button">Copy Code</button>
+        <button class="button-secondary" id="enter-created-room" type="button">Enter Table</button>
+      </div>
+      <button class="button-ghost modal-close" type="button" data-close-modal="#room-code-modal">Close</button>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Scanning the floor...</h2>
+      <p data-loading-copy>Fetching live room activity.</p>
+    </div>
+  </div>
+</body>
+</html>

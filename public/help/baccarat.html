@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baccarat Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Baccarat guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Baccarat guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Baccarat Manual</span>
+        <h1>Baccarat Guide</h1>
+        <p>Player, Banker, Tie, card totals, drawing rules, and the Nightfall Casino baccarat table flow.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Premium table game</span>
+          <span class="help-pill">Multiplayer rooms</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What Baccarat Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#values">Card Values And Totals</a>
+          <a href="#bets">Player, Banker, And Tie Bets</a>
+          <a href="#round-flow">Round Flow In This Project</a>
+          <a href="#rules">Implemented Drawing Rules</a>
+          <a href="#betting">Betting Controls In Nightfall</a>
+          <a href="#tips">Beginner Tips</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What Baccarat Is</h2>
+            <p>
+              Baccarat is a comparison card game. Two hands are dealt every round: a Player hand and a Banker hand.
+              You do not usually control the cards yourself. Instead, you bet on which side will finish closer to 9.
+            </p>
+            <p>
+              In Nightfall Casino, baccarat is presented as a premium multiplayer salon table with shared round timing,
+              visible fake-credit bets, and server-resolved card outcomes.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              The goal is to predict the winning side before the cards are revealed. You may bet on:
+            </p>
+            <ul>
+              <li><strong>Player:</strong> the Player hand ends closer to 9.</li>
+              <li><strong>Banker:</strong> the Banker hand ends closer to 9.</li>
+              <li><strong>Tie:</strong> both hands finish on the same total.</li>
+            </ul>
+          </article>
+
+          <article id="values" class="panel help-card">
+            <h2>Card Values And Totals</h2>
+            <ul>
+              <li><strong>Ace:</strong> counts as 1.</li>
+              <li><strong>2 through 9:</strong> count as face value.</li>
+              <li><strong>10, Jack, Queen, King:</strong> count as 0.</li>
+            </ul>
+            <p>
+              Baccarat totals use only the last digit. If a hand totals 15, it counts as 5. If a hand totals 19, it
+              counts as 9.
+            </p>
+            <p>
+              Example: a 7 and an 8 equal 15, so the baccarat total is 5.
+            </p>
+          </article>
+
+          <article id="bets" class="panel help-card">
+            <h2>Player, Banker, And Tie Bets</h2>
+            <p>
+              <strong>Player</strong> is the straightforward even-money style bet in this build. If Player wins, the
+              fake-credit payout returns your stake plus an equal win.
+            </p>
+            <p>
+              <strong>Banker</strong> wins more often in real baccarat, so this project applies a reduced win rate on the
+              payout side. Banker pays 0.95 to 1 on the win portion in this build, returned as a total payout of 1.95x
+              the original stake.
+            </p>
+            <p>
+              <strong>Tie</strong> is rarer, so it pays higher. In this build, Tie returns 9x total on a winning fake-credit bet.
+            </p>
+          </article>
+
+          <article id="round-flow" class="panel help-card">
+            <h2>Round Flow In This Project</h2>
+            <ol>
+              <li>Betting opens at the table.</li>
+              <li>Seated players stage chips on Player, Banker, or Tie.</li>
+              <li>Players press <strong>Confirm Bet</strong> to lock their fake-credit wagers.</li>
+              <li>Betting closes when the timer ends.</li>
+              <li>The server deals the two hands and applies baccarat drawing rules.</li>
+              <li>The winning side is shown.</li>
+              <li>Fake-credit payouts are applied automatically.</li>
+              <li>The table resets and opens the next betting window.</li>
+            </ol>
+          </article>
+
+          <article id="rules" class="panel help-card">
+            <h2>Implemented Drawing Rules</h2>
+            <p>
+              Nightfall Casino uses a structured baccarat rule set that is intentionally close to standard punto banco:
+            </p>
+            <ul>
+              <li>If either opening hand totals 8 or 9, that natural ends the draw immediately.</li>
+              <li>If Player totals 0 to 5, Player draws one more card.</li>
+              <li>If Player totals 6 or 7, Player stands.</li>
+              <li>If Banker stands against a standing Player hand, Banker draws on 0 to 5 and stands on 6 or 7.</li>
+              <li>If Player draws a third card, Banker follows the standard conditional banker draw table based on Banker total and Player's third-card value.</li>
+            </ul>
+            <p>
+              This version is simplified in presentation, but the server uses real-looking baccarat draw logic and does not trust the client to decide results.
+            </p>
+          </article>
+
+          <article id="betting" class="panel help-card">
+            <h2>Betting Controls In Nightfall</h2>
+            <p>
+              Baccarat in this project uses a click-to-place chip system. Select a chip from the tray, click a betting
+              area, then press <strong>Confirm Bet</strong> to commit the fake credits.
+            </p>
+            <p>
+              Unconfirmed chips can be cleared before betting closes. Confirmed bets stay in the round once betting locks.
+              Table minimums and maximums are enforced by the server according to the room tier.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Start with Player and Banker bets first. Tie is the swingier option.</li>
+              <li>Remember that 10-value cards count as zero in baccarat totals.</li>
+              <li>Watch the last digit only. Totals do not keep the full sum.</li>
+              <li>Confirm your bet before the betting phase ends. Staged chips do not count until you confirm.</li>
+            </ul>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Nightfall Casino baccarat uses fake classroom credits only. There is no real-money wagering, no deposits,
+              no withdrawals, no cash value, and no cryptocurrency system.
+            </p>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/lobby.html?gameType=baccarat">Go to Baccarat</a>
+            <a class="button-secondary" href="/help/room-tiers.html">Next: Room Tiers Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino baccarat uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Baccarat guide...</h2>
+      <p data-loading-copy>Preparing baccarat instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/auth.js"></script>
+</head>
+<body class="nightfall-body auth-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell auth-shell">
+    <main class="auth-grid">
+      <section class="panel auth-side">
+        <span class="eyebrow">School Project</span>
+        <h1>Log In to Nightfall</h1>
+        <p>
+          This casino is fictional. Every balance, wager, and payout uses fake credits only.
+          There is no real gambling or payment processing.
+        </p>
+        <div class="demo-box">
+          <h2>Demo users</h2>
+          <p><strong>houseguest</strong> / <strong>nightfall123</strong></p>
+          <p><strong>pitboss</strong> / <strong>nightfall123</strong></p>
+        </div>
+      </section>
+
+      <section class="panel auth-panel">
+        <form class="auth-form" data-auth-form data-mode="login">
+          <div class="section-heading">
+            <span class="eyebrow">Account Access</span>
+            <h2>Enter the floor</h2>
+          </div>
+
+          <label class="field">
+            <span>Username</span>
+            <input name="username" type="text" maxlength="18" required autocomplete="username">
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" minlength="6" required autocomplete="current-password">
+          </label>
+
+          <button class="button-primary" type="submit">Log In</button>
+        </form>
+
+        <p class="auth-links">
+          Need a profile? <a href="/register.html">Create one here</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Fake credits only. School project. No real gambling.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Checking the back room...</h2>
+      <p data-loading-copy>Preparing the login desk.</p>
+    </div>
+  </div>
+</body>
+</html>

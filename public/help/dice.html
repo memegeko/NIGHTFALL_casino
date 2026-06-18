@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Dice guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Dice guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Dice Manual</span>
+        <h1>Dice Guide</h1>
+        <p>How roll-over and roll-under targets, win chance, multipliers, autoplay settings, and fake-credit Dice payouts work in Nightfall.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Solo roll</span>
+          <span class="help-pill">Over / Under</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Roll Works</a>
+          <a href="#math">Target, Chance, and Multiplier</a>
+          <a href="#auto">Autoplay Basics</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Dice is a solo threshold game. You choose a target line and decide whether the roll must land above it or below it.
+            </p>
+            <p>
+              The harder the target, the lower the win chance and the higher the multiplier. Every roll is resolved server-side and paid in fake credits only.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              Your objective is to set a line where the reward matches the risk you want to take. Then you roll once and either clear the target or miss it.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Roll Works</h2>
+            <ol>
+              <li>Choose a fake-credit wager.</li>
+              <li>Pick Roll Over or Roll Under.</li>
+              <li>Drag the target line or type the threshold value directly.</li>
+              <li>Review the live win chance, multiplier, and expected payout.</li>
+              <li>Press Roll Dice to resolve one server-side number.</li>
+            </ol>
+          </article>
+
+          <article id="math" class="panel help-card">
+            <h2>Target, Chance, and Multiplier</h2>
+            <p>
+              Easier targets give you a higher chance to win but a smaller multiplier. Harder targets cut the chance and increase the payout.
+            </p>
+            <p>
+              Nightfall Dice uses a simple house-edge model close to one percent. The screen updates win chance, multiplier, and expected fake-credit payout as soon as you move the target.
+            </p>
+          </article>
+
+          <article id="auto" class="panel help-card">
+            <h2>Autoplay Basics</h2>
+            <p>
+              Auto mode lets you queue a set number of rolls and optionally adjust the wager after wins or losses.
+            </p>
+            <p>
+              Stop-profit and stop-loss fields are included so you can cap the run without having to watch every single roll.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              Nightfall Dice is built for a school project fake-credit floor. It is meant to explain odds clearly and keep the interaction readable, not to mirror any commercial certification model word-for-word.
+            </p>
+            <p>
+              The interface includes an autoplay scaffold and leaves room for more advanced betting presets later without turning the page into a cluttered dashboard.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Nightfall Dice uses fictional credits with no real-world value. No deposits, withdrawals, crypto, or real-money gambling systems exist anywhere in this project.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Start near the middle of the slider to see how chance and multiplier balance each other.</li>
+              <li>Flip between Roll Over and Roll Under to compare mirrored risk without guessing the math.</li>
+              <li>Use small fake-credit wagers while testing autoplay adjustments so the effect stays readable.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/dice.html">Go to Dice</a>
+            <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino Dice uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Dice guide...</h2>
+      <p data-loading-copy>Preparing roll and payout instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

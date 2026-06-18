@@ -1,0 +1,185 @@
+.progression-profile-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.progression-hero {
+  grid-column: span 12;
+}
+
+.profile-top-stats {
+  grid-column: span 12;
+}
+
+.progression-profile-split {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.rank-panel {
+  grid-column: span 5;
+}
+
+.overview-panel {
+  grid-column: span 7;
+}
+
+.rank-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rank-card-top,
+.rank-card-foot,
+.game-stat-header,
+.game-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 169, 107, 0.35);
+  background: rgba(216, 169, 107, 0.12);
+  color: #f0d1aa;
+}
+
+.rank-card-top p,
+.rank-card-foot small,
+.rank-points span {
+  margin: 0;
+  color: rgba(227, 232, 239, 0.76);
+}
+
+.rank-points {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.rank-progress-track {
+  height: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8d5f30, #d8a96b);
+}
+
+.streak-mini-grid,
+.achievement-summary-panel,
+.general-stat-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.streak-mini-grid,
+.achievement-summary-panel {
+  margin-top: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.general-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.baccarat-stat-card {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.game-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.game-stat-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game-stat-header span,
+.game-stat-row span,
+.reward-history-card p {
+  color: rgba(227, 232, 239, 0.76);
+}
+
+.game-stat-rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.profile-breakdown-panel {
+  grid-column: span 4;
+}
+
+.profile-baccarat-panel {
+  grid-column: span 8;
+}
+
+.game-breakdown-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.breakdown-card {
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+.bet-row-right {
+  display: grid;
+  gap: 0.22rem;
+  text-align: right;
+}
+
+@media (max-width: 1180px) {
+  .rank-panel,
+  .overview-panel,
+  .profile-breakdown-panel,
+  .profile-baccarat-panel {
+    grid-column: span 12;
+  }
+
+  .general-stat-grid,
+  .game-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .streak-mini-grid,
+  .achievement-summary-panel,
+  .general-stat-grid,
+  .game-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}

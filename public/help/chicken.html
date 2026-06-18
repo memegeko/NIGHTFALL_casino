@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chicken Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Chicken guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Chicken guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Chicken Manual</span>
+        <h1>Chicken Guide</h1>
+        <p>How lane-by-lane crossing, difficulty pressure, collect timing, and fake-credit Chicken payouts work in Nightfall.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Solo crossing</span>
+          <span class="help-pill">Collect before the lane breaks</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Run Works</a>
+          <a href="#difficulty">Difficulty And Volatility</a>
+          <a href="#auto">Auto Mode Basics</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Chicken is a solo crossing game. You move one lane at a time across a dark premium road while the multiplier rises with every safe step.
+            </p>
+            <p>
+              The farther you press, the more the run can pay. The tradeoff is simple: later lanes are more dangerous than the early ones.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              Start a run, survive a few lanes, and decide when the current multiplier is worth collecting. If the road catches you first, the run ends with no payout.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Run Works</h2>
+            <ol>
+              <li>Choose a fake-credit wager and a difficulty level.</li>
+              <li>Start the run from the left edge of the board.</li>
+              <li>Take the next step one lane at a time.</li>
+              <li>Each safe lane increases the multiplier and projected win.</li>
+              <li>Collect at any time after a clean step, or keep pushing deeper into the road.</li>
+            </ol>
+          </article>
+
+          <article id="difficulty" class="panel help-card">
+            <h2>Difficulty And Volatility</h2>
+            <p>
+              Easy gives you more breathing room and slower multiplier growth. Medium sits in the middle. Hard and Expert raise the upside faster, but the road gets cruel quickly.
+            </p>
+            <p>
+              The page always shows the current multiplier, the next lane multiplier, and the projected payout so the risk stays readable.
+            </p>
+          </article>
+
+          <article id="auto" class="panel help-card">
+            <h2>Auto Mode Basics</h2>
+            <p>
+              Auto mode can repeat a chosen number of runs, stop after a target number of jumps, and adjust the wager after wins or losses.
+            </p>
+            <p>
+              It uses the same lane logic as manual play. The only difference is pacing and the ability to repeat the routine automatically.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              Nightfall Chicken is a school-project instant game. It is built to explain step-by-step risk and collect timing in a clean way, not to mirror any commercial game word for word.
+            </p>
+            <p>
+              The road visuals, lane motion, and floor stats are part of the Nightfall atmosphere. All outcomes still use fictional credits only.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Nightfall Chicken uses fictional credits with no real-world value. No deposits, withdrawals, crypto, or real-money gambling systems exist anywhere in this project.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Start on Easy or Medium so you can learn how quickly the risk rises after the first few lanes.</li>
+              <li>Use small fake-credit wagers while learning when to collect instead of forcing late-road hero runs.</li>
+              <li>Watch the next lane multiplier and ask whether the extra reward is really worth the added pressure.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/chicken.html">Go to Chicken</a>
+            <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino Chicken uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Chicken guide...</h2>
+      <p data-loading-copy>Preparing lane pressure and collect timing notes.</p>
+    </div>
+  </div>
+</body>
+</html>

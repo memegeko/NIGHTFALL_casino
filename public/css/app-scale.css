@@ -1,0 +1,175 @@
+:root {
+  --nightfall-frame-width: 1920px;
+  --nightfall-frame-height: 1080px;
+  --app-scale: 1;
+  --nightfall-shell-standard-width: 1680px;
+  --nightfall-shell-table-width: 1740px;
+  --nightfall-shell-compact-width: 1700px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body.nightfall-body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body.nightfall-body.admin-page,
+body.nightfall-body.landing-body {
+  overflow: auto;
+}
+
+.app-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 24px 18px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-scale-stage {
+  position: relative;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.app-scale-frame {
+  position: relative;
+  width: var(--nightfall-frame-width);
+  height: var(--nightfall-frame-height);
+  transform-origin: top left;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+.app-scale-frame .page-shell:not(.roulette-shell),
+.app-scale-frame .dashboard-shell,
+.app-scale-frame .blackjack-shell,
+.app-scale-frame .roulette-shell,
+.app-scale-frame .craps-shell,
+.app-scale-frame .plinko-shell,
+.app-scale-frame .rewards-shell,
+.app-scale-frame .help-shell,
+.app-scale-frame .baccarat-shell {
+  margin: 0 auto !important;
+}
+
+body.lobby-page .app-scale-frame .page-shell {
+  width: 1680px;
+  max-width: none;
+}
+
+.app-scale-frame .page-shell:not(.roulette-shell),
+.app-scale-frame .dashboard-shell,
+.app-scale-frame .roulette-shell,
+.app-scale-frame .rewards-shell,
+.app-scale-frame .help-shell {
+  width: var(--nightfall-shell-standard-width);
+  max-width: none;
+  height: 100%;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.app-scale-frame .page-shell:not(.roulette-shell) > main,
+.app-scale-frame .rewards-main {
+  min-height: 0;
+}
+
+.app-scale-frame .dashboard-shell {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.app-scale-frame .blackjack-shell {
+  width: var(--nightfall-shell-table-width);
+  max-width: none;
+  height: 100%;
+  padding: 12px;
+}
+
+.app-scale-frame .roulette-shell {
+  width: var(--nightfall-shell-table-width);
+  height: 100%;
+  padding-top: 12px;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.app-scale-frame .craps-shell {
+  width: var(--nightfall-shell-table-width);
+  max-width: none;
+  height: 100%;
+  padding: 12px;
+}
+
+.app-scale-frame .plinko-shell {
+  width: var(--nightfall-shell-table-width);
+  max-width: none;
+  height: 100%;
+  padding: 12px;
+}
+
+.app-scale-frame .baccarat-shell {
+  width: var(--nightfall-shell-table-width);
+  max-width: none;
+  height: 100%;
+  padding: 12px;
+}
+
+.app-scale-frame .rewards-main {
+  overflow: auto;
+  padding-right: 6px;
+  padding-bottom: 8px;
+}
+
+.app-scale-frame .dashboard-launcher,
+.app-scale-frame .leaderboards-layout,
+.app-scale-frame .profile-layout,
+.app-scale-frame .help-main {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 8px;
+}
+
+.app-scale-frame .rewards-main::-webkit-scrollbar,
+.app-scale-frame .lobby-browser-layout::-webkit-scrollbar {
+  width: 10px;
+}
+
+.app-scale-frame .rewards-main::-webkit-scrollbar-thumb,
+.app-scale-frame .lobby-browser-layout::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(217, 176, 127, 0.28);
+}
+
+.app-scale-frame .lobby-browser-layout {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-content: start;
+  padding-right: 8px;
+  padding-bottom: 8px;
+}
+
+.app-scale-frame .loading-screen,
+.app-scale-frame .toast-root,
+.app-scale-frame .audio-dock,
+.app-scale-frame .roulette-confetti-layer {
+  z-index: 60;
+}

@@ -1,0 +1,1032 @@
+.mines-room-body {
+  --mines-border: rgba(214, 171, 119, 0.16);
+  --mines-border-strong: rgba(214, 171, 119, 0.3);
+  --mines-text-soft: rgba(231, 219, 201, 0.76);
+  --mines-shell-gap: clamp(0.52rem, 0.72vh, 0.78rem);
+  --mines-card-pad: clamp(0.64rem, 0.82vh, 0.84rem);
+  --mines-tile-size: clamp(84px, min(8.1vw, 9.2vh), 108px);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(135, 38, 38, 0.16), transparent 24%),
+    radial-gradient(circle at 84% 8%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0d 0%, #090909 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.mines-room-body *,
+.mines-room-body *::before,
+.mines-room-body *::after {
+  box-sizing: border-box;
+}
+
+.mines-room-body.app-body .mines-shell {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: var(--mines-shell-gap);
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.38rem 0 0.54rem;
+  min-height: 100dvh;
+  align-content: start;
+}
+
+.mines-room-body.app-body .mines-shell > main {
+  min-height: auto;
+  overflow: visible;
+}
+
+.mines-topnav,
+.mines-room-header,
+.mines-sidebar,
+.mines-board-card,
+.mines-footer-bar {
+  border-radius: 28px;
+  border: 1px solid var(--mines-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.97), rgba(10, 10, 11, 0.99));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+}
+
+.mines-topbar-brand-group,
+.mines-top-actions,
+.mines-topbar-button-row,
+.mines-footer-actions,
+.mines-footer-brand,
+.mines-footer-utility,
+.mines-status-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  min-width: 0;
+}
+
+.mines-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.76rem;
+  align-items: center;
+  padding: 0.62rem 0.82rem;
+}
+
+.mines-topnav-links {
+  justify-content: center;
+}
+
+.mines-top-actions {
+  justify-content: flex-end;
+}
+
+.mines-room-brand-chip {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.44rem 0.72rem;
+  border-radius: 18px;
+  border: 1px solid var(--mines-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.mines-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.mines-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.mines-screen,
+.mines-main-stage {
+  display: grid;
+  gap: var(--mines-shell-gap);
+  min-width: 0;
+  min-height: 0;
+  align-content: start;
+}
+
+.mines-room-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(310px, 0.84fr);
+  gap: 0.62rem;
+  padding: 0.72rem 0.86rem;
+}
+
+.mines-room-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.mines-room-copy h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  line-height: 0.98;
+}
+
+.mines-room-copy p,
+.mines-field > span {
+  margin: 0;
+  color: var(--mines-text-soft);
+}
+
+.mines-room-copy p {
+  max-width: 60ch;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.mines-room-copy .eyebrow,
+.mines-header-mini .eyebrow {
+  font-size: 0.64rem;
+}
+
+.mines-header-status {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.mines-header-card,
+.mines-summary-card,
+.mines-result-card {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0.58rem 0.68rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+}
+
+.mines-header-card-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.68rem;
+}
+
+.mines-header-mini {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.mines-header-mini strong,
+.mines-summary-card strong,
+.mines-result-card strong {
+  color: var(--text);
+}
+
+.mines-header-mini strong {
+  font-size: 1rem;
+}
+
+.mines-header-mini small,
+.mines-result-card span,
+.mines-summary-card span,
+.mines-field > span,
+.mines-room-body .audio-dock-toggle small {
+  color: rgba(231, 219, 201, 0.62);
+}
+
+.mines-header-mini small,
+.mines-summary-card span,
+.mines-result-card span,
+.mines-field > span,
+.mines-footer-note,
+.mines-footer-support {
+  font-size: 0.7rem;
+}
+
+.mines-main-stage {
+  grid-template-columns: minmax(272px, 304px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.mines-main-stage > * {
+  min-width: 0;
+}
+
+.mines-sidebar {
+  display: grid;
+  gap: 0.46rem;
+  padding: 0.58rem;
+  align-self: start;
+  overflow: hidden;
+}
+
+.mines-sidebar-section {
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+}
+
+.mines-sidebar-mode,
+.mines-sidebar-play {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(36, 21, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.mines-segmented-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.32rem;
+  padding: 0.28rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(8, 8, 9, 0.54);
+}
+
+.mines-segment-button,
+.mines-mini-action,
+.mines-footer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 13px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 72%);
+  color: rgba(236, 225, 208, 0.8);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mines-segment-button:hover,
+.mines-mini-action:hover,
+.mines-footer-button:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+  border-color: var(--mines-border-strong);
+}
+
+.mines-segment-button.is-active {
+  border-color: rgba(214, 171, 119, 0.22);
+  color: #fff5e7;
+  background:
+    linear-gradient(180deg, rgba(135, 38, 38, 0.96), rgba(90, 25, 25, 1)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.1), transparent 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 10px 20px rgba(53, 10, 10, 0.26);
+}
+
+.mines-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.mines-amount-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.24rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background: rgba(10, 10, 11, 0.65);
+}
+
+.mines-amount-row input {
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 0.72rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.mines-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 0.64rem;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(68, 46, 27, 0.96), rgba(28, 20, 15, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 65%);
+  color: rgba(245, 233, 215, 0.86);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mines-quick-row,
+.mines-summary-grid,
+.mines-play-stack {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.mines-quick-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mines-summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mines-summary-card-wide {
+  grid-column: 1 / -1;
+}
+
+.mines-play-button,
+.mines-random-button {
+  min-height: 44px;
+}
+
+.mines-random-button {
+  justify-content: center;
+}
+
+.mines-board-card {
+  display: grid;
+  gap: 0.58rem;
+  padding: var(--mines-card-pad);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(135, 38, 38, 0.16), transparent 20%),
+    radial-gradient(circle at 86% 18%, rgba(214, 171, 119, 0.08), transparent 16%),
+    linear-gradient(180deg, rgba(20, 14, 15, 0.97), rgba(8, 8, 9, 0.99));
+}
+
+.mines-status-strip {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.mines-status-strip .table-status-pill {
+  padding: 0.38rem 0.58rem;
+  border-radius: 14px;
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(27, 19, 20, 0.96), rgba(11, 10, 11, 0.98)),
+    radial-gradient(circle at left, rgba(135, 38, 38, 0.16), transparent 46%);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.mines-status-meta {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.mines-status-strip .table-meta-pill {
+  min-height: 26px;
+  padding: 0.24rem 0.5rem;
+  border-color: rgba(214, 171, 119, 0.12);
+  background: rgba(19, 14, 15, 0.82);
+  color: rgba(231, 219, 201, 0.74);
+  font-size: 0.64rem;
+}
+
+.mines-status-meta [data-mines-round-mode] {
+  display: none;
+}
+
+.mines-board-shell {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.1rem 0;
+  min-height: calc((var(--mines-tile-size) * 5) + 4.3rem);
+  pointer-events: auto;
+}
+
+.mines-board-frame {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: min(100%, calc((var(--mines-tile-size) * 5) + 4.1rem));
+  min-height: calc((var(--mines-tile-size) * 5) + 4.1rem);
+  padding: 0.54rem;
+  border-radius: 28px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 171, 119, 0.08), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(135, 38, 38, 0.14), transparent 36%),
+    linear-gradient(180deg, rgba(24, 17, 18, 0.98), rgba(8, 8, 9, 0.99));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 245, 236, 0.03),
+    inset 0 24px 42px rgba(0, 0, 0, 0.2),
+    0 28px 52px rgba(0, 0, 0, 0.28);
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.mines-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, var(--mines-tile-size)));
+  gap: 0.56rem;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.mines-tile {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mines-tile-size);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(39, 27, 28, 0.98), rgba(14, 12, 13, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: auto;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease, opacity 180ms ease;
+}
+
+.mines-tile:disabled {
+  pointer-events: none;
+}
+
+.mines-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.08), transparent 26%),
+    radial-gradient(circle at 50% 72%, rgba(135, 38, 38, 0.12), transparent 34%);
+  pointer-events: none;
+}
+
+.mines-tile:hover:not(.is-locked):not(.is-revealed) {
+  transform: translateY(-2px);
+  border-color: rgba(214, 171, 119, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.14),
+    0 12px 18px rgba(0, 0, 0, 0.22);
+}
+
+.mines-tile:active:not(.is-locked) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.mines-tile.is-locked {
+  cursor: default;
+}
+
+.mines-tile.is-locked:not(.is-revealed) {
+  opacity: 0.92;
+}
+
+.mines-tile.is-revealed {
+  border-color: rgba(214, 171, 119, 0.2);
+}
+
+.mines-tile.is-gem {
+  border-color: rgba(150, 198, 153, 0.34);
+  background:
+    linear-gradient(180deg, rgba(36, 62, 40, 0.96), rgba(12, 22, 15, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.06),
+    0 0 0 1px rgba(129, 188, 141, 0.12),
+    0 0 28px rgba(129, 188, 141, 0.12);
+}
+
+.mines-tile.is-mine {
+  border-color: rgba(211, 112, 95, 0.36);
+  background:
+    linear-gradient(180deg, rgba(82, 28, 28, 0.98), rgba(20, 10, 12, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 0 0 1px rgba(211, 112, 95, 0.12),
+    0 0 30px rgba(135, 38, 38, 0.2);
+}
+
+.mines-tile.is-hit-mine {
+  transform: scale(1.02);
+}
+
+.mines-tile.is-settled:not(.is-revealed) {
+  opacity: 0.46;
+}
+
+.mines-tile-core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mines-tile-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.1), transparent 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 236, 0.04);
+  pointer-events: none;
+}
+
+.mines-tile.is-gem .mines-tile-mark {
+  background:
+    linear-gradient(180deg, rgba(137, 201, 144, 0.62), rgba(66, 118, 71, 0.8)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.16), transparent 62%);
+}
+
+.mines-tile.is-mine .mines-tile-mark {
+  background:
+    linear-gradient(180deg, rgba(189, 92, 77, 0.88), rgba(108, 30, 30, 0.96)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 60%);
+}
+
+.mines-tile-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 232, 214, 0.82);
+  pointer-events: none;
+}
+
+.mines-tile.is-hidden .mines-tile-label {
+  color: rgba(231, 219, 201, 0.5);
+}
+
+.mines-result-strip {
+  display: grid;
+  grid-template-columns: minmax(158px, 0.3fr) minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.mines-footer-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.42rem 0.68rem;
+  border-radius: 20px;
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 244, 228, 0.04);
+}
+
+.mines-footer-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.mines-footer-utility {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.mines-audio-host {
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+
+.mines-room-body .audio-dock {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  justify-items: end;
+  pointer-events: auto;
+}
+
+.mines-room-body .audio-dock-toggle {
+  min-width: 76px;
+  min-height: 34px;
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.1), transparent 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+.mines-room-body .audio-dock-panel {
+  width: min(300px, calc(100vw - 2rem));
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(23, 16, 17, 0.98), rgba(9, 9, 10, 0.99)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 48%);
+}
+
+.mines-fairness-button {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 140px;
+  padding: 0.48rem 0.68rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    linear-gradient(180deg, rgba(45, 31, 20, 0.96), rgba(18, 13, 12, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 68%);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.mines-fairness-button strong {
+  font-size: 0.8rem;
+}
+
+.mines-footer-support {
+  margin: 0;
+  color: rgba(231, 219, 201, 0.64);
+  line-height: 1.2;
+}
+
+.mines-footer-note {
+  margin: 0;
+  text-align: center;
+  color: rgba(229, 217, 199, 0.68);
+}
+
+@media (max-height: 980px) and (min-width: 981px) {
+  .mines-room-body {
+    --mines-shell-gap: 0.52rem;
+    --mines-card-pad: 0.72rem;
+    --mines-tile-size: clamp(74px, min(8vw, 9vh), 98px);
+  }
+
+  .mines-room-body.app-body .mines-shell {
+    padding-top: 0.36rem;
+    padding-bottom: 0.48rem;
+  }
+
+  .mines-room-header {
+    padding: 0.64rem 0.78rem;
+  }
+
+  .mines-room-copy h1 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  .mines-sidebar {
+    padding: 0.52rem;
+  }
+
+  .mines-sidebar-section {
+    padding: 0.44rem;
+  }
+
+  .mines-board-frame {
+    padding: 0.46rem;
+  }
+
+  .mines-footer-bar {
+    padding: 0.36rem 0.6rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .mines-room-header,
+  .mines-main-stage,
+  .mines-footer-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .mines-topnav {
+    grid-template-columns: 1fr;
+  }
+
+  .mines-topnav-links,
+  .mines-top-actions,
+  .mines-topbar-button-row,
+  .mines-footer-utility {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 980px) {
+  .mines-room-body {
+    --mines-tile-size: clamp(68px, 13vw, 92px);
+  }
+
+  .mines-header-card-wide,
+  .mines-summary-grid,
+  .mines-result-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .mines-room-body.app-body .mines-shell {
+    width: min(100%, calc(100% - 0.7rem));
+    gap: 0.74rem;
+    padding-top: 0.42rem;
+  }
+
+  .mines-topnav,
+  .mines-room-header,
+  .mines-sidebar,
+  .mines-board-card,
+  .mines-footer-bar {
+    border-radius: 24px;
+  }
+
+  .mines-room-copy h1 {
+    font-size: clamp(2rem, 12vw, 2.7rem);
+  }
+
+  .mines-board {
+    gap: 0.5rem;
+  }
+
+  .mines-room-body .audio-dock-panel {
+    width: min(260px, calc(100vw - 1.5rem));
+  }
+}
+
+/* Simplified Nightfall Mines layout */
+.mines-room-header {
+  display: none;
+}
+
+.mines-screen {
+  gap: 0;
+}
+
+.mines-main-stage {
+  grid-template-columns: minmax(268px, 296px) minmax(0, 1fr);
+  gap: 0.72rem;
+}
+
+.mines-sidebar {
+  gap: 0.42rem;
+  padding: 0.54rem;
+}
+
+.mines-sidebar-section {
+  gap: 0.34rem;
+  padding: 0.5rem;
+}
+
+.mines-sidebar-control,
+.mines-sidebar-play {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(36, 21, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.mines-sidebar-stats {
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 38%),
+    linear-gradient(180deg, rgba(27, 19, 20, 0.96), rgba(10, 10, 11, 0.99));
+}
+
+.mines-sidebar-heading .eyebrow {
+  font-size: 0.62rem;
+}
+
+.mines-sidebar-heading h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.05;
+}
+
+.mines-sidebar-stats .mines-summary-grid {
+  grid-template-columns: 1fr;
+}
+
+.mines-payout-card {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.58rem 0.66rem;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(32, 22, 23, 0.96), rgba(13, 10, 11, 0.98));
+}
+
+.mines-payout-card span,
+.mines-payout-card small {
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.mines-payout-card span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mines-payout-card strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.mines-payout-card small {
+  font-size: 0.69rem;
+  line-height: 1.28;
+}
+
+.mines-play-stack {
+  gap: 0.32rem;
+}
+
+.mines-board-card {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.48rem;
+  padding: 0.68rem;
+}
+
+.mines-board-topline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.56rem;
+  align-items: start;
+}
+
+.mines-board-copy {
+  display: grid;
+  gap: 0.08rem;
+  align-content: start;
+}
+
+.mines-board-copy .eyebrow {
+  font-size: 0.62rem;
+}
+
+.mines-board-copy strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.mines-board-copy small {
+  color: rgba(231, 219, 201, 0.68);
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.mines-status-strip {
+  align-content: start;
+}
+
+.mines-status-strip .table-status-pill {
+  padding: 0.38rem 0.58rem;
+  font-size: 0.78rem;
+}
+
+.mines-board-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.mines-board-stats .mines-result-card {
+  padding: 0.5rem 0.6rem;
+}
+
+.mines-board-shell {
+  padding: 0.08rem 0;
+  min-height: calc((var(--mines-tile-size) * 5) + 3.7rem);
+}
+
+.mines-board-frame {
+  width: min(100%, calc((var(--mines-tile-size) * 5) + 3.5rem));
+  min-height: calc((var(--mines-tile-size) * 5) + 3.5rem);
+  padding: 0.46rem;
+}
+
+.mines-board {
+  gap: 0.52rem;
+}
+
+.mines-result-strip {
+  grid-template-columns: 1fr;
+}
+
+.mines-result-strip .mines-result-card:first-child {
+  display: none;
+}
+
+.mines-result-strip .mines-result-card:last-child {
+  padding: 0.52rem 0.62rem;
+}
+
+.mines-footer-note {
+  margin-top: 0.08rem;
+}
+
+.mines-footer-bar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.56rem;
+  padding: 0.42rem 0.72rem;
+}
+
+.mines-footer-actions,
+.mines-footer-utility {
+  gap: 0.4rem;
+}
+
+.mines-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.mines-footer-brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.2);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(214, 171, 119, 0.9), rgba(135, 38, 38, 0.8) 52%, rgba(0, 0, 0, 0.2) 100%);
+  box-shadow: 0 0 14px rgba(135, 38, 38, 0.22);
+}
+
+.mines-footer-brand strong,
+.mines-footer-brand span {
+  display: block;
+}
+
+.mines-footer-brand strong {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.mines-footer-brand span {
+  color: rgba(229, 217, 199, 0.58);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-height: 980px) and (min-width: 981px) {
+  .mines-board-card {
+    padding: 0.58rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .mines-main-stage,
+  .mines-footer-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .mines-board-topline,
+  .mines-board-stats,
+  .mines-result-strip {
+    grid-template-columns: 1fr;
+  }
+}

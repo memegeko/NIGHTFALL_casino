@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slots Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Slots guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Slots guide</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Slots Manual</span>
+        <h1>Slots Guide</h1>
+        <p>How reel spins, symbol matching, bet selection, and fake-credit payout logic work in the Nightfall slots mode.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Solo machine</span>
+          <span class="help-pill">Reel outcomes</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#round">How A Round Works</a>
+          <a href="#betting">Betting and Controls</a>
+          <a href="#outcomes">Winning and Losing</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>
+              Slots is a solo reel game where you choose a fake-credit bet and spin symbol columns. Each spin produces a
+              fixed reel result, and that result is evaluated against the machine's payout logic.
+            </p>
+            <p>
+              You are not playing against a dealer. You are resolving each spin against machine-defined outcome rules.
+            </p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>
+              Your objective is to land symbol combinations that qualify for a payout multiplier. Over many rounds, the goal
+              is to manage bet size and maintain or grow your fake-credit balance.
+            </p>
+            <p>
+              Because this is a simulation, focus on understanding controls and outcome feedback rather than real-money odds.
+            </p>
+          </article>
+
+          <article id="round" class="panel help-card">
+            <h2>How A Round Works</h2>
+            <ol>
+              <li>Select your fake-credit bet amount using the controls.</li>
+              <li>Press spin to roll the reels.</li>
+              <li>Wait for final symbol positions to lock.</li>
+              <li>The game checks for valid matching combinations.</li>
+              <li>Credits update based on the result, then you can spin again.</li>
+            </ol>
+            <p>
+              Every spin is independent. Previous results do not force the next reel layout.
+            </p>
+          </article>
+
+          <article id="betting" class="panel help-card">
+            <h2>Betting and Controls</h2>
+            <p>
+              Main controls include bet amount adjustment and spin trigger. The selected bet is deducted in fake credits
+              when a spin starts, then returned with multiplier payout if the spin wins.
+            </p>
+            <p>
+              The interface shows readable feedback for symbol outcomes and credit changes so players can track results.
+            </p>
+          </article>
+
+          <article id="outcomes" class="panel help-card">
+            <h2>Winning and Losing</h2>
+            <ul>
+              <li><strong>Win:</strong> reels form a qualifying symbol combination in the supported pattern logic.</li>
+              <li><strong>Loss:</strong> no payout combination appears, so the round bet is consumed.</li>
+              <li><strong>Payout:</strong> fake-credit return is based on combination multiplier and selected bet.</li>
+            </ul>
+            <p>
+              Larger bets increase both risk and potential fake-credit payout amount.
+            </p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>
+              The slots machine is built for clarity and stable classroom demos. Symbol sets and payout behavior are tuned
+              to be understandable in UI, not to mirror commercial slot certification rules.
+            </p>
+            <p>
+              Outcome messaging is intentionally explicit so students can inspect how each spin affected balance.
+            </p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>
+              Nightfall slots uses fictional credits with no real-world value. No payments, cashouts, deposits, withdrawals,
+              or crypto systems are present.
+            </p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Use lower bet sizes while learning how payout messages are displayed.</li>
+              <li>Watch symbols and win labels to understand which combinations trigger returns.</li>
+              <li>Set session limits in fake credits to practice responsible bankroll tracking habits.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/slots.html">Go to Slots</a>
+            <a class="button-secondary" href="/help/craps.html">Next: Craps Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino slots uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Slots guide...</h2>
+      <p data-loading-copy>Preparing slots instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

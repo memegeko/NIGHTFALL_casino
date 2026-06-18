@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chicken | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chicken-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/chicken.js"></script>
+</head>
+<body class="nightfall-body app-body chicken-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell chicken-shell">
+    <header class="topbar chicken-topnav">
+      <div class="chicken-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Chicken room</span>
+          </div>
+        </a>
+        <div class="chicken-room-brand-chip">
+          <span>Room</span>
+          <strong>Nightfall Chicken</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav chicken-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/chicken.html">Chicken</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="chicken-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="chicken-topbar-button-row">
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="chicken-screen">
+      <section class="panel chicken-room-header">
+        <div class="chicken-room-header-copy">
+          <span class="eyebrow">Solo Crossing</span>
+          <h1>Nightfall Chicken</h1>
+          <p>Guide the runner across the floor. Every lane pays more. Every lane hits harder. Collect before the road locks you out.</p>
+        </div>
+        <div class="chicken-room-header-tags">
+          <span class="chicken-room-tag">Originals</span>
+          <span class="chicken-room-tag">Instant Room</span>
+          <span class="chicken-room-tag">Solo Game</span>
+        </div>
+      </section>
+
+      <section class="chicken-main-stage">
+        <aside class="panel chicken-sidebar" data-component="ChickenSidebar">
+          <section class="chicken-sidebar-section">
+            <div class="section-heading compact-heading chicken-sidebar-heading">
+              <span class="eyebrow">Crossing Room</span>
+              <h2>Set the run</h2>
+            </div>
+
+            <div class="chicken-mode-toggle" role="tablist" aria-label="Chicken mode">
+              <button class="chicken-mode-button is-active" data-chicken-view="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="chicken-mode-button" data-chicken-view="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+          </section>
+
+          <section class="chicken-sidebar-section">
+            <div class="chicken-control-block">
+              <span class="chicken-section-label">Bet Controls</span>
+              <label class="chicken-field" for="chicken-amount">
+                <span>Amount</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-amount" data-chicken-amount type="number" min="25" step="1" value="100">
+                  <span class="chicken-input-pill">CR</span>
+                </div>
+              </label>
+
+              <div class="chicken-quick-row">
+                <button class="chicken-mini-action" data-chicken-modifier="half" type="button">1/2</button>
+                <button class="chicken-mini-action" data-chicken-modifier="double" type="button">2x</button>
+                <button class="chicken-mini-action" data-chicken-modifier="max" type="button">Max Bet</button>
+                <button class="chicken-mini-action" data-chicken-modifier="clear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="chicken-control-block">
+              <span class="chicken-section-label">Difficulty</span>
+              <div class="chicken-difficulty-grid" role="list" aria-label="Difficulty">
+                <button class="chicken-difficulty-button is-active" data-chicken-difficulty="easy" type="button">Easy</button>
+                <button class="chicken-difficulty-button" data-chicken-difficulty="medium" type="button">Medium</button>
+                <button class="chicken-difficulty-button" data-chicken-difficulty="hard" type="button">Hard</button>
+                <button class="chicken-difficulty-button" data-chicken-difficulty="expert" type="button">Expert</button>
+              </div>
+              <p class="muted-copy chicken-difficulty-copy" data-chicken-difficulty-copy>Safer climb, slower multiplier growth.</p>
+            </div>
+          </section>
+
+          <section class="chicken-sidebar-section chicken-auto-panel" data-chicken-auto-panel hidden>
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Autoplay</span>
+              <h3>Repeat the crossing</h3>
+            </div>
+
+            <div class="chicken-auto-grid">
+              <label class="chicken-field" for="chicken-auto-rounds">
+                <span>Rounds</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-auto-rounds" data-chicken-auto-rounds type="number" min="1" step="1" value="10">
+                  <span class="chicken-input-pill">Runs</span>
+                </div>
+              </label>
+
+              <label class="chicken-field" for="chicken-auto-jumps">
+                <span>Target jumps</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-auto-jumps" data-chicken-auto-jumps type="number" min="1" step="1" value="3">
+                  <span class="chicken-input-pill">Lanes</span>
+                </div>
+              </label>
+
+              <label class="chicken-field" for="chicken-on-win">
+                <span>On win</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-on-win" data-chicken-on-win type="number" step="0.1" value="0">
+                  <span class="chicken-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="chicken-field" for="chicken-on-loss">
+                <span>On loss</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-on-loss" data-chicken-on-loss type="number" step="0.1" value="0">
+                  <span class="chicken-input-pill">%</span>
+                </div>
+              </label>
+
+              <label class="chicken-field" for="chicken-stop-profit">
+                <span>Stop on profit</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-stop-profit" data-chicken-stop-profit type="number" min="0" step="1" value="0">
+                  <span class="chicken-input-pill">CR</span>
+                </div>
+              </label>
+
+              <label class="chicken-field" for="chicken-stop-loss">
+                <span>Stop on loss</span>
+                <div class="chicken-input-row">
+                  <input id="chicken-stop-loss" data-chicken-stop-loss type="number" min="0" step="1" value="0">
+                  <span class="chicken-input-pill">CR</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="chicken-toggle-row">
+              <label class="chicken-check">
+                <input data-chicken-reset-win type="checkbox">
+                <span>Reset amount on win</span>
+              </label>
+              <label class="chicken-check">
+                <input data-chicken-reset-loss type="checkbox">
+                <span>Reset amount on loss</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="chicken-sidebar-section">
+            <article class="chicken-payout-card">
+              <span>Net Gain on Win</span>
+              <strong data-chicken-net-win>0 cr</strong>
+              <small data-chicken-sidebar-note>Lock your payout before the road locks you out.</small>
+            </article>
+
+            <div class="chicken-player-side-meta">
+              <article class="chicken-side-stat">
+                <span>Active runners</span>
+                <strong data-chicken-live-players>0</strong>
+              </article>
+              <article class="chicken-side-stat">
+                <span>Total in play</span>
+                <strong data-chicken-total-in-play>0 cr</strong>
+              </article>
+              <article class="chicken-side-stat">
+                <span>Recent best</span>
+                <strong data-chicken-recent-best>--</strong>
+              </article>
+              <article class="chicken-side-stat">
+                <span>Runs today</span>
+                <strong data-chicken-runs-today>0</strong>
+              </article>
+            </div>
+
+            <div class="chicken-play-stack">
+              <button class="button-primary chicken-primary-button" data-chicken-primary type="button">Start Run</button>
+              <button class="button-secondary chicken-secondary-button" data-chicken-secondary type="button">How Chicken Works</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel chicken-stage-card" data-component="ChickenPlayfield">
+          <div class="chicken-stage-topline">
+            <div class="chicken-stage-copy">
+              <span class="eyebrow">Instant Room</span>
+              <strong data-chicken-phase>Ready to run</strong>
+              <small data-chicken-status>Set your wager, pick the lane pressure, and guide the runner across the floor.</small>
+            </div>
+
+            <div class="chicken-stage-stats">
+              <article class="chicken-mini-stat-card">
+                <span>Current multiplier</span>
+                <strong data-chicken-current-multiplier>1.00x</strong>
+              </article>
+              <article class="chicken-mini-stat-card">
+                <span>Next lane</span>
+                <strong data-chicken-next-multiplier>--</strong>
+              </article>
+              <article class="chicken-mini-stat-card">
+                <span>Projected win</span>
+                <strong data-chicken-current-payout>0 cr</strong>
+              </article>
+              <article class="chicken-mini-stat-card">
+                <span>Lane progress</span>
+                <strong data-chicken-progress>Start pad</strong>
+              </article>
+            </div>
+          </div>
+
+          <article class="chicken-playfield-card" data-chicken-state="idle">
+            <div class="chicken-playfield-head">
+              <div class="chicken-run-copy">
+                <span class="eyebrow">Run State</span>
+                <strong data-chicken-run-title>Guide the runner across the floor.</strong>
+                <small data-chicken-run-copy>Collect after any safe lane or keep pressing into the darker part of the road.</small>
+              </div>
+              <div class="chicken-run-summary">
+                <article class="chicken-summary-pill">
+                  <span>Wager</span>
+                  <strong data-chicken-your-wager>100 cr</strong>
+                </article>
+                <article class="chicken-summary-pill">
+                  <span>Difficulty</span>
+                  <strong data-chicken-your-difficulty>Easy</strong>
+                </article>
+                <article class="chicken-summary-pill">
+                  <span>Collect now</span>
+                  <strong data-chicken-your-collect>0 cr</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="chicken-board-shell">
+              <div class="chicken-road-board" data-chicken-board></div>
+            </div>
+          </article>
+
+          <div class="chicken-history-strip">
+            <section class="chicken-history-block">
+              <span class="chicken-section-label">Recent runs</span>
+              <div class="chicken-history-row" data-chicken-history></div>
+            </section>
+            <section class="chicken-history-block">
+              <span class="chicken-section-label">Floor feed</span>
+              <div class="chicken-feed-list" data-chicken-feed></div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="chicken-lower-grid">
+        <article class="panel chicken-help-card">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">How Chicken Works</span>
+            <h2>Cross smart. Collect early.</h2>
+          </div>
+          <p>Choose a fake-credit wager, pick the pressure level, and move one lane at a time. Every safe step raises the multiplier.</p>
+          <p>Collect at any point after a clean lane. If the road hits back first, the run ends with no payout.</p>
+        </article>
+
+        <article class="panel chicken-session-card">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">Floor Read</span>
+            <h2>Current room pulse</h2>
+          </div>
+          <p data-chicken-session-copy>Pick your risk, pace your run, and collect before the lane turns.</p>
+          <div class="chicken-session-chips" data-chicken-session-chips></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer chicken-footer-note">
+      Fake credits only. Nightfall Chicken is a fictional crossing game with no real-money gambling or real payouts.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="chicken-help-modal" hidden>
+    <div class="modal-card chicken-help-modal-card">
+      <div class="section-heading">
+        <span class="eyebrow">Chicken Help</span>
+        <h2>How this room runs</h2>
+      </div>
+      <div class="chicken-help-modal-copy">
+        <p>Nightfall Chicken is a lane-by-lane multiplier run. Start the crossing, move forward one safe lane at a time, and collect before the road closes the run.</p>
+        <p>Easy lanes leave more room to breathe. Expert lanes climb faster, but the road gets brutal quickly. Auto mode can repeat rounds with jump targets and simple amount controls.</p>
+        <p>Each safe lane pushes the multiplier higher. If the next lane catches the runner first, the wager is lost and the floor resets for another attempt.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="button-primary" type="button" data-close-modal="#chicken-help-modal">Back to the room</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Lighting the crossing...</h2>
+      <p data-loading-copy>Preparing the Nightfall Chicken room.</p>
+    </div>
+  </div>
+</body>
+</html>

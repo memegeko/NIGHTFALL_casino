@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Poker | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/video-poker-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/video-poker.js"></script>
+</head>
+<body class="nightfall-body app-body side-game-body video-poker-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell video-poker-shell">
+    <header class="topbar video-poker-topnav">
+      <div class="video-poker-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Video Poker lounge</span>
+          </div>
+        </a>
+        <div class="video-poker-room-brand-chip">
+          <span>Room</span>
+          <strong>Video Poker</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav video-poker-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/video-poker.html">Video Poker</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="video-poker-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="video-poker-topbar-button-row">
+          <button class="button-ghost compact-button" data-leave-mode type="button">Leave Lounge</button>
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="video-poker-screen">
+      <section class="panel video-poker-room-header" data-component="VideoPokerHeader">
+        <div class="video-poker-room-copy">
+          <span class="eyebrow">Solo Side Game</span>
+          <h1>Velvet Draw Video Poker</h1>
+          <p>Classic Jacks or Better in the Nightfall room. Set a fake-credit bet, deal five cards, hold what matters, and take one decisive draw.</p>
+        </div>
+
+        <div class="video-poker-info-strip">
+          <article class="video-poker-info-card">
+            <span class="eyebrow">Last Result</span>
+            <strong data-video-poker-result-label>Waiting</strong>
+            <small data-video-poker-result-copy>Fake credits only.</small>
+          </article>
+          <article class="video-poker-info-card">
+            <span class="eyebrow">Game Rules</span>
+            <strong>Jacks or Better</strong>
+            <small>Five cards, one draw, premium fake-credit paytable.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="video-poker-main-stage">
+        <aside class="panel video-poker-sidebar" data-component="VideoPokerSidebar">
+          <section class="video-poker-sidebar-section">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Amount</span>
+              <h2>Bet sizing</h2>
+            </div>
+            <label class="video-poker-field" for="video-poker-bet-input">
+              <span>Bet amount</span>
+              <div class="video-poker-amount-row">
+                <input id="video-poker-bet-input" data-video-poker-bet type="number" min="25" max="500" step="1" value="50">
+                <span class="video-poker-input-pill">CR</span>
+              </div>
+            </label>
+            <div class="video-poker-chip-row" data-video-poker-chip-row></div>
+            <div class="video-poker-quick-row">
+              <button class="video-poker-mini-action" data-video-poker-modifier="half" type="button">1/2</button>
+              <button class="video-poker-mini-action" data-video-poker-modifier="double" type="button">2x</button>
+              <button class="video-poker-mini-action" data-video-poker-modifier="max" type="button">Max Bet</button>
+            </div>
+          </section>
+
+          <section class="video-poker-sidebar-section video-poker-sidebar-summary">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Readout</span>
+              <h2>Current hand</h2>
+            </div>
+            <div class="video-poker-summary-grid">
+              <article class="video-poker-summary-card">
+                <span>Bet</span>
+                <strong data-video-poker-current-bet>0 cr</strong>
+              </article>
+              <article class="video-poker-summary-card">
+                <span>Hand</span>
+                <strong data-video-poker-hand-name>Waiting</strong>
+              </article>
+              <article class="video-poker-summary-card">
+                <span>Payout</span>
+                <strong data-video-poker-payout>0 cr</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="video-poker-sidebar-section video-poker-sidebar-play">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Action</span>
+              <h2>Play hand</h2>
+            </div>
+            <div class="video-poker-sidebar-play-stack">
+              <button class="button-primary video-poker-sidebar-action" data-video-poker-action type="button">Deal Cards</button>
+              <button class="button-secondary" data-video-poker-clear type="button">Clear Holds</button>
+              <p class="video-poker-action-note" data-video-poker-action-note>Deal five cards, hold what matters, and draw once.</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel video-poker-game-card" data-component="VideoPokerTableCard">
+          <div class="video-poker-status-strip">
+            <p class="table-status-pill" data-video-poker-status>Place a fake-credit bet and deal a hand.</p>
+          <div class="video-poker-status-meta">
+            <span class="table-meta-pill">Jacks or Better</span>
+            <span class="table-meta-pill">One Draw</span>
+          </div>
+        </div>
+
+          <section class="video-poker-payout-board" data-component="VideoPokerPayoutTable">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Payout Table</span>
+              <h2>Hand values</h2>
+            </div>
+            <div class="video-poker-payout-table" data-video-poker-paytable></div>
+          </section>
+
+          <section class="video-poker-card-stage" data-component="VideoPokerCardRow">
+            <div class="video-poker-card-row" data-video-poker-cards></div>
+          </section>
+
+          <section class="video-poker-action-stage">
+            <div class="video-poker-action-stage-copy">
+              <span class="eyebrow">Main Action</span>
+              <p>Hold cards after the deal, then press draw once to resolve the payout.</p>
+            </div>
+            <button class="button-primary video-poker-main-action" data-video-poker-action type="button">Deal Cards</button>
+          </section>
+
+          <div class="video-poker-result-strip">
+            <span class="eyebrow">Hand Status</span>
+            <strong data-video-poker-hold-hint>Cards can be held after the deal and before the draw.</strong>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="video-poker-utility-row" data-component="VideoPokerFooterBar">
+      <div class="video-poker-utility-actions">
+        <button class="video-poker-footer-button" data-video-poker-utility="paytable" type="button">Paytable</button>
+        <button class="video-poker-footer-button" data-video-poker-utility="history" type="button">History</button>
+        <button class="video-poker-footer-button" data-video-poker-utility="fullscreen" type="button">Fullscreen</button>
+      </div>
+
+      <div class="video-poker-utility-support">
+        <div class="video-poker-audio-host" data-audio-dock-host></div>
+        <a class="video-poker-fairness-button" href="/help/video-poker.html#how-it-works">
+          <span class="eyebrow">Fairness</span>
+          <strong>Single draw resolution</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer video-poker-footer-note">
+      Video Poker in Nightfall Casino uses fake credits only. No real gambling, no deposits, no withdrawals, and no crypto systems exist.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening the draw room...</h2>
+      <p data-loading-copy>Preparing Video Poker.</p>
+    </div>
+  </div>
+</body>
+</html>

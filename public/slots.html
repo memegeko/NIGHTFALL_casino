@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slots | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/slots-room.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/slots.js"></script>
+</head>
+<body class="nightfall-body app-body slots-room-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell slots-shell">
+    <header class="topbar slots-topnav">
+      <div class="slots-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Slot salon</span>
+          </div>
+        </a>
+        <div class="slots-room-brand-chip">
+          <span>Room</span>
+          <strong>Basement Reel</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav slots-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/slots.html">Slots</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="slots-top-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="slots-topbar-button-row">
+          <button class="button-ghost compact-button" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="slots-screen">
+      <section class="panel slots-room-header" data-component="SlotsHeader">
+        <div class="slots-room-copy">
+          <span class="eyebrow">Solo Slot Machine</span>
+          <h1>Basement Reel</h1>
+          <p>Five-reel Nightfall slots with premium fake-credit presentation, selectable paylines, and a darker salon-machine feel.</p>
+        </div>
+
+        <div class="slots-header-status">
+          <article class="slots-header-card slots-header-card-wide">
+            <div class="slots-header-mini">
+              <span class="eyebrow">Last Result</span>
+              <strong data-slots-result-label>Waiting</strong>
+              <small data-slots-result-copy>Set your lines and spin the machine.</small>
+            </div>
+            <div class="slots-header-mini">
+              <span class="eyebrow">Machine State</span>
+              <strong data-slots-machine-state>Idle</strong>
+              <small data-slots-machine-copy>Five reels. Three rows. Premium fake-credit paylines.</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="slots-main-stage">
+        <aside class="panel slots-sidebar" data-component="SlotsSidebar">
+          <section class="slots-sidebar-section slots-sidebar-mode">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Mode</span>
+              <h2>Spin control</h2>
+            </div>
+            <div class="slots-segmented-toggle" role="tablist" aria-label="Slots mode">
+              <button class="slots-segment-button is-active" data-slots-mode="manual" type="button" aria-pressed="true">Manual</button>
+              <button class="slots-segment-button" data-slots-mode="auto" type="button" aria-pressed="false">Auto</button>
+            </div>
+          </section>
+
+          <section class="slots-sidebar-section">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Stake</span>
+              <h2>Bet setup</h2>
+            </div>
+
+            <label class="slots-field" for="slots-total-bet">
+              <span>Total wager</span>
+              <div class="slots-amount-row">
+                <input id="slots-total-bet" data-slots-total-bet type="number" value="300" readonly>
+                <span class="slots-input-pill">CR</span>
+              </div>
+            </label>
+
+            <label class="slots-field" for="slots-lines-select">
+              <span>Lines</span>
+              <div class="slots-select-wrap">
+                <select id="slots-lines-select" data-slots-lines>
+                  <option value="1">1 line</option>
+                  <option value="3" selected>3 lines</option>
+                  <option value="5">5 lines</option>
+                </select>
+              </div>
+            </label>
+
+            <label class="slots-field" for="slots-amount-line">
+              <span>Amount per line</span>
+              <div class="slots-amount-row">
+                <input id="slots-amount-line" data-slots-amount-line type="number" min="25" step="1" value="100">
+                <span class="slots-input-pill">CR</span>
+              </div>
+            </label>
+
+            <div class="slots-quick-row">
+              <button class="slots-mini-action" data-slots-modifier="half" type="button">1/2</button>
+              <button class="slots-mini-action" data-slots-modifier="double" type="button">2x</button>
+              <button class="slots-mini-action" data-slots-modifier="max" type="button">Max Bet</button>
+            </div>
+          </section>
+
+          <section class="slots-sidebar-section slots-sidebar-summary">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Readout</span>
+              <h2>Current setup</h2>
+            </div>
+            <div class="slots-summary-grid">
+              <article class="slots-summary-card">
+                <span>Lines</span>
+                <strong data-slots-lines-display>3</strong>
+              </article>
+              <article class="slots-summary-card">
+                <span>Per Line</span>
+                <strong data-slots-line-bet-display>100 cr</strong>
+              </article>
+              <article class="slots-summary-card">
+                <span>Last Win</span>
+                <strong data-slots-last-win>0 cr</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="slots-sidebar-section slots-sidebar-play">
+            <div class="section-heading compact-heading">
+              <span class="eyebrow">Play</span>
+              <h2>Spin the machine</h2>
+            </div>
+            <div class="slots-play-stack">
+              <button class="button-primary slots-spin-button" data-slots-spin type="button">Spin Reels</button>
+              <p class="slots-action-note" data-slots-action-note>Choose paylines and amount per line, then spin the five-reel frame.</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel slots-machine-card" data-component="SlotMachineCard">
+          <div class="slots-status-strip">
+            <p class="table-status-pill" data-slots-status>Set your fake-credit bet and spin the machine.</p>
+            <div class="slots-status-meta">
+              <span class="table-meta-pill" data-slots-mode-label>Manual</span>
+              <span class="table-meta-pill" data-slots-active-lines-pill>3 Lines Active</span>
+            </div>
+          </div>
+
+          <div class="slots-payout-display" data-component="SlotPayoutDisplay">
+            <span class="eyebrow">Total Payout</span>
+            <strong data-slots-total-payout>0 cr</strong>
+            <small data-slots-win-note>No winning paylines yet.</small>
+          </div>
+
+          <section class="slots-machine-frame" data-component="SlotReelFrame">
+            <div class="slots-paylines slots-paylines-left" data-slots-paylines-left>
+              <span class="slots-payline-marker" data-payline-marker="1">1</span>
+              <span class="slots-payline-marker" data-payline-marker="2">2</span>
+              <span class="slots-payline-marker" data-payline-marker="3">3</span>
+              <span class="slots-payline-marker" data-payline-marker="4">4</span>
+              <span class="slots-payline-marker" data-payline-marker="5">5</span>
+            </div>
+
+            <div class="slots-reel-shell">
+              <div class="slots-reel-window" data-slots-reel-window>
+                <div class="slots-reel" data-slot-reel="0"></div>
+                <div class="slots-reel" data-slot-reel="1"></div>
+                <div class="slots-reel" data-slot-reel="2"></div>
+                <div class="slots-reel" data-slot-reel="3"></div>
+                <div class="slots-reel" data-slot-reel="4"></div>
+              </div>
+            </div>
+
+            <div class="slots-paylines slots-paylines-right" data-slots-paylines-right>
+              <span class="slots-payline-marker" data-payline-marker="1">1</span>
+              <span class="slots-payline-marker" data-payline-marker="2">2</span>
+              <span class="slots-payline-marker" data-payline-marker="3">3</span>
+              <span class="slots-payline-marker" data-payline-marker="4">4</span>
+              <span class="slots-payline-marker" data-payline-marker="5">5</span>
+            </div>
+          </section>
+
+          <div class="slots-result-strip">
+            <article class="slots-result-card">
+              <span>Win Line</span>
+              <strong data-slots-winning-line>None</strong>
+            </article>
+            <article class="slots-result-card">
+              <span>Spin Summary</span>
+              <strong data-slots-summary>Ready for the next pull.</strong>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="slots-footer-bar" data-component="SlotsFooterBar">
+      <p class="slots-footer-support">Five reels, three rows, server-resolved paylines.</p>
+
+      <div class="slots-footer-utility">
+        <div class="slots-audio-host" data-audio-dock-host></div>
+        <a class="slots-fairness-button" href="/help/slots.html#how-it-works">
+          <span class="eyebrow">Fairness</span>
+          <strong>Server-resolved slot spin</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer slots-footer-note">
+      Fake credits only. Nightfall Casino does not support real money or real gambling of any kind.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Powering the reels...</h2>
+      <p data-loading-copy>Preparing the fake slot machine.</p>
+    </div>
+  </div>
+</body>
+</html>

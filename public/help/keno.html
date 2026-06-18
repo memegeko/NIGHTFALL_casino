@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keno Guide | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/help-guides.css">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/help-pages.js"></script>
+</head>
+<body class="nightfall-body app-body help-page-body" data-help-loading="Loading the Keno guide.">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+  <div class="help-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div><strong>Nightfall Casino</strong><span>Keno guide</span></div>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+      <div class="topbar-status">
+        <div class="mini-stat"><span>Player</span><strong data-current-user>...</strong></div>
+        <div class="mini-stat"><span>Credits</span><strong data-current-credits>0 cr</strong></div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="help-main">
+      <section class="panel help-hero">
+        <a class="button-secondary" href="/help/index.html">Back to Help Home</a>
+        <span class="eyebrow">Keno Manual</span>
+        <h1>Keno Guide</h1>
+        <p>Learn how Nightfall Keno handles number selection, ten-number draws, match counts, and fake-credit payouts.</p>
+        <div class="help-meta-row">
+          <span class="help-pill">Solo side game</span>
+          <span class="help-pill">Number board</span>
+          <span class="help-pill">Fake credits only</span>
+        </div>
+      </section>
+
+      <section class="help-layout">
+        <aside class="panel help-toc">
+          <h2>Contents</h2>
+          <a href="#what-is">What This Game Is</a>
+          <a href="#goal">Goal Of The Game</a>
+          <a href="#draw">How A Draw Works</a>
+          <a href="#payouts">Matches and Payouts</a>
+          <a href="#project-rules">Project Rules</a>
+          <a href="#fake-credits">Fake Credits Notice</a>
+          <a href="#tips">Beginner Tips</a>
+        </aside>
+
+        <div class="help-content">
+          <article id="what-is" class="panel help-card">
+            <h2>What This Game Is</h2>
+            <p>Keno is a number-selection side game. You choose a set of numbers, confirm a fake-credit bet, and compare your picks against ten drawn numbers.</p>
+          </article>
+
+          <article id="goal" class="panel help-card">
+            <h2>Goal Of The Game</h2>
+            <p>The goal is to match enough of your selected numbers to qualify for a payout. Bigger pick counts create bigger top-end payout opportunities, but they are harder to hit.</p>
+          </article>
+
+          <article id="draw" class="panel help-card">
+            <h2>How A Draw Works</h2>
+            <ol>
+              <li>Select between 1 and 10 numbers on the board.</li>
+              <li>Choose a fake-credit bet amount.</li>
+              <li>Start the draw.</li>
+              <li>The server draws 10 numbers from 1 to 40.</li>
+              <li>Your matches are counted and the payout table is applied.</li>
+            </ol>
+          </article>
+
+          <article id="payouts" class="panel help-card">
+            <h2>Matches and Payouts</h2>
+            <p>Payout depends on two things: how many numbers you selected and how many of them matched the draw.</p>
+            <p>The Nightfall Keno page shows the exact payout table used by the project so the relationship between risk and reward stays readable.</p>
+          </article>
+
+          <article id="project-rules" class="panel help-card">
+            <h2>Special Rules In This Project</h2>
+            <p>Nightfall Keno is a solo fake-credit side game. Draws are resolved on the server and logged to profile/history systems like the other solo modes.</p>
+          </article>
+
+          <article id="fake-credits" class="panel help-notice-card">
+            <h3>Fake Credits Notice</h3>
+            <p>Keno uses fictional credits with no real-world value. No deposits, withdrawals, payments, or crypto systems are available anywhere in the project.</p>
+          </article>
+
+          <article id="tips" class="panel help-tip-card">
+            <h3>Beginner Tips</h3>
+            <ul>
+              <li>Start with fewer picks if you want a simpler draw to follow.</li>
+              <li>Use the result panel to understand how match counts connect to payout multipliers.</li>
+              <li>Remember that all wins and losses are fake credits only.</li>
+            </ul>
+          </article>
+
+          <section class="help-actions">
+            <a class="button-primary" href="/keno.html">Go to Keno</a>
+            <a class="button-secondary" href="/help/room-tiers.html">Next: Room Tiers Guide</a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="help-footer">Nightfall Casino Keno uses fake credits only. No real-money gambling systems exist in this project.</footer>
+  </div>
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Opening Keno guide...</h2>
+      <p data-loading-copy>Preparing Keno instructions.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css?v=20260316-profile">
+  <link rel="stylesheet" href="/css/profile-baccarat.css?v=20260316-profile">
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/profile.js?v=20260316-profile"></script>
+</head>
+<body class="nightfall-body app-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Nightfall Casino</strong>
+          <span>Profile ledger</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobby</a>
+        <a href="/house-rewards.html">House Rewards</a>
+        <a href="/profile.html" class="is-active">Profile</a>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <button class="button-ghost" data-logout-button type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="profile-layout progression-profile-layout">
+      <section class="panel dashboard-section profile-avatar-shell">
+        <div class="section-heading inline-heading">
+          <div>
+            <span class="eyebrow">Profile Picture</span>
+            <h1>Avatar Settings</h1>
+          </div>
+        </div>
+
+        <div class="profile-avatar-shell-grid">
+          <section class="profile-avatar-primary-card">
+            <div class="profile-avatar-primary-media" data-profile-avatar-main>
+              <div class="profile-avatar-placeholder">Avatar loading...</div>
+            </div>
+            <div class="profile-avatar-primary-copy">
+              <h2 data-profile-name>Loading profile...</h2>
+              <p>
+                Update the same avatar used in the top navigation and across your Nightfall Casino fake-credit profile.
+                Paste an image URL below and the server will download and store it locally.
+              </p>
+              <p class="blackjack-action-note" data-profile-signature>Building your player signature.</p>
+            </div>
+          </section>
+
+          <section class="profile-avatar-editor-card">
+            <div class="profile-avatar-editor-head">
+              <div>
+                <span class="eyebrow">Avatar Editor</span>
+                <h2>Set Profile Picture From Link</h2>
+              </div>
+            </div>
+
+            <div class="profile-avatar-editor-body">
+              <div class="profile-avatar-preview-panel">
+                <div class="profile-avatar-editor-current" data-avatar-editor-preview>
+                  <div class="profile-avatar-placeholder">Preview loading...</div>
+                </div>
+                <p class="muted-copy">Current profile picture preview. The same stored avatar appears here and in the top navigation.</p>
+                <p class="profile-avatar-status" data-avatar-status role="status" aria-live="polite">
+                  Supports png, jpg, jpeg, and webp images over http or https. Nightfall stores downloaded avatars locally.
+                </p>
+              </div>
+
+              <div class="profile-avatar-controls-panel">
+                <div class="profile-avatar-url-form">
+                  <label class="field">
+                    <span>Avatar Image URL</span>
+                    <input
+                      type="url"
+                      name="avatarUrl"
+                      inputmode="url"
+                      placeholder="https://example.com/avatar.png"
+                      data-avatar-url-input
+                    >
+                  </label>
+                  <button class="button-secondary" data-save-avatar-url type="button">Set Avatar</button>
+                </div>
+
+                <p class="profile-avatar-helper">
+                  Paste an image URL and Nightfall will validate it, download it, and store it locally for this fake-money school project profile.
+                </p>
+
+                <div class="profile-avatar-link-preview">
+                  <span class="profile-avatar-link-preview-label">Link preview</span>
+                  <div class="profile-avatar-link-preview-frame">
+                    <img alt="Avatar URL preview" data-avatar-link-preview-image hidden>
+                    <span data-avatar-link-preview-empty>Paste an image URL to preview it here before saving.</span>
+                  </div>
+                </div>
+
+                <div class="profile-flair-controls profile-flair-controls-stable">
+                  <div>
+                    <span class="eyebrow">Preset Avatar</span>
+                    <div class="avatar-picker-grid" data-avatar-picker></div>
+                  </div>
+                  <div>
+                    <span class="eyebrow">Title Badge</span>
+                    <select class="flair-select" data-title-select></select>
+                  </div>
+                  <div>
+                    <button class="button-secondary" data-save-flair type="button">Save Flair</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="profile-presentation-card">
+          <div class="section-heading inline-heading">
+            <div>
+              <span class="eyebrow">Presentation</span>
+              <h2>Theme & Atmosphere</h2>
+            </div>
+            <button class="button-secondary compact-button" data-save-presentation type="button">Save Presentation</button>
+          </div>
+
+          <div class="profile-presentation-grid">
+            <div class="profile-presentation-controls">
+              <label class="field">
+                <span>Casino Theme</span>
+                <select class="flair-select" data-theme-select></select>
+              </label>
+
+              <label class="field">
+                <span>Big-Win Style</span>
+                <select class="flair-select" data-big-win-intensity>
+                  <option value="subtle">Subtle</option>
+                  <option value="premium">Premium</option>
+                  <option value="dramatic">Dramatic</option>
+                </select>
+              </label>
+
+              <div class="presentation-toggle-grid">
+                <label class="presentation-toggle-card">
+                  <strong>Announcer Lines</strong>
+                  <p>Dealer and house callouts for premium table states.</p>
+                  <input type="checkbox" data-announcer-toggle checked>
+                </label>
+
+                <label class="presentation-toggle-card">
+                  <strong>Ambient Mood</strong>
+                  <p>Subtle floor lighting and atmospheric presentation accents.</p>
+                  <input type="checkbox" data-ambient-toggle checked>
+                </label>
+              </div>
+
+              <p class="profile-presentation-helper">
+                Themes persist to your Nightfall profile and follow the same fake-credit-only experience across the casino.
+              </p>
+
+              <p class="profile-settings-status" data-presentation-status role="status" aria-live="polite">
+                Select a theme and presentation mix, then save it to your profile.
+              </p>
+            </div>
+
+            <div class="profile-presentation-preview">
+              <div class="profile-theme-preview-copy">
+                <span class="eyebrow">Preview</span>
+                <h3 data-theme-preview-label>Classic Nightfall</h3>
+                <p data-theme-preview-description>Warm brass, smoked glass, and the original moody floor.</p>
+              </div>
+
+              <div class="profile-theme-preview-stage" data-theme-preview-stage data-theme-preview="classic-nightfall">
+                <div class="profile-theme-preview-topbar">
+                  <div class="profile-theme-preview-brand"></div>
+                  <div class="profile-theme-preview-chip">VIP table</div>
+                </div>
+                <div class="profile-theme-preview-panels">
+                  <div class="profile-theme-preview-panel"></div>
+                  <div class="profile-theme-preview-panel"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel profile-hero progression-hero">
+        <span class="eyebrow">Profile</span>
+        <div class="profile-overview-copy">
+          <h2>Nightfall player ledger</h2>
+          <p>
+            Track your long-term fake-credit progression, casino rank, game records, streak consistency,
+            and recent account growth. Nightfall Casino is a school project with fake credits only.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="button-primary" href="/house-rewards.html">Open House Rewards</a>
+          <a class="button-secondary" href="/help/index.html">Help</a>
+          <a class="button-ghost" href="/lobby.html">Browse Lobbies</a>
+        </div>
+      </section>
+
+      <section class="stats-grid profile-top-stats">
+        <article class="panel stat-card">
+          <span>Fake balance</span>
+          <strong data-profile-credits>0 cr</strong>
+        </article>
+        <article class="panel stat-card">
+          <span>Current rank</span>
+          <strong data-rank-label>Bronze</strong>
+        </article>
+        <article class="panel stat-card">
+          <span>Total rounds</span>
+          <strong data-total-rounds>0</strong>
+        </article>
+        <article class="panel stat-card">
+          <span>Best win</span>
+          <strong data-biggest-win>0 cr</strong>
+        </article>
+      </section>
+
+      <section class="profile-split progression-profile-split">
+        <section class="panel dashboard-section rank-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Rank</span>
+            <h2>Casino Progression</h2>
+          </div>
+          <div class="rank-card">
+            <div class="rank-card-top">
+              <div>
+                <strong class="rank-badge" data-rank-badge>Bronze</strong>
+                <p data-rank-copy>Building your Nightfall profile.</p>
+              </div>
+              <div class="rank-points">
+                <span>Rank points</span>
+                <strong data-rank-points>0</strong>
+              </div>
+            </div>
+            <div class="progress-track rank-progress-track">
+              <div class="progress-fill rank-progress-fill" data-rank-progress-fill></div>
+            </div>
+            <div class="rank-card-foot">
+              <small data-rank-progress-copy>Bronze floor</small>
+              <strong data-rank-next>Next: Silver</strong>
+            </div>
+          </div>
+          <div class="streak-mini-grid">
+            <article class="inset-panel">
+              <span>Login streak</span>
+              <strong data-login-streak>0 days</strong>
+            </article>
+            <article class="inset-panel">
+              <span>Best streak</span>
+              <strong data-best-streak>0 days</strong>
+            </article>
+            <article class="inset-panel">
+              <span>Daily reward streak</span>
+              <strong data-daily-streak>0 days</strong>
+            </article>
+            <article class="inset-panel">
+              <span>Favorite game</span>
+              <strong data-favorite-game>None yet</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel dashboard-section overview-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Overview</span>
+            <h2>General Stats</h2>
+          </div>
+          <div class="general-stat-grid">
+            <article class="summary-card baccarat-stat-card">
+              <span>Total bets</span>
+              <strong data-total-bets>0</strong>
+            </article>
+            <article class="summary-card baccarat-stat-card">
+              <span>Total wins</span>
+              <strong data-total-wins>0</strong>
+            </article>
+            <article class="summary-card baccarat-stat-card">
+              <span>Total losses</span>
+              <strong data-total-losses>0</strong>
+            </article>
+            <article class="summary-card baccarat-stat-card">
+              <span>Credits won</span>
+              <strong data-total-credits-won>0 cr</strong>
+            </article>
+            <article class="summary-card baccarat-stat-card">
+              <span>Credits lost</span>
+              <strong data-total-credits-lost>0 cr</strong>
+            </article>
+            <article class="summary-card baccarat-stat-card">
+              <span>Unlocked achievements</span>
+              <strong data-achievement-count>0</strong>
+            </article>
+          </div>
+          <div class="achievement-summary-panel">
+            <article class="inset-panel">
+              <span>Claimed achievements</span>
+              <strong data-achievement-claimed>0</strong>
+            </article>
+            <article class="inset-panel">
+              <span>Next unlock</span>
+              <strong data-next-achievement>Waiting</strong>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel dashboard-section">
+        <div class="section-heading">
+          <span class="eyebrow">Per-Game Stats</span>
+          <h2>Table and Side-Game Breakdown</h2>
+        </div>
+        <div class="game-stat-grid" data-profile-game-stats></div>
+      </section>
+
+      <section class="panel dashboard-section">
+        <div class="section-heading inline-heading">
+          <div>
+            <span class="eyebrow">Leaderboard Highlights</span>
+            <h2>Best Current Placements</h2>
+          </div>
+          <a class="button-ghost compact-button" href="/leaderboards.html">Open Leaderboards</a>
+        </div>
+        <div class="leaderboard-preview-list" data-profile-leaderboard-highlights></div>
+      </section>
+
+      <section class="profile-split progression-profile-split">
+        <section class="panel dashboard-section profile-breakdown-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Reward History</span>
+            <h2>Recent Claims</h2>
+          </div>
+          <div class="game-breakdown-grid" data-profile-reward-history></div>
+        </section>
+
+        <section class="panel dashboard-section profile-baccarat-panel">
+          <div class="section-heading">
+            <span class="eyebrow">Session History</span>
+            <h2>Recent Nightfall ledger entries</h2>
+          </div>
+          <div class="bet-list" data-profile-history></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      School project disclaimer: Nightfall Casino uses fake credits only. No cash, no crypto, no real payouts.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Checking the ledger...</h2>
+      <p data-loading-copy>Fetching your fake-credit profile.</p>
+    </div>
+  </div>
+</body>
+</html>

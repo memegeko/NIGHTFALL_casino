@@ -1,0 +1,1363 @@
+.baccarat-game-body,
+.baccarat-room-body {
+  --baccarat-bg-top: #120d0d;
+  --baccarat-bg-bottom: #090909;
+  --baccarat-panel-top: rgba(24, 17, 18, 0.97);
+  --baccarat-panel-bottom: rgba(10, 10, 11, 0.99);
+  --baccarat-panel-soft: rgba(255, 255, 255, 0.028);
+  --baccarat-border: rgba(214, 171, 119, 0.16);
+  --baccarat-border-strong: rgba(214, 171, 119, 0.28);
+  --baccarat-ember: rgba(135, 38, 38, 0.96);
+  --baccarat-ember-soft: rgba(135, 38, 38, 0.16);
+  --baccarat-bronze: rgba(214, 171, 119, 0.9);
+  --baccarat-text-soft: rgba(231, 219, 201, 0.78);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(135, 38, 38, 0.16), transparent 24%),
+    radial-gradient(circle at 88% 8%, rgba(214, 171, 119, 0.08), transparent 18%),
+    linear-gradient(180deg, var(--baccarat-bg-top) 0%, var(--baccarat-bg-bottom) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.baccarat-room-body *,
+.baccarat-room-body *::before,
+.baccarat-room-body *::after {
+  box-sizing: border-box;
+}
+
+.baccarat-room-body.app-body .baccarat-shell {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: 1rem;
+  width: min(1600px, calc(100% - 1rem));
+  margin: 0 auto;
+  padding: 0.6rem 0 0.75rem;
+  min-height: 100dvh;
+  height: auto;
+  align-content: start;
+  overflow: visible;
+}
+
+.baccarat-room-body.app-body .baccarat-shell > main {
+  min-height: auto;
+  overflow: visible;
+}
+
+.baccarat-room-topnav,
+.baccarat-room-header,
+.baccarat-sidebar,
+.baccarat-table-card,
+.baccarat-footer-bar {
+  border-radius: 30px;
+  border: 1px solid var(--baccarat-border);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.05), transparent 58%),
+    linear-gradient(180deg, var(--baccarat-panel-top), var(--baccarat-panel-bottom));
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+  overflow: hidden;
+}
+
+.baccarat-topbar-brand-group,
+.baccarat-top-actions,
+.baccarat-topbar-button-row,
+.baccarat-footer-actions,
+.baccarat-footer-brand,
+.baccarat-footer-utility,
+.baccarat-table-status-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.baccarat-room-topnav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.88rem 1rem;
+}
+
+.baccarat-topnav-links {
+  justify-content: center;
+}
+
+.baccarat-top-actions {
+  justify-content: flex-end;
+}
+
+.baccarat-room-brand-chip {
+  display: grid;
+  gap: 0.14rem;
+  padding: 0.55rem 0.82rem;
+  border-radius: 18px;
+  border: 1px solid var(--baccarat-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 72%);
+}
+
+.baccarat-room-brand-chip span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(231, 219, 201, 0.68);
+}
+
+.baccarat-room-brand-chip strong {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.baccarat-screen,
+.baccarat-main-stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  align-content: start;
+  overflow: visible;
+}
+
+.baccarat-room-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.06rem;
+}
+
+.baccarat-room-copy {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.baccarat-room-copy h1 {
+  margin: 0;
+  font-size: clamp(2.55rem, 4.4vw, 3.7rem);
+}
+
+.baccarat-room-copy p,
+.baccarat-action-copy,
+.baccarat-play-hint,
+.baccarat-field > span {
+  margin: 0;
+  color: var(--baccarat-text-soft);
+}
+
+.baccarat-private-room-code {
+  margin-top: 0.3rem;
+}
+
+.baccarat-info-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.baccarat-info-card {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+}
+
+.baccarat-info-card strong {
+  color: var(--text);
+  font-size: 1.08rem;
+}
+
+.baccarat-info-card small {
+  color: rgba(231, 219, 201, 0.62);
+}
+
+.baccarat-info-inline,
+.baccarat-info-grid {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.baccarat-info-inline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.baccarat-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.baccarat-info-mini {
+  display: grid;
+  gap: 0.14rem;
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.baccarat-info-mini span,
+.baccarat-info-mini small,
+.baccarat-sidebar-stat span,
+.baccarat-summary-card span,
+.baccarat-table-stat span,
+.baccarat-zone-eyebrow,
+.baccarat-bet-zone small,
+.baccarat-side-copy span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(229, 217, 199, 0.6);
+}
+
+.baccarat-info-mini strong,
+.baccarat-sidebar-stat strong,
+.baccarat-summary-card strong,
+.baccarat-table-stat strong {
+  color: var(--text);
+}
+
+.baccarat-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(286px, 320px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.baccarat-stage-grid > *,
+.baccarat-footer-bar > * {
+  min-width: 0;
+}
+
+.baccarat-sidebar {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.86rem;
+  align-self: start;
+  min-width: 0;
+  height: auto;
+}
+
+.baccarat-sidebar-section {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.78rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  min-width: 0;
+}
+
+.baccarat-sidebar-mode-block,
+.baccarat-sidebar-play-block {
+  background:
+    radial-gradient(circle at top left, rgba(135, 38, 38, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(36, 21, 21, 0.94), rgba(11, 10, 11, 0.99));
+}
+
+.baccarat-segmented-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.38rem;
+  padding: 0.34rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(8, 8, 9, 0.54);
+}
+
+.baccarat-segment-button,
+.baccarat-chip-nav,
+.baccarat-mini-action,
+.baccarat-footer-button,
+.baccarat-side-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 72%);
+  color: rgba(236, 225, 208, 0.8);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.baccarat-segment-button {
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.baccarat-segment-button:hover,
+.baccarat-chip-nav:hover,
+.baccarat-mini-action:hover,
+.baccarat-footer-button:hover,
+.baccarat-side-action:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+  border-color: var(--baccarat-border-strong);
+}
+
+.baccarat-segment-button.is-active {
+  border-color: rgba(214, 171, 119, 0.22);
+  color: #fff5e7;
+  background:
+    linear-gradient(180deg, rgba(135, 38, 38, 0.96), rgba(90, 25, 25, 1)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.1), transparent 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 10px 20px rgba(53, 10, 10, 0.26);
+}
+
+.baccarat-chip-selector {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.baccarat-chip-nav {
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 1.2rem;
+}
+
+.baccarat-chip-nav:disabled {
+  opacity: 0.45;
+  transform: none;
+}
+
+.baccarat-chip-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.baccarat-chip {
+  min-height: 54px;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(26, 18, 19, 0.96), rgba(12, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 64%);
+  color: #fff5e7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 10px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.baccarat-chip.is-selected {
+  border-color: rgba(214, 171, 119, 0.3);
+  background:
+    linear-gradient(180deg, rgba(135, 38, 38, 0.96), rgba(91, 25, 25, 1)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 70%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 28px rgba(55, 10, 10, 0.24),
+    0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-chip.is-pulse {
+  box-shadow:
+    0 18px 28px rgba(55, 10, 10, 0.26),
+    0 0 0 1px rgba(214, 171, 119, 0.12),
+    0 0 22px rgba(135, 38, 38, 0.16);
+}
+
+.baccarat-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.baccarat-field > span {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.baccarat-amount-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.34rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background: rgba(10, 10, 11, 0.65);
+}
+
+.baccarat-amount-row input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.82rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.baccarat-input-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(68, 46, 27, 0.96), rgba(28, 20, 15, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 65%);
+  color: rgba(245, 233, 215, 0.86);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.baccarat-quick-row,
+.baccarat-secondary-actions,
+.baccarat-result-pill-row {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.baccarat-quick-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.baccarat-secondary-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.baccarat-result-pill-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.baccarat-mini-action,
+.baccarat-footer-button {
+  min-height: 40px;
+  padding: 0.7rem 0.82rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.baccarat-play-stack {
+  display: grid;
+  gap: 0.58rem;
+}
+
+.baccarat-play-button {
+  min-height: 62px;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 22px 34px rgba(60, 9, 9, 0.28),
+    0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-play-button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.08),
+    0 26px 38px rgba(60, 9, 9, 0.3),
+    0 0 24px rgba(135, 38, 38, 0.14);
+}
+
+.baccarat-chip-console.is-confirming {
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05),
+    0 0 0 1px rgba(214, 171, 119, 0.08),
+    0 0 24px rgba(135, 38, 38, 0.1);
+}
+
+.baccarat-sidebar-mini-stats {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.baccarat-sidebar-mini-stats-wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.baccarat-sidebar-stat,
+.baccarat-summary-card,
+.baccarat-table-stat {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0.72rem 0.76rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.baccarat-action-console {
+  background:
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.08), transparent 54%),
+    linear-gradient(180deg, rgba(27, 20, 21, 0.95), rgba(10, 10, 11, 0.98));
+}
+
+.baccarat-action-console.is-resulting {
+  box-shadow: inset 0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-action-console.is-win {
+  border-color: rgba(129, 188, 141, 0.26);
+}
+
+.baccarat-action-console.is-lose {
+  border-color: rgba(196, 118, 108, 0.2);
+}
+
+.baccarat-action-console.is-push {
+  border-color: rgba(214, 171, 119, 0.2);
+}
+
+.baccarat-table-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.88rem;
+  padding: 0.96rem;
+  min-width: 0;
+  min-height: 0;
+  align-self: start;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(135, 38, 38, 0.16), transparent 20%),
+    radial-gradient(circle at 86% 18%, rgba(214, 171, 119, 0.08), transparent 16%),
+    linear-gradient(180deg, rgba(20, 14, 15, 0.97), rgba(8, 8, 9, 0.99));
+}
+
+.baccarat-table-header {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.baccarat-table-status-strip {
+  gap: 0.6rem;
+}
+
+.baccarat-table-status-strip > * {
+  flex: 1 1 0;
+}
+
+.baccarat-table-stat small {
+  color: rgba(231, 219, 201, 0.58);
+}
+
+.baccarat-table-surface {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto auto auto;
+  gap: 0.9rem;
+  min-height: 780px;
+  padding: 1rem;
+  border-radius: 30px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    radial-gradient(circle at center, rgba(66, 25, 25, 0.16), transparent 56%),
+    radial-gradient(circle at 50% 44%, rgba(35, 69, 45, 0.18), transparent 62%),
+    linear-gradient(180deg, rgba(16, 13, 13, 0.98), rgba(8, 8, 9, 1));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 245, 236, 0.02),
+    inset 0 24px 42px rgba(0, 0, 0, 0.18);
+  align-content: start;
+  overflow: hidden;
+}
+
+.baccarat-table-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(214, 171, 119, 0.05), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(135, 38, 38, 0.1), transparent 36%);
+  opacity: 0.8;
+}
+
+.baccarat-table-surface,
+.baccarat-felt-toprow,
+.baccarat-hand-row,
+.baccarat-center-banner,
+.baccarat-bet-arena {
+  position: relative;
+  z-index: 1;
+}
+
+.baccarat-felt-toprow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.baccarat-seat-row-shell {
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background:
+    linear-gradient(180deg, rgba(14, 12, 13, 0.78), rgba(8, 8, 9, 0.58)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.05), transparent 74%);
+}
+
+.baccarat-seat-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.baccarat-seat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 66px;
+  padding: 0.68rem 0.76rem;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(18, 14, 15, 0.88), rgba(8, 8, 9, 0.72)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.06), transparent 68%);
+  color: #eef3f8;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.baccarat-seat-card:hover {
+  transform: translateY(-1px);
+}
+
+.baccarat-seat-card.is-you {
+  border-color: rgba(214, 171, 119, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(214, 171, 119, 0.12);
+}
+
+.baccarat-seat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(214, 171, 119, 0.24), rgba(135, 83, 33, 0.32));
+  color: #fff3cd;
+  font-weight: 700;
+}
+
+.baccarat-seat-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.baccarat-seat-copy small {
+  color: rgba(229, 217, 199, 0.62);
+}
+
+.baccarat-shoe-visual {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+  width: min(100%, 252px);
+  padding: 0.76rem 0.84rem;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(24, 18, 19, 0.95), rgba(10, 10, 11, 0.98)),
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.08), transparent 44%);
+}
+
+.baccarat-shoe-stack {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.baccarat-shoe-stack span {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background: linear-gradient(180deg, #efe7d8, #d7ccb8);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+.baccarat-shoe-stack span:nth-child(1) {
+  transform: rotate(-8deg) translate(-3px, 4px);
+}
+
+.baccarat-shoe-stack span:nth-child(2) {
+  transform: rotate(4deg) translate(4px, 1px);
+}
+
+.baccarat-shoe-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.baccarat-shoe-copy strong {
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.baccarat-hand-row {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 0.96rem 0.84rem;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.12);
+  background:
+    linear-gradient(180deg, rgba(14, 12, 13, 0.76), rgba(8, 8, 9, 0.48)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.05), transparent 74%);
+  backdrop-filter: blur(6px);
+}
+
+.baccarat-hand-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.baccarat-hand-heading span {
+  color: rgba(229, 217, 199, 0.62);
+}
+
+.baccarat-hand-heading strong {
+  color: var(--text);
+  font-size: 1.28rem;
+}
+
+.baccarat-card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 92px;
+}
+
+.baccarat-card {
+  width: 60px;
+  height: 86px;
+  padding: 7px 9px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f7f7f4 0%, #ddd8cb 100%);
+  color: #0f1820;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  animation: baccarat-card-enter 320ms ease both;
+  animation-delay: calc(var(--card-index, 0) * 80ms);
+}
+
+.baccarat-card strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.baccarat-card-placeholder {
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.42);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.baccarat-center-banner {
+  display: grid;
+  justify-items: center;
+  gap: 0.12rem;
+  width: min(360px, 100%);
+  margin: 0 auto;
+  padding: 0.78rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(29, 20, 20, 0.94), rgba(11, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 74%);
+  box-shadow:
+    0 20px 32px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 244, 228, 0.05);
+  text-align: center;
+}
+
+.baccarat-center-banner strong {
+  color: var(--text);
+  font-size: 1.04rem;
+}
+
+.baccarat-center-banner small {
+  color: rgba(231, 219, 201, 0.62);
+}
+
+.baccarat-bet-arena {
+  display: grid;
+  min-width: 0;
+  margin-top: 0.15rem;
+}
+
+.baccarat-bet-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 0.82fr) 1fr;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.baccarat-bet-zone {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 0.34rem;
+  min-height: 170px;
+  padding: 1rem 1rem 1.02rem;
+  border-radius: 24px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  color: #f7f1e6;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease, opacity 180ms ease;
+}
+
+.baccarat-bet-zone::before,
+.baccarat-bet-zone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.baccarat-bet-zone::before {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 58%);
+  opacity: 0.58;
+}
+
+.baccarat-bet-zone::after {
+  inset: 1px;
+  border: 1px solid rgba(255, 244, 228, 0.03);
+}
+
+.baccarat-zone-player {
+  background:
+    linear-gradient(180deg, rgba(72, 30, 30, 0.88), rgba(24, 14, 16, 0.96)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 68%);
+}
+
+.baccarat-zone-tie {
+  background:
+    linear-gradient(180deg, rgba(71, 49, 25, 0.88), rgba(24, 17, 14, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 68%);
+}
+
+.baccarat-zone-banker {
+  background:
+    linear-gradient(180deg, rgba(102, 38, 38, 0.9), rgba(32, 14, 15, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.08), transparent 68%);
+}
+
+.baccarat-bet-zone strong,
+.baccarat-bet-zone em,
+.baccarat-zone-eyebrow,
+.baccarat-bet-zone small,
+.baccarat-zone-stack,
+.baccarat-zone-state {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-style: normal;
+}
+
+.baccarat-bet-zone strong {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.baccarat-bet-zone em {
+  font-size: 1rem;
+  color: #fff2d8;
+}
+
+.baccarat-bet-zone:hover,
+.baccarat-bet-zone.is-selected {
+  transform: translateY(-2px);
+  border-color: rgba(214, 171, 119, 0.34);
+  box-shadow:
+    0 18px 32px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-bet-zone.has-pending {
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-bet-zone.has-confirmed {
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(214, 171, 119, 0.12);
+}
+
+.baccarat-bet-zone.is-winning {
+  border-color: rgba(129, 188, 141, 0.34);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.22),
+    0 0 24px rgba(129, 188, 141, 0.14);
+}
+
+.baccarat-bet-zone.is-losing {
+  opacity: 0.62;
+  filter: saturate(0.74);
+}
+
+.baccarat-bet-zone.is-locked {
+  cursor: default;
+}
+
+.baccarat-zone-stack {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 20px;
+}
+
+.baccarat-zone-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, rgba(214, 171, 119, 0.96), rgba(143, 93, 24, 0.92));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+
+.baccarat-zone-chip.is-confirmed {
+  background: linear-gradient(180deg, rgba(104, 165, 117, 0.94), rgba(30, 82, 46, 0.94));
+}
+
+.baccarat-zone-chip.is-pending {
+  background: linear-gradient(180deg, rgba(184, 118, 68, 0.94), rgba(112, 55, 26, 0.94));
+}
+
+.baccarat-zone-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 24px;
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(7, 13, 19, 0.44);
+  color: rgba(235, 240, 244, 0.84);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.baccarat-zone-state.is-winning {
+  color: #aef2c0;
+}
+
+.baccarat-zone-state.is-locked {
+  color: #f3dfa0;
+}
+
+.baccarat-zone-state.is-pending {
+  color: #f2c48f;
+}
+
+.baccarat-footer-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.86rem 1rem;
+}
+
+.baccarat-footer-actions {
+  justify-content: flex-start;
+}
+
+.baccarat-feed-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.baccarat-footer-lane {
+  display: grid;
+  gap: 0.44rem;
+  min-width: 0;
+}
+
+.baccarat-result-feed,
+.baccarat-feed {
+  display: flex;
+  gap: 0.55rem;
+  min-width: 0;
+  overflow: auto hidden;
+  padding-bottom: 0.16rem;
+  scrollbar-width: thin;
+}
+
+.baccarat-result-feed {
+  min-height: 64px;
+}
+
+.baccarat-feed {
+  min-height: 68px;
+}
+
+.baccarat-result-row,
+.baccarat-feed .activity-row {
+  flex: 0 0 auto;
+  border-radius: 16px;
+  border: 1px solid rgba(214, 171, 119, 0.1);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top left, rgba(214, 171, 119, 0.06), transparent 48%);
+}
+
+.baccarat-result-row {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 160px;
+  padding: 0.7rem 0.78rem;
+}
+
+.baccarat-result-row em {
+  font-style: normal;
+}
+
+.baccarat-result-row.is-local {
+  border-color: rgba(214, 171, 119, 0.18);
+}
+
+.baccarat-result-row.outcome-win em,
+[data-result-net].is-positive {
+  color: #9ce1ae;
+}
+
+.baccarat-result-row.outcome-lose em,
+[data-result-net].is-negative {
+  color: #ffb2a8;
+}
+
+[data-result-net].is-push {
+  color: #f3dfa0;
+}
+
+.baccarat-feed .activity-row {
+  min-width: 220px;
+  padding: 0.74rem 0.8rem;
+}
+
+.baccarat-feed .activity-row.is-important {
+  border-color: rgba(214, 171, 119, 0.18);
+}
+
+.baccarat-feed .activity-row.is-win {
+  border-color: rgba(129, 188, 141, 0.18);
+}
+
+.baccarat-feed .activity-message {
+  margin: 0;
+  color: rgba(235, 240, 244, 0.86);
+}
+
+.baccarat-feed .activity-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.34rem;
+}
+
+.baccarat-feed .activity-time {
+  color: rgba(206, 214, 221, 0.54);
+  font-size: 0.72rem;
+}
+
+.baccarat-feed .activity-type {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.baccarat-footer-brand {
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.baccarat-footer-brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 171, 119, 0.2);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(214, 171, 119, 0.9), rgba(135, 38, 38, 0.8) 52%, rgba(0, 0, 0, 0.2) 100%);
+  box-shadow: 0 0 16px rgba(135, 38, 38, 0.24);
+}
+
+.baccarat-footer-brand strong,
+.baccarat-footer-brand span {
+  display: block;
+}
+
+.baccarat-footer-brand span {
+  color: rgba(229, 217, 199, 0.64);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.baccarat-footer-utility {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.baccarat-audio-host {
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+
+.baccarat-room-body .audio-dock {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  justify-items: end;
+  pointer-events: auto;
+}
+
+.baccarat-room-body .audio-dock-toggle {
+  min-width: 92px;
+  min-height: 42px;
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(31, 22, 23, 0.96), rgba(14, 10, 11, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.1), transparent 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+.baccarat-room-body .audio-dock-panel {
+  width: min(300px, calc(100vw - 2rem));
+  border-color: rgba(214, 171, 119, 0.14);
+  background:
+    linear-gradient(180deg, rgba(23, 16, 17, 0.98), rgba(9, 9, 10, 0.99)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 48%);
+}
+
+.baccarat-fairness-button {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 176px;
+  padding: 0.74rem 0.92rem;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 171, 119, 0.16);
+  background:
+    linear-gradient(180deg, rgba(45, 31, 20, 0.96), rgba(18, 13, 12, 0.98)),
+    radial-gradient(circle at top, rgba(214, 171, 119, 0.12), transparent 68%);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 236, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.baccarat-fairness-button strong {
+  font-size: 0.94rem;
+}
+
+.spectator-strip-shell {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 0;
+  padding-bottom: 0.1rem;
+}
+
+.spectator-strip-shell .spectator-strip {
+  display: flex;
+  gap: 0.55rem;
+  overflow: auto hidden;
+  min-width: 0;
+}
+
+.baccarat-footer-note {
+  margin: 0;
+  text-align: center;
+  color: rgba(229, 217, 199, 0.68);
+}
+
+.baccarat-table-block.is-phase-dealing .baccarat-table-surface {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 245, 236, 0.02),
+    inset 0 24px 42px rgba(0, 0, 0, 0.18),
+    0 0 32px rgba(214, 171, 119, 0.08);
+}
+
+.baccarat-table-block.is-phase-result .baccarat-table-surface {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 245, 236, 0.02),
+    inset 0 24px 42px rgba(0, 0, 0, 0.18),
+    0 0 34px rgba(135, 38, 38, 0.1);
+}
+
+.baccarat-table-block.is-player-drawing .baccarat-hand-row-player,
+.baccarat-table-block.is-banker-drawing .baccarat-hand-row-banker {
+  border-color: rgba(214, 171, 119, 0.24);
+}
+
+@keyframes baccarat-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1280px) {
+  .baccarat-room-header {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-info-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-footer-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-footer-brand,
+  .baccarat-footer-actions,
+  .baccarat-footer-utility {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1160px) {
+  .baccarat-room-topnav {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-topnav-links,
+  .baccarat-top-actions,
+  .baccarat-topbar-button-row {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .baccarat-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-table-surface {
+    min-height: 0;
+  }
+
+  .baccarat-feed-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .baccarat-info-grid,
+  .baccarat-sidebar-mini-stats-wide,
+  .baccarat-table-status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-table-status-strip {
+    display: grid;
+  }
+
+  .baccarat-felt-toprow {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-seat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .baccarat-bet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-bet-zone {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 760px) {
+  .baccarat-room-body.app-body .baccarat-shell {
+    width: min(100%, calc(100% - 0.7rem));
+    gap: 0.75rem;
+    padding-top: 0.45rem;
+  }
+
+  .baccarat-room-topnav,
+  .baccarat-room-header,
+  .baccarat-sidebar,
+  .baccarat-table-card,
+  .baccarat-footer-bar {
+    border-radius: 24px;
+  }
+
+  .baccarat-room-copy h1 {
+    font-size: clamp(2rem, 12vw, 2.8rem);
+  }
+
+  .baccarat-chip-selector {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+  }
+
+  .baccarat-chip-tray,
+  .baccarat-quick-row,
+  .baccarat-secondary-actions,
+  .baccarat-result-pill-row,
+  .baccarat-info-inline {
+    grid-template-columns: 1fr;
+  }
+
+  .baccarat-table-surface {
+    padding: 0.9rem;
+  }
+
+  .baccarat-center-banner {
+    width: 100%;
+  }
+
+  .baccarat-room-body .audio-dock-panel {
+    width: min(260px, calc(100vw - 1.5rem));
+  }
+}

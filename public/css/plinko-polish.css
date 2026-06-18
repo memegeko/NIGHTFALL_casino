@@ -1,0 +1,859 @@
+/* Plinko overhaul: left control rail, dominant board, and guided-physics presentation */
+
+.plinko-body {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.plinko-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1760px, calc(100vw - 1rem));
+  height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(0.45rem, 0.9vh, 0.88rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.55rem, 0.9vh, 0.95rem);
+}
+
+.plinko-topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.72rem 1rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(17, 21, 28, 0.97), rgba(7, 10, 16, 0.98)),
+    radial-gradient(circle at top, rgba(91, 161, 186, 0.16), transparent 50%);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.36);
+}
+
+.plinko-topbar .brand strong {
+  font-size: clamp(0.92rem, 0.95vw, 1.02rem);
+}
+
+.plinko-topbar .brand span {
+  font-size: clamp(0.7rem, 0.72vw, 0.78rem);
+}
+
+.plinko-topbar .main-nav {
+  gap: 0.2rem;
+  flex-wrap: nowrap;
+}
+
+.plinko-topbar .main-nav a {
+  min-height: 38px;
+  padding: 0.48rem 0.76rem;
+  font-size: clamp(0.82rem, 0.84vw, 0.9rem);
+  white-space: nowrap;
+}
+
+.plinko-topbar .topbar-status {
+  gap: 0.5rem;
+}
+
+.plinko-topbar .button-ghost {
+  min-height: 40px;
+  padding: 0.58rem 0.88rem;
+}
+
+.plinko-main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(330px, 25vw, 410px) minmax(0, 1fr);
+  gap: clamp(0.75rem, 1vw, 1rem);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.plinko-control-rail {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 0.85vh, 0.9rem);
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.35rem;
+  padding-bottom: 0.2rem;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  align-self: stretch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 169, 107, 0.72) rgba(255, 255, 255, 0.03);
+}
+
+.plinko-control-rail > * {
+  flex: 0 0 auto;
+}
+
+.plinko-control-rail::-webkit-scrollbar {
+  width: 10px;
+}
+
+.plinko-control-rail::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.plinko-control-rail::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(216, 169, 107, 0.72), rgba(75, 119, 132, 0.78));
+}
+
+.plinko-control-panel,
+.plinko-result-panel,
+.plinko-history-panel,
+.plinko-board-panel {
+  min-height: 0;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(17, 20, 28, 0.96), rgba(7, 10, 16, 0.98)),
+    radial-gradient(circle at top, rgba(211, 155, 95, 0.09), transparent 52%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.plinko-control-panel {
+  padding: 1rem 1rem 1.05rem;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.plinko-control-panel .section-heading h1 {
+  margin-bottom: 0.22rem;
+  font-size: clamp(1.55rem, 1.8vw, 2rem);
+  line-height: 0.95;
+}
+
+.plinko-control-copy {
+  margin: 0;
+  color: rgba(225, 231, 238, 0.74);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.plinko-control-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.82rem 0.84rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(18, 27, 37, 0.7), rgba(8, 12, 18, 0.84)),
+    radial-gradient(circle at top, rgba(69, 123, 139, 0.16), transparent 55%);
+}
+
+.plinko-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.plinko-card-head strong {
+  color: #f4e4bc;
+  font-size: 0.95rem;
+}
+
+.plinko-card-head.is-inline {
+  align-items: baseline;
+}
+
+.plinko-inline-label {
+  color: rgba(225, 231, 238, 0.74);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.plinko-mode-toggle,
+.plinko-auto-counts,
+.plinko-risk-buttons,
+.plinko-rows-buttons {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.plinko-mode-toggle {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plinko-auto-panel {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.1rem;
+}
+
+.plinko-auto-counts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plinko-control-note {
+  margin: 0;
+  color: rgba(196, 204, 214, 0.68);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.plinko-chip-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.plinko-chip-button {
+  width: 100%;
+  max-width: 60px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.34), transparent 28%),
+    linear-gradient(180deg, rgba(37, 104, 127, 0.96), rgba(14, 48, 62, 0.98));
+  color: #f8f2e7;
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.05),
+    0 14px 24px rgba(0, 0, 0, 0.24);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.plinko-chip-button:hover {
+  transform: translateY(-1px);
+}
+
+.plinko-chip-button.is-selected {
+  transform: translateY(-2px);
+  border-color: rgba(223, 188, 129, 0.6);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 0 2px rgba(223, 188, 129, 0.16),
+    0 16px 30px rgba(0, 0, 0, 0.26);
+}
+
+.plinko-risk-buttons {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plinko-rows-buttons {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.plinko-mode-toggle .button-secondary,
+.plinko-auto-counts .button-secondary,
+.plinko-risk-buttons .button-secondary,
+.plinko-rows-buttons .button-secondary {
+  min-height: 42px;
+  padding: 0.56rem 0.45rem;
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(234, 239, 244, 0.82);
+  box-shadow: none;
+}
+
+.plinko-mode-toggle .button-secondary.is-active,
+.plinko-auto-counts .button-secondary.is-active,
+.plinko-risk-buttons .button-secondary.is-active,
+.plinko-rows-buttons .button-secondary.is-active {
+  border-color: rgba(223, 188, 129, 0.54);
+  background:
+    linear-gradient(180deg, rgba(52, 83, 94, 0.84), rgba(19, 33, 43, 0.92)),
+    radial-gradient(circle at top, rgba(223, 188, 129, 0.12), transparent 65%);
+  color: #fff4d6;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+.plinko-action-card {
+  gap: 0.75rem;
+}
+
+.plinko-drop-button {
+  width: 100%;
+  min-height: 54px;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.plinko-drop-button.is-running {
+  background:
+    linear-gradient(180deg, rgba(154, 74, 64, 0.98), rgba(104, 34, 28, 0.98));
+}
+
+.plinko-action-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.plinko-result-panel {
+  padding: 0.88rem 0.92rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.plinko-result-panel.is-win {
+  border-color: rgba(116, 203, 168, 0.28);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(116, 203, 168, 0.12);
+}
+
+.plinko-result-panel.is-loss {
+  border-color: rgba(185, 92, 92, 0.22);
+}
+
+.plinko-outcome-box {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.82rem 0.86rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(17, 31, 41, 0.88), rgba(8, 13, 18, 0.96)),
+    radial-gradient(circle at top, rgba(223, 188, 129, 0.12), transparent 60%);
+}
+
+.plinko-outcome-box span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(225, 231, 238, 0.68);
+}
+
+.plinko-outcome-box strong {
+  color: #fff1cd;
+  font-size: clamp(1.3rem, 1.8vw, 2rem);
+  line-height: 1;
+}
+
+.plinko-outcome-box small {
+  color: rgba(225, 231, 238, 0.76);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.plinko-outcome-box.is-spotlight {
+  min-height: 128px;
+  align-content: center;
+}
+
+.plinko-last-result {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.plinko-last-result span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(225, 231, 238, 0.68);
+}
+
+.plinko-last-result strong {
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.plinko-last-result p {
+  margin: 0;
+  color: rgba(225, 231, 238, 0.74);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.plinko-history-panel {
+  padding: 0.88rem 0.92rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plinko-history-list {
+  min-height: 0;
+  overflow: visible;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.plinko-history-list .empty-state {
+  min-height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  background: rgba(7, 10, 16, 0.45);
+  color: rgba(193, 201, 211, 0.74);
+  text-align: center;
+}
+
+.plinko-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.62rem 0.7rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(22, 30, 39, 0.74), rgba(9, 12, 18, 0.88));
+}
+
+.plinko-history-row p {
+  margin: 0.12rem 0 0;
+  color: rgba(217, 224, 232, 0.7);
+  font-size: 0.8rem;
+}
+
+.plinko-history-row strong {
+  font-size: 0.92rem;
+}
+
+.plinko-history-row span {
+  font-size: 0.8rem;
+}
+
+.plinko-history-row.is-win {
+  border-color: rgba(116, 203, 168, 0.22);
+}
+
+.plinko-history-row.is-loss {
+  border-color: rgba(185, 92, 92, 0.2);
+}
+
+.plinko-board-panel {
+  padding: 1rem 1rem 1.05rem;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  background:
+    radial-gradient(circle at top, rgba(91, 161, 186, 0.14), transparent 42%),
+    linear-gradient(180deg, rgba(14, 19, 25, 0.98), rgba(6, 10, 16, 0.98));
+}
+
+.plinko-board-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.plinko-board-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.plinko-board-copy h2 {
+  margin: 0;
+  font-size: clamp(1.72rem, 2.4vw, 2.8rem);
+  line-height: 0.95;
+}
+
+.plinko-board-copy p {
+  margin: 0;
+  max-width: 42rem;
+  color: rgba(222, 229, 236, 0.76);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.plinko-board-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.plinko-status-strip {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.plinko-status-strip .table-status-pill {
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(18, 29, 39, 0.84), rgba(8, 14, 20, 0.92)),
+    radial-gradient(circle at top, rgba(110, 201, 196, 0.1), transparent 60%);
+}
+
+.plinko-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 34px;
+  border: 1px solid rgba(99, 170, 175, 0.2);
+  background:
+    radial-gradient(circle at 50% 4%, rgba(191, 233, 241, 0.16), transparent 25%),
+    linear-gradient(180deg, rgba(6, 27, 35, 0.98), rgba(4, 14, 18, 1));
+  box-shadow:
+    inset 0 0 0 14px rgba(8, 15, 20, 0.54),
+    inset 0 0 0 15px rgba(211, 155, 95, 0.06),
+    0 30px 90px rgba(0, 0, 0, 0.34);
+}
+
+.plinko-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem 0.9rem 0.8rem;
+  border-radius: 26px 26px 30px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at top, rgba(127, 208, 200, 0.18), transparent 22%),
+    linear-gradient(180deg, rgba(12, 68, 71, 0.84), rgba(5, 29, 35, 0.98) 34%, rgba(6, 17, 23, 0.98));
+}
+
+.plinko-drop-crown {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 8;
+  transform: translateX(-50%);
+  min-width: 132px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(219, 185, 123, 0.98), rgba(134, 89, 39, 0.98));
+  color: #140d06;
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24);
+}
+
+.plinko-board {
+  position: absolute;
+  inset: 1.15rem 1.15rem 1rem;
+  overflow: hidden;
+}
+
+.plinko-stage-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(152, 231, 227, 0.08), transparent 42%),
+    radial-gradient(circle at top, rgba(255, 240, 197, 0.05), transparent 36%);
+  pointer-events: none;
+}
+
+.plinko-peg-layer,
+.plinko-ball-layer,
+.plinko-bin-row {
+  position: absolute;
+  inset: 0;
+}
+
+.plinko-ball-layer {
+  z-index: 8;
+  pointer-events: none;
+}
+
+.plinko-peg {
+  position: absolute;
+  margin-left: calc(var(--peg-size, 12px) / -2);
+  margin-top: calc(var(--peg-size, 12px) / -2);
+  width: var(--peg-size, 12px);
+  height: var(--peg-size, 12px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.62), transparent 34%),
+    linear-gradient(180deg, rgba(242, 226, 188, 0.98), rgba(147, 118, 72, 0.98));
+  box-shadow:
+    0 0 18px rgba(255, 223, 154, 0.16),
+    0 0 30px rgba(127, 208, 200, 0.12);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.plinko-peg.is-hit {
+  transform: scale(1.42);
+  box-shadow:
+    0 0 20px rgba(255, 232, 177, 0.5),
+    0 0 40px rgba(127, 208, 200, 0.34);
+}
+
+.plinko-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  width: var(--ball-size, 22px);
+  height: var(--ball-size, 22px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), transparent 28%),
+    linear-gradient(180deg, rgba(250, 246, 236, 0.98), rgba(176, 166, 132, 0.98));
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.24),
+    0 0 18px rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.9);
+  will-change: transform, opacity;
+}
+
+.plinko-ball.is-visible {
+  opacity: 1;
+}
+
+.plinko-ball.is-settled {
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.28),
+    0 0 26px rgba(255, 244, 206, 0.28);
+}
+
+.plinko-bin-row {
+  top: auto;
+  bottom: 0;
+  z-index: 7;
+  display: grid;
+  gap: 0.3rem;
+  align-items: end;
+}
+
+.plinko-bin {
+  min-height: 74px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.24rem;
+  border-radius: 16px 16px 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.plinko-bin strong {
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.plinko-bin span {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(228, 234, 241, 0.72);
+}
+
+.plinko-bin.is-cold {
+  background: linear-gradient(180deg, rgba(24, 55, 83, 0.94), rgba(8, 19, 30, 0.98));
+}
+
+.plinko-bin.is-steady {
+  background: linear-gradient(180deg, rgba(16, 84, 70, 0.92), rgba(8, 32, 27, 0.98));
+}
+
+.plinko-bin.is-hot {
+  background: linear-gradient(180deg, rgba(111, 74, 28, 0.92), rgba(42, 24, 11, 0.98));
+}
+
+.plinko-bin.is-extreme {
+  background: linear-gradient(180deg, rgba(121, 37, 37, 0.94), rgba(46, 13, 17, 0.98));
+}
+
+.plinko-bin.is-active {
+  transform: translateY(-8px);
+  border-color: rgba(247, 222, 168, 0.62);
+  box-shadow:
+    0 0 0 1px rgba(247, 222, 168, 0.16),
+    0 20px 36px rgba(0, 0, 0, 0.24);
+  filter: saturate(1.16);
+}
+
+.plinko-board-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.plinko-board-note {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.plinko-board-note p {
+  margin: 0;
+  color: rgba(222, 229, 236, 0.72);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.plinko-board-summary {
+  min-width: 240px;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(16, 28, 37, 0.88), rgba(8, 12, 17, 0.94));
+}
+
+.plinko-board-summary span {
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(225, 231, 238, 0.66);
+}
+
+.plinko-board-summary strong {
+  color: #f6e9c8;
+  font-size: 0.98rem;
+}
+
+.plinko-footer-note {
+  margin-top: 0;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #a3988d;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 1440px) {
+  .plinko-main {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.4fr);
+  }
+
+  .plinko-board-header,
+  .plinko-board-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .plinko-board-pills {
+    justify-content: flex-start;
+  }
+
+  .plinko-board-summary {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .plinko-body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .plinko-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .plinko-main {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .plinko-control-rail {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    padding-bottom: 0;
+    scrollbar-gutter: auto;
+    scrollbar-width: auto;
+  }
+
+  .plinko-stage {
+    min-height: clamp(520px, 65vh, 760px);
+  }
+}
+
+@media (max-width: 840px) {
+  .plinko-shell {
+    width: min(100vw, calc(100vw - 0.4rem));
+    padding: 0.22rem;
+    gap: 0.38rem;
+  }
+
+  .plinko-topbar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .plinko-topbar .main-nav {
+    flex-wrap: wrap;
+  }
+
+  .plinko-topbar .topbar-status {
+    justify-content: flex-start;
+  }
+
+  .plinko-control-panel,
+  .plinko-result-panel,
+  .plinko-history-panel,
+  .plinko-board-panel {
+    padding: 0.82rem;
+    border-radius: 20px;
+  }
+
+  .plinko-chip-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.34rem;
+  }
+
+  .plinko-chip-button {
+    max-width: 54px;
+    font-size: 0.78rem;
+  }
+
+  .plinko-mode-toggle,
+  .plinko-auto-counts,
+  .plinko-risk-buttons,
+  .plinko-rows-buttons {
+    gap: 0.34rem;
+  }
+
+  .plinko-stage {
+    min-height: clamp(430px, 58vh, 620px);
+    border-radius: 24px;
+  }
+
+  .plinko-stage::before {
+    inset: 0.62rem 0.62rem 0.56rem;
+    border-radius: 18px 18px 22px 22px;
+  }
+
+  .plinko-drop-crown {
+    top: 0.72rem;
+    min-width: 110px;
+    min-height: 34px;
+    font-size: 0.64rem;
+  }
+
+  .plinko-board {
+    inset: 0.86rem 0.86rem 0.76rem;
+  }
+
+  .plinko-bin {
+    min-height: 62px;
+    border-radius: 12px 12px 16px 16px;
+  }
+
+  .plinko-bin strong {
+    font-size: 0.74rem;
+  }
+
+  .plinko-bin span {
+    font-size: 0.5rem;
+  }
+}

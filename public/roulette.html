@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roulette | Nightfall Casino</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/roulette-room.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/js/audio.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/celebrations.js"></script>
+  <script defer src="/js/roulette.js"></script>
+</head>
+<body class="nightfall-body app-body roulette-body">
+  <div class="visual-noise"></div>
+  <div class="visual-vignette"></div>
+
+  <div class="page-shell roulette-shell">
+    <header class="topbar roulette-topbar roulette-room-topnav" data-component="TopNav">
+      <div class="roulette-topbar-brand-group">
+        <a class="brand" href="/dashboard.html">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Nightfall Casino</strong>
+            <span>Premium roulette room. Fake credits only.</span>
+          </div>
+        </a>
+        <div class="roulette-room-brand-chip">
+          <span>Room</span>
+          <strong>Roulette</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav roulette-topnav-links" aria-label="Primary">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/lobby.html">Lobbies</a>
+        <a class="is-active" href="/dashboard.html#games">Games</a>
+        <a href="/help/index.html">Help</a>
+        <a href="/leaderboards.html">Leaderboards</a>
+        <a href="/house-rewards.html">House Rewards</a>
+        <a href="/profile.html">Profile</a>
+      </nav>
+
+      <div class="topbar-status roulette-topbar-actions">
+        <div class="mini-stat">
+          <span>Player</span>
+          <strong data-current-user>...</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Credits</span>
+          <strong data-current-credits>0 cr</strong>
+        </div>
+        <div class="roulette-topbar-button-row">
+          <button class="button-ghost" data-leave-room-button type="button">Leave Table</button>
+          <button class="button-ghost" data-logout-button type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="roulette-announcer-slot" data-announcer-host></div>
+
+    <main class="roulette-game">
+      <section class="panel roulette-stage-panel" data-roulette-stage>
+        <div class="roulette-stage-header roulette-room-header" data-component="RoomHeader">
+          <div class="roulette-table-copy">
+            <span class="eyebrow">Automatic Roulette</span>
+            <h1 data-room-name>Street Stakes Roulette Room</h1>
+            <p data-room-meta>Fake credits only. Drag chips onto exact table spots, then press READY before the wheel closes.</p>
+          </div>
+
+          <div class="roulette-round-hud">
+            <article class="roulette-phase-card roulette-status-card" data-component="StatusCard">
+              <span>Table phase</span>
+              <strong data-betting-state>Open betting</strong>
+              <small>Live room cycle</small>
+            </article>
+            <article class="roulette-phase-card roulette-timer-card roulette-status-card" data-component="StatusCard">
+              <span>Next spin</span>
+              <strong data-countdown>15.0s</strong>
+              <small>House countdown</small>
+            </article>
+            <article class="roulette-phase-card roulette-last-card roulette-status-card" data-component="StatusCard">
+              <span>Winning number</span>
+              <strong data-last-number>--</strong>
+              <small data-last-color>waiting</small>
+            </article>
+            <article class="roulette-header-tools roulette-status-card" data-component="StatusCard" data-header-tools>
+              <span>Table note</span>
+              <div class="private-room-code-strip" data-private-room-code hidden>
+                <button class="button-ghost private-room-code-button" data-room-code-toggle type="button">
+                  Show Room Code
+                </button>
+                <span class="private-room-code-value" data-room-code-value hidden></span>
+              </div>
+              <span class="roulette-cycle-copy" data-wheel-phase-copy>
+                Wheel spins automatically every 15 seconds.
+              </span>
+            </article>
+          </div>
+        </div>
+
+        <div class="roulette-stage-grid">
+          <section class="panel roulette-board-panel roulette-room-board" data-component="RouletteBoard">
+            <div class="roulette-board-toolbar">
+              <div class="roulette-board-copy">
+                <span class="eyebrow">Betting Window</span>
+                <p class="status-line roulette-board-status" data-table-status>
+                  Drag chips onto the felt. Press READY to lock them before the 15-second timer ends.
+                </p>
+              </div>
+
+              <div class="roulette-board-actions">
+                <button class="button-primary" data-ready-button type="button">Ready</button>
+                <button class="button-secondary" data-clear-button type="button">Clear Chips</button>
+                <button class="button-ghost" data-unseat-button type="button">Stand Up</button>
+              </div>
+            </div>
+
+            <div class="roulette-board-wrap">
+              <div class="roulette-board-surface" data-roulette-board></div>
+            </div>
+          </section>
+
+          <aside class="roulette-live-column">
+            <section class="panel roulette-wheel-panel" data-component="WheelFocusCard" data-wheel-panel>
+              <div class="roulette-wheel-panel-header">
+                <span class="eyebrow">Wheel Focus</span>
+                <h2>House wheel</h2>
+              </div>
+
+              <p class="roulette-wheel-panel-subtitle">Automatic spin cycle with dramatic room lighting and fake-credit results only.</p>
+
+              <section class="roulette-wheel-stat-block roulette-house-tape-row">
+                <div class="section-heading">
+                  <span class="eyebrow">Recent Numbers</span>
+                  <h3>House tape</h3>
+                </div>
+                <div class="recent-results" data-recent-results></div>
+              </section>
+
+              <section class="roulette-wheel-stage">
+                <div class="roulette-display" data-roulette-wheel>
+                  <div class="wheel-core">
+                    <span class="eyebrow">Wheel</span>
+                    <strong data-wheel-number>--</strong>
+                    <span data-wheel-copy>waiting</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="roulette-wheel-stat-block roulette-result-summary-card">
+                <div class="section-heading">
+                  <span class="eyebrow">Round Outcome</span>
+                  <h3>Settlements</h3>
+                </div>
+                <div class="roulette-result-feed" data-result-summary></div>
+              </section>
+            </section>
+
+            <section class="panel roulette-seats-panel" data-component="SeatsPanel">
+              <div class="section-heading">
+                <span class="eyebrow">Seats</span>
+                <h2>Players at the wheel</h2>
+              </div>
+              <div class="roulette-seats-layout">
+                <div class="roulette-seat-grid" data-seat-grid></div>
+                <section class="roulette-summary-block roulette-activity-block">
+                  <div class="section-heading">
+                    <span class="eyebrow">Table Feed</span>
+                    <h3>Activity</h3>
+                  </div>
+                  <div class="activity-feed roulette-activity-feed" data-activity-feed></div>
+                </section>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <div class="roulette-winning-banner" data-winning-banner hidden>
+          <span>Winning number</span>
+          <strong data-winning-banner-number>--</strong>
+          <small data-winning-banner-color>waiting</small>
+        </div>
+      </section>
+
+      <section class="roulette-footer-bar">
+        <section class="panel roulette-chip-panel" data-component="ChipTray">
+          <div class="section-heading">
+            <span class="eyebrow">Chip Tray</span>
+            <h2>Select your stack</h2>
+          </div>
+          <div class="roulette-chip-row" data-chip-tray></div>
+          <p class="status-line roulette-chip-hint" data-chip-hint>
+            Pick a chip, then drag it onto a number, split, street, corner, dozen, column, or outside bet.
+          </p>
+        </section>
+
+        <section class="panel roulette-bet-panel" data-component="BetsPanel">
+          <div class="section-heading">
+            <span class="eyebrow">Your Bets</span>
+            <h2>Placements and locks</h2>
+          </div>
+          <div class="roulette-bet-summary" data-pending-bets></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      This roulette game is fictional and uses fake school-project credits only.
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-panel">
+      <span class="eyebrow">Loading</span>
+      <h2>Syncing the roulette wheel...</h2>
+      <p data-loading-copy>Joining the room and loading live chip placements.</p>
+    </div>
+  </div>
+</body>
+</html>
